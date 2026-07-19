@@ -212,7 +212,13 @@ How screens handle create / read / update / delete (see the "CRUD patterns" guid
 
 1. **복사 시작 (기본)** — `colors_and_type.css` + `fonts/` + 필요한 `assets/`를 프로젝트로 복사하고, 페이지는 `templates/<slug>/`를 복사해서 시작. 컴포넌트는 `components/<name>/<Name>.jsx`를 필요한 것만 가져감 (`.d.ts` 동반).
 2. **Git 서브모듈 / subtree** — 장기 프로젝트는 저장소를 서브모듈로 걸고 태그 버전에 고정 (`git submodule add … && git checkout v1.0.0`). 업그레이드는 태그 이동 + CHANGELOG 확인.
-3. **npm 패키지 (로드맵)** — 조직 스코프 `@digitalexpertsconsulting/design-system`으로 tokens(css)·components를 배포 예정. 그 전까지는 1·2 방식.
+3. **npm 패키지 (GitHub Packages)** — `@digitalexpertsconsulting/design-system`. 설치:
+   ```bash
+   # .npmrc 에 한 줄 (조직 공통)
+   @digitalexpertsconsulting:registry=https://npm.pkg.github.com
+   npm install @digitalexpertsconsulting/design-system
+   ```
+   사용: `import '@digitalexpertsconsulting/design-system/tokens.css'` + 번들(`main`) 또는 `components/<name>/<Name>.jsx` 개별 임포트. 배포는 릴리스 시 `npm publish` (package.json에 GitHub Packages registry 설정됨).
 
 공통 규칙: 소비 프로젝트에서 토큰 값을 덮어쓰지 말 것(테마는 `data-theme` 스코프로) · 컴포넌트 수정이 필요하면 fork가 아니라 이 저장소에 PR (CONTRIBUTING.md).
 

@@ -1,0 +1,33 @@
+{
+  "name": "@digitalexpertsconsulting/design-system",
+  "version": "1.0.0",
+  "description": "DEX Consulting design standard — tokens, components, templates",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DigitalExpertsConsulting/design-system.git"
+  },
+  "main": "_ds_bundle.js",
+  "style": "colors_and_type.css",
+  "exports": {
+    ".": "./_ds_bundle.js",
+    "./tokens.css": "./colors_and_type.css",
+    "./components/*": "./components/*",
+    "./assets/*": "./assets/*",
+    "./fonts/*": "./fonts/*"
+  },
+  "files": [
+    "_ds_bundle.js",
+    "colors_and_type.css",
+    "components/",
+    "assets/",
+    "fonts/",
+    "README.md",
+    "NOTICE.md",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "keywords": ["design-system", "design-tokens", "dex-consulting"]
+}
