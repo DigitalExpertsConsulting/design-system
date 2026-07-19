@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Grid({ columns = 3, minItemWidth, gap = 24, children, style }) {
   return <div style={{

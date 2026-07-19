@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Card({ title, subtitle, actions, footer, padding = 24, children, style }) {
   return (

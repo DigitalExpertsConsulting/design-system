@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 const ALERT_TONES = {
   info:    ['var(--brand-50)', 'var(--brand-700)', 'var(--brand-200)'],

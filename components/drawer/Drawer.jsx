@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Drawer({ open = true, title, onClose, footer, width = 400, side = 'right', children, style }) {
   const panelRef = React.useRef(null);

@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface BarChartProps {
   data?: Array<{ label: string; value: number }>;
   height?: number;
@@ -7,4 +8,4 @@ export interface BarChartProps {
   target?: number;
   style?: object;
 }
-export declare function BarChart(props: BarChartProps): JSX.Element;
+export declare function BarChart(props: BarChartProps): React.JSX.Element;

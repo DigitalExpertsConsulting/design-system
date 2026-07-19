@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface SearchProps {
   placeholder?: string;
   value?: string;
@@ -7,4 +8,4 @@ export interface SearchProps {
   size?: 'sm' | 'md';
   style?: object;
 }
-export declare function Search(props: SearchProps): JSX.Element;
+export declare function Search(props: SearchProps): React.JSX.Element;

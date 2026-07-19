@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 const AG_COLORS = [
   ['var(--brand-100)', 'var(--brand-700)'],

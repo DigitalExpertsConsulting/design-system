@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface SliderProps {
   min?: number;
   max?: number;
@@ -10,4 +11,4 @@ export interface SliderProps {
   disabled?: boolean;
   style?: object;
 }
-export declare function Slider(props: SliderProps): JSX.Element;
+export declare function Slider(props: SliderProps): React.JSX.Element;

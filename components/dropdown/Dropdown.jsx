@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Dropdown({ label = '메뉴', items = [], onSelect, align = 'left', defaultOpen = false, style }) {
   const [open, setOpen] = React.useState(defaultOpen);

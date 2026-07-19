@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function FileViewer({ open = true, name = '문서.pdf', meta, page = 1, totalPages = 1, onPage, onDownload, onClose, children, style }) {
   React.useEffect(() => {

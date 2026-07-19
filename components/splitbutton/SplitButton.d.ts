@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface SplitButtonProps {
   label?: string;
   onClick?: () => void;
@@ -9,4 +10,4 @@ export interface SplitButtonProps {
   disabled?: boolean;
   style?: object;
 }
-export declare function SplitButton(props: SplitButtonProps): JSX.Element;
+export declare function SplitButton(props: SplitButtonProps): React.JSX.Element;

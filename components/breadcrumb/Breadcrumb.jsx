@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Breadcrumb({ items = [], style }) {
   return (

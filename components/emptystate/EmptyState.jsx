@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function EmptyState({ title = '아직 항목이 없습니다', description, action, visual, style }) {
   return (

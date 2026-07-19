@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface NotificationPanelProps {
   title?: string;
   items?: Array<{ title: string; description?: string; time?: string; unread?: boolean; tone?: string }>;
@@ -8,4 +9,4 @@ export interface NotificationPanelProps {
   emptyText?: string;
   style?: object;
 }
-export declare function NotificationPanel(props: NotificationPanelProps): JSX.Element;
+export declare function NotificationPanel(props: NotificationPanelProps): React.JSX.Element;

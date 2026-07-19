@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function ImageViewer({ open = true, images = [], defaultIndex = 0, index, onChange, onClose, style }) {
   const [internal, setInternal] = React.useState(defaultIndex);

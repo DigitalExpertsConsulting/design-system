@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Tooltip({ content, position = 'top', open, children, style }) {
   const [hover, setHover] = React.useState(false);

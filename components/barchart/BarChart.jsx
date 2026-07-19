@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 const BAR_TONES = { brand: ['var(--chart-1)', 'var(--brand-200)'], purple: ['var(--chart-2)', 'var(--purple-100)'], teal: ['var(--chart-3)', 'var(--teal-100)'], orange: ['var(--chart-4)', 'var(--orange-100)'] };
 export function BarChart({ data = [], height = 140, tone = 'brand', highlightLast = true, showValues, target, style }) {

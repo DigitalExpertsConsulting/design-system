@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface ToastProps {
   tone?: 'info' | 'success' | 'warning' | 'danger';
   title?: string;
@@ -6,4 +7,4 @@ export interface ToastProps {
   style?: object;
   children?: any;
 }
-export declare function Toast(props: ToastProps): JSX.Element;
+export declare function Toast(props: ToastProps): React.JSX.Element;

@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Loader({ size = 24, color = 'var(--brand-600)', label, style }) {
   return (

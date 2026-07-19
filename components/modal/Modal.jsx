@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Modal({ open = true, title, onClose, footer, width = 480, children, style }) {
   const panelRef = React.useRef(null);

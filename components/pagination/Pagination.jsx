@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Pagination({ page = 1, totalPages = 1, onChange, style }) {
   const go = (p) => { if (p >= 1 && p <= totalPages && onChange) onChange(p); };

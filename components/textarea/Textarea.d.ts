@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface TextareaProps {
   label?: string;
   placeholder?: string;
@@ -11,4 +12,4 @@ export interface TextareaProps {
   maxLength?: number;
   style?: object;
 }
-export declare function Textarea(props: TextareaProps): JSX.Element;
+export declare function Textarea(props: TextareaProps): React.JSX.Element;

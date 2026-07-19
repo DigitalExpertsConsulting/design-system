@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface ToggleProps {
   checked?: boolean;
   defaultChecked?: boolean;
@@ -6,4 +7,4 @@ export interface ToggleProps {
   disabled?: boolean;
   style?: object;
 }
-export declare function Toggle(props: ToggleProps): JSX.Element;
+export declare function Toggle(props: ToggleProps): React.JSX.Element;

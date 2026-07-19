@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 const TOAST_TONES = {
   info:    ['var(--brand-600)'],

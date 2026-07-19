@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function StatCard({ label, value, unit, delta, deltaPositive = true, sparkline, style }) {
   return (

@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Skeleton({ variant = 'text', width, height, size = 36, lines = 1, style }) {
   const base = { background: 'var(--neutral-200)', animation: 'ds-pulse 1.4s ease-in-out infinite' };

@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 const PROGRESS_TONES = {
   brand:   'var(--brand-600)',

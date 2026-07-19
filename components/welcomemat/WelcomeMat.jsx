@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function WelcomeMat({ open = true, title = '시작하기', subtitle, steps = [], onClose, onStep, style }) {
   React.useEffect(() => {

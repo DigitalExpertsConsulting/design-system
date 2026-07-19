@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface ProgressProps {
   value?: number;
   tone?: 'brand' | 'success' | 'warning' | 'danger' | 'purple' | 'teal';
@@ -5,4 +6,4 @@ export interface ProgressProps {
   height?: number;
   style?: object;
 }
-export declare function Progress(props: ProgressProps): JSX.Element;
+export declare function Progress(props: ProgressProps): React.JSX.Element;

@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface FileUploadProps {
   hint?: string;
   files?: Array<{ name: string; size?: string; status?: 'done' | 'uploading' | 'error'; message?: string }>;
@@ -7,4 +8,4 @@ export interface FileUploadProps {
   accept?: string;
   style?: object;
 }
-export declare function FileUpload(props: FileUploadProps): JSX.Element;
+export declare function FileUpload(props: FileUploadProps): React.JSX.Element;

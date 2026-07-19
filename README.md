@@ -43,7 +43,7 @@ The audience is **Korean enterprise IT decision-makers**: CIOs, IT directors, di
 - **Naver Blog:** https://blog.naver.com/dex_ai
 - **Headquarters:** 서울 종로구 경희궁길 28, 4층 (Donggwarami Foundation Building)
 
-> ℹ Official product/logo assets now in `assets/`: DEX logos, DIAGPT/DADAM/DARUDA marks (user-attached originals), plus `ms_Microsoft.svg`, `ms_Azure.svg`, `ms_PowerBI.svg`, `ms_Dynamics365.svg` and the Power Platform set. UI icons load from Fluent UI System Icons at runtime — no per-icon files needed.
+> ℹ Official product/logo assets now in `assets/`: DEX logos, DIAGPT/DADAM/DARUDA marks (user-attached originals), plus `ms_Microsoft.svg`, `ms_Azure.svg`, `ms_PowerBI.svg`, `ms_Dynamics365.svg` and the Power Platform set. UI icons load from Fluent UI System Icons at runtime (기본 CDN); 자주 쓰는 128종은 `assets/icons/`에 로컬 동봉 — 폐쇄망은 `window.DEX_FLUENT_BASE`로 전환.
 
 ---
 
@@ -221,11 +221,31 @@ How screens handle create / read / update / delete (see the "CRUD patterns" guid
    사용 (peer dependency로 `react` >=17 필요):
    ```js
    import '@digitalexpertsconsulting/design-system/tokens.css';
-   import { Button, Modal, Table } from '@digitalexpertsconsulting/design-system'; // ESM/CJS/SSR 모두 지원
+   import { Button, Modal, Table } from '@digitalexpertsconsulting/design-system'; // ESM/CJS/SSR, Vite·Next.js 모두 지원
    ```
    빌드 도구 없는 정적 페이지는 `<script>`용 브라우저 번들 사용: `@digitalexpertsconsulting/design-system/bundle` (전역 `React` 로드 후 삽입, `window.DEXConsultingDesignSystem_019de4`에 노출). `components/<name>/<Name>.jsx` 소스 개별 임포트는 JSX 변환이 node_modules까지 적용되는 번들러(Vite 등)에서만. 배포는 릴리스 시 `npm publish` (package.json에 GitHub Packages registry 설정됨). 번들 재생성 시 `npm run build`로 엔트리(index.mjs/cjs/d.ts)도 함께 재생성할 것.
 
+   ⚠ **클라우드 AI 빌더(v0·Lovable·Bolt 등)에서는 npm 설치가 실패합니다** — GitHub Packages는 인증 토큰이 필요한데 샌드박스엔 없음. 그 환경에서는 **방식 1(복사)** 사용: `colors_and_type.css` + 필요한 `components/<name>/` 폴더를 프로젝트에 붙여넣고, AI에게는 `llms.txt` 내용을 프롬프트로 전달하세요. 사내 Cursor/Claude Code는 `.npmrc` + `read:packages` 토큰이면 정상 설치됩니다.
+
+**AI 에이전트 지원 파일** (패키지 포함): `llms.txt`(컴포넌트 63종 props + 핵심 규칙 요약), `SKILL.md`, `_ds_manifest.json`, `tailwind.preset.cjs`(Tailwind 프로젝트에서 시스템 팔레트 강제 — `presets: [require('…/tailwind.preset.cjs')]`). 모든 컴포넌트는 `'use client'` 선언되어 Next.js App Router에서 바로 임포트 가능, 타입은 React 17/18/19 호환(`React.JSX.Element`).
+
 공통 규칙: 소비 프로젝트에서 토큰 값을 덮어쓰지 말 것(테마는 `data-theme` 스코프로) · 컴포넌트 수정이 필요하면 fork가 아니라 이 저장소에 PR (CONTRIBUTING.md).
+
+### GitHub Copilot 온보딩 (새 프로젝트 셋업 3파일)
+
+바이브코딩(Copilot 에이전트)이 이 시스템을 따르게 하려면 새 프로젝트에서 이 세 가지만 하면 됩니다:
+
+1. `.npmrc` 생성 — `@digitalexpertsconsulting:registry=https://npm.pkg.github.com` (+ 조직 `read:packages` 토큰)
+2. 이 저장소의 [`copilot/dex-design-system.instructions.md`](copilot/dex-design-system.instructions.md)를
+   프로젝트의 `.github/instructions/`에 복사 — Copilot이 자동으로 읽고 토큰·컴포넌트·카피 규칙을 따릅니다
+3. `npm install @digitalexpertsconsulting/design-system`
+
+### 폐쇄망/CSP 환경의 아이콘
+
+Icon/IconButton은 기본적으로 Fluent 아이콘을 CDN(unpkg)에서 가져옵니다. 외부 CDN이 막힌 환경에서는:
+패키지의 `assets/icons/`(자주 쓰는 128종 × regular/filled × 16/20/24 동봉, MIT)를 `public/icons/`로 복사하고
+앱 시작 시 `window.DEX_FLUENT_BASE = '/icons/';`를 설정하면 로컬에서 로드됩니다. 동봉되지 않은 아이콘이 필요하면
+`@fluentui/svg-icons` 패키지에서 같은 파일명 규칙(`{name}_{size}_{variant}.svg`)으로 추가 복사하면 됩니다.
 
 ## Iconography
 
@@ -363,7 +383,13 @@ Every component (existing and future) is defined by, at minimum: **사용 목적
 │   ├── login/ dashboard/ settings/ list-detail/ members/ wizard/ report/
 │   ├── kanban/ import-wizard/ bulk-data/ data-grid/ search-filter/ mobile/
 │   └── widget-editor/ audit-log/ landing/
-└── slides/                    ← 16:9 pitch-deck template (deck-stage)
+├── slides/                    ← 16:9 pitch-deck template (deck-stage)
+├── docs/preview.html          ← 시스템 전체 미리보기 (브라우저로 바로 열기)
+├── copilot/…instructions.md   ← 소비 프로젝트 .github/instructions/ 에 복사할 Copilot 규칙
+├── llms.txt                   ← AI 에이전트용 요약 (npm 패키지 동봉)
+├── tailwind.preset.cjs        ← Tailwind 프로젝트용 토큰 preset
+├── index.mjs / index.cjs / index.d.ts  ← npm 엔트리 (scripts/build-entries.js 로 생성)
+└── assets/icons/              ← Fluent UI 아이콘 로컬 셋 (폐쇄망용, MIT)
 ```
 
 ---

@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface TabsProps {
   items?: Array<string | { id: string; label: string; count?: number }>;
   active?: string;
@@ -5,4 +6,4 @@ export interface TabsProps {
   onChange?: (id: string) => void;
   style?: object;
 }
-export declare function Tabs(props: TabsProps): JSX.Element;
+export declare function Tabs(props: TabsProps): React.JSX.Element;

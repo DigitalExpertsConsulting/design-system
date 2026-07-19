@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 const RM_TONES = {
   brand:  ['var(--brand-600)', 'var(--color-fg-on-brand)', 'var(--brand-600)'],

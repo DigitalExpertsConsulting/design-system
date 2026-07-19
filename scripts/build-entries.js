@@ -39,6 +39,7 @@ const ssrGuards = [
 ].join('\n');
 
 const esm = [
+  "'use client';",
   '// 자동 생성 파일 — 수정 금지. 원본: _ds_bundle.js, 생성: scripts/build-entries.js',
   "import * as __ReactNS from 'react';",
   'const React = __ReactNS.default || __ReactNS;',
@@ -51,6 +52,7 @@ const esm = [
 ].join('\n');
 
 const cjs = [
+  "'use client';",
   '// 자동 생성 파일 — 수정 금지. 원본: _ds_bundle.js, 생성: scripts/build-entries.js',
   "const React = require('react');",
   ssrGuards,

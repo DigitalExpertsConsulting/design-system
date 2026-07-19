@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Radio({ options = [], value, defaultValue, onChange, direction = 'row', disabled, style }) {
   const [internal, setInternal] = React.useState(defaultValue);

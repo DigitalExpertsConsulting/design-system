@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 function TreeNode({ node, depth, expanded, toggle, selected, onSelect }) {
   const hasKids = node.children && node.children.length > 0;

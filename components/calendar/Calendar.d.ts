@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface CalendarProps {
   month?: string;
   events?: Array<{ date: string; label: string; tone?: string }>;
@@ -6,4 +7,4 @@ export interface CalendarProps {
   onNext?: () => void;
   style?: object;
 }
-export declare function Calendar(props: CalendarProps): JSX.Element;
+export declare function Calendar(props: CalendarProps): React.JSX.Element;

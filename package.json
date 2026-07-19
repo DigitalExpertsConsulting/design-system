@@ -1,6 +1,6 @@
 {
   "name": "@digitalexpertsconsulting/design-system",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "DEX Consulting design standard — tokens, components, templates",
   "license": "MIT",
   "repository": {
@@ -23,6 +23,8 @@
     "./components/*": "./components/*",
     "./assets/*": "./assets/*",
     "./fonts/*": "./fonts/*",
+    "./tailwind.preset.cjs": "./tailwind.preset.cjs",
+    "./llms.txt": "./llms.txt",
     "./package.json": "./package.json"
   },
   "files": [
@@ -37,7 +39,11 @@
     "scripts/build-entries.js",
     "README.md",
     "NOTICE.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "SKILL.md",
+    "_ds_manifest.json",
+    "llms.txt",
+    "tailwind.preset.cjs"
   ],
   "scripts": {
     "build": "node scripts/build-entries.js"
@@ -45,6 +51,9 @@
   "peerDependencies": {
     "react": ">=17"
   },
+  "sideEffects": [
+    "*.css"
+  ],
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },

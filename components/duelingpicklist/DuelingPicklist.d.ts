@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface DuelingPicklistProps {
   options?: Array<string | { value: string; label: string }>;
   value?: string[];
@@ -7,4 +8,4 @@ export interface DuelingPicklistProps {
   height?: number;
   style?: object;
 }
-export declare function DuelingPicklist(props: DuelingPicklistProps): JSX.Element;
+export declare function DuelingPicklist(props: DuelingPicklistProps): React.JSX.Element;

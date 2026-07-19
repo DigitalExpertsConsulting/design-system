@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface IconButtonProps {
   icon?: string;
   label?: string;
@@ -7,4 +8,4 @@ export interface IconButtonProps {
   onClick?: () => void;
   style?: object;
 }
-export declare function IconButton(props: IconButtonProps): JSX.Element;
+export declare function IconButton(props: IconButtonProps): React.JSX.Element;

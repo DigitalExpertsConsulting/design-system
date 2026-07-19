@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 const CHIP_TONES = {
   brand:  ['var(--brand-100)', 'var(--brand-700)'],

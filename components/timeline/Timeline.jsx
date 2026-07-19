@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 const TL_TONES = { brand: 'var(--brand-600)', success: 'var(--success-600)', warning: 'var(--warning-600)', danger: 'var(--danger-600)', purple: 'var(--purple-600)', teal: 'var(--teal-600)', neutral: 'var(--neutral-400)' };
 export function Timeline({ items = [], style }) {

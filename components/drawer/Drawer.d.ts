@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface DrawerProps {
   open?: boolean;
   title?: string;
@@ -8,4 +9,4 @@ export interface DrawerProps {
   style?: object;
   children?: any;
 }
-export declare function Drawer(props: DrawerProps): JSX.Element;
+export declare function Drawer(props: DrawerProps): React.JSX.Element;

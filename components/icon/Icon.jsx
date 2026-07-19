@@ -1,9 +1,10 @@
+'use client';
 /* global React */
 const FLUENT_CACHE = {};
 function fluentFetch(name, size, variant) {
   const key = name + '_' + size + '_' + variant;
   if (!FLUENT_CACHE[key]) {
-    FLUENT_CACHE[key] = fetch('https://unpkg.com/@fluentui/svg-icons/icons/' + key + '.svg')
+    FLUENT_CACHE[key] = fetch(((typeof window !== 'undefined' && window.DEX_FLUENT_BASE) || 'https://unpkg.com/@fluentui/svg-icons/icons/') + key + '.svg')
       .then((r) => { if (!r.ok) throw new Error(key); return r.text(); })
       .then((t) => t.replace(/fill="#[0-9a-fA-F]{3,6}"/g, 'fill="currentColor"'));
   }

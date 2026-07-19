@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Steps({ items = [], current = 0, style }) {
   return (

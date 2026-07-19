@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function SplitButton({ label = '실행', onClick, items = [], onSelect, variant = 'primary', size = 'md', align = 'left', disabled, style }) {
   const [open, setOpen] = React.useState(false);

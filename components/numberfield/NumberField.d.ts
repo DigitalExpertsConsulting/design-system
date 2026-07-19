@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface NumberFieldProps {
   label?: string;
   value?: number;
@@ -10,4 +11,4 @@ export interface NumberFieldProps {
   disabled?: boolean;
   style?: object;
 }
-export declare function NumberField(props: NumberFieldProps): JSX.Element;
+export declare function NumberField(props: NumberFieldProps): React.JSX.Element;

@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function VisualPicker({ options = [], value, defaultValue, onChange, multi = false, columns = 3, style }) {
   const [internal, setInternal] = React.useState(defaultValue !== undefined ? defaultValue : (multi ? [] : undefined));

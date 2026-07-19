@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Slider({ min = 0, max = 100, step = 1, value, defaultValue, onChange, label, unit = '', disabled, style }) {
   const [internal, setInternal] = React.useState(defaultValue !== undefined ? defaultValue : min);

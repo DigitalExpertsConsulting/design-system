@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface AvatarProps {
   name?: string;
   src?: string;
@@ -5,4 +6,4 @@ export interface AvatarProps {
   colorIndex?: number;
   style?: object;
 }
-export declare function Avatar(props: AvatarProps): JSX.Element;
+export declare function Avatar(props: AvatarProps): React.JSX.Element;

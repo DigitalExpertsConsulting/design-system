@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Input({ label, placeholder, value, defaultValue, onChange, type = 'text', error, helper, disabled, style }) {
   return (

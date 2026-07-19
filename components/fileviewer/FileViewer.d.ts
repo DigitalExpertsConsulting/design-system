@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface FileViewerProps {
   open?: boolean;
   name?: string;
@@ -10,4 +11,4 @@ export interface FileViewerProps {
   style?: object;
   children?: any;
 }
-export declare function FileViewer(props: FileViewerProps): JSX.Element;
+export declare function FileViewer(props: FileViewerProps): React.JSX.Element;

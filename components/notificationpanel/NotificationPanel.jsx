@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 const NP_TONES = { brand: 'var(--brand-600)', success: 'var(--success-600)', warning: 'var(--warning-600)', danger: 'var(--danger-600)', purple: 'var(--purple-600)', neutral: 'var(--neutral-400)' };
 export function NotificationPanel({ title = '알림', items = [], onRead, onReadAll, onClose, width = 360, emptyText = '새 알림이 없습니다', style }) {

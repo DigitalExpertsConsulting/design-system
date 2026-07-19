@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function NumberField({ label, value, defaultValue = 0, onChange, min, max, step = 1, unit, disabled, style }) {
   const [internal, setInternal] = React.useState(defaultValue);

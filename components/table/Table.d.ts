@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface TableProps {
   columns?: Array<string | { key: string; label: string; align?: 'left' | 'center' | 'right'; sortable?: boolean }>;
   rows?: Array<Record<string, any>>;
@@ -9,4 +10,4 @@ export interface TableProps {
   defaultSortDir?: 'asc' | 'desc';
   style?: object;
 }
-export declare function Table(props: TableProps): JSX.Element;
+export declare function Table(props: TableProps): React.JSX.Element;

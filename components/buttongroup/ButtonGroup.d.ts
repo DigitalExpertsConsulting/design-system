@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface ButtonGroupProps {
   options?: Array<string | { value: string; label: string; disabled?: boolean }>;
   value?: string;
@@ -6,4 +7,4 @@ export interface ButtonGroupProps {
   size?: 'sm' | 'md';
   style?: object;
 }
-export declare function ButtonGroup(props: ButtonGroupProps): JSX.Element;
+export declare function ButtonGroup(props: ButtonGroupProps): React.JSX.Element;

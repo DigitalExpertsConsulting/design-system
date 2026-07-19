@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Combobox({ label, placeholder = '검색 또는 선택…', options = [], value, defaultValue, onChange, multi = false, defaultOpen = false, noResults = '검색 결과가 없습니다', style }) {
   const [query, setQuery] = React.useState('');

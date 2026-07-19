@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function DuelingPicklist({ options = [], value, defaultValue = [], onChange, titles = ['선택 가능', '선택됨'], height = 220, style }) {
   const [internal, setInternal] = React.useState(defaultValue);

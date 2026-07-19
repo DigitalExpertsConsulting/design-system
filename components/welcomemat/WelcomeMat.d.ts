@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface WelcomeMatProps {
   open?: boolean;
   title?: string;
@@ -7,4 +8,4 @@ export interface WelcomeMatProps {
   onStep?: (index: number) => void;
   style?: object;
 }
-export declare function WelcomeMat(props: WelcomeMatProps): JSX.Element;
+export declare function WelcomeMat(props: WelcomeMatProps): React.JSX.Element;

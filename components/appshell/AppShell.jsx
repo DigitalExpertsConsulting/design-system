@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function AppShell({ sidebar, header, sidebarWidth = 248, background = 'var(--neutral-50)', collapseBelow = 640, children, style }) {
   const [narrow, setNarrow] = React.useState(false);

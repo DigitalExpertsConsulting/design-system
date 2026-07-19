@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Tabs({ items = [], active, defaultActive, onChange, style }) {
   const first = items.length ? (typeof items[0] === 'string' ? items[0] : items[0].id) : undefined;

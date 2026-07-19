@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Select({ label, options = [], value, defaultValue, onChange, disabled, style }) {
   return (

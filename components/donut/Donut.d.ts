@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface DonutProps {
   data?: Array<{ label: string; value: number; color?: string }>;
   size?: number;
@@ -7,4 +8,4 @@ export interface DonutProps {
   showLegend?: boolean;
   style?: object;
 }
-export declare function Donut(props: DonutProps): JSX.Element;
+export declare function Donut(props: DonutProps): React.JSX.Element;

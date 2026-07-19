@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 const CAL_TONES = { brand: ['var(--brand-100)', 'var(--brand-700)'], purple: ['var(--purple-100)', 'var(--purple-700)'], teal: ['var(--teal-100)', 'var(--teal-700)'], orange: ['var(--orange-100)', 'var(--orange-700)'], success: ['var(--success-100)', 'var(--success-700)'], danger: ['var(--danger-100)', 'var(--danger-700)'] };
 const KD = ['일', '월', '화', '수', '목', '금', '토'];

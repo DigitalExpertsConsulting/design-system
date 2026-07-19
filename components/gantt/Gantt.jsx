@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 const GANTT_TONES = { brand: 'var(--chart-1)', purple: 'var(--chart-2)', teal: 'var(--chart-3)', orange: 'var(--chart-4)', pink: 'var(--chart-5)', success: 'var(--chart-6)', danger: 'var(--danger-600)' };
 const D = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).getTime(); };

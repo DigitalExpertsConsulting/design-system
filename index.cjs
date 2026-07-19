@@ -1,3 +1,4 @@
+'use client';
 // 자동 생성 파일 — 수정 금지. 원본: _ds_bundle.js, 생성: scripts/build-entries.js
 const React = require('react');
 const HTMLElement = globalThis.HTMLElement || class {};
@@ -12,6 +13,8 @@ const __ds_scope = {};
 
 // components/accordion/Accordion.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Accordion({
   items = [],
@@ -84,6 +87,8 @@ Object.assign(__ds_scope, { Accordion });
 
 // components/alert/Alert.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const ALERT_TONES = {
   info: ['var(--brand-50)', 'var(--brand-700)', 'var(--brand-200)'],
@@ -129,6 +134,8 @@ Object.assign(__ds_scope, { Alert });
 
 // components/appshell/AppShell.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function AppShell({
   sidebar,
@@ -261,6 +268,8 @@ Object.assign(__ds_scope, { AppShell });
 
 // components/avatar/Avatar.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const AVATAR_COLORS = [['var(--brand-100)', 'var(--brand-700)'], ['var(--purple-100)', 'var(--purple-700)'], ['var(--teal-100)', 'var(--teal-700)'], ['var(--pink-100)', 'var(--pink-700)'], ['var(--orange-100)', 'var(--orange-700)'], ['var(--success-100)', 'var(--success-700)']];
 function Avatar({
@@ -310,6 +319,8 @@ Object.assign(__ds_scope, { Avatar });
 
 // components/avatargroup/AvatarGroup.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const AG_COLORS = [['var(--brand-100)', 'var(--brand-700)'], ['var(--purple-100)', 'var(--purple-700)'], ['var(--teal-100)', 'var(--teal-700)'], ['var(--pink-100)', 'var(--pink-700)'], ['var(--orange-100)', 'var(--orange-700)'], ['var(--success-100)', 'var(--success-700)']];
 function AvatarGroup({
@@ -360,6 +371,8 @@ Object.assign(__ds_scope, { AvatarGroup });
 
 // components/badge/Badge.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const BADGE_TONES = {
   brand: ['var(--brand-100)', 'var(--brand-700)'],
@@ -413,6 +426,8 @@ Object.assign(__ds_scope, { Badge });
 
 // components/barchart/BarChart.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const BAR_TONES = {
   brand: ['var(--chart-1)', 'var(--brand-200)'],
@@ -515,6 +530,8 @@ Object.assign(__ds_scope, { BarChart });
 
 // components/breadcrumb/Breadcrumb.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Breadcrumb({
   items = [],
@@ -563,6 +580,8 @@ Object.assign(__ds_scope, { Breadcrumb });
 
 // components/button/Button.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Button({
   variant = 'primary',
@@ -670,6 +689,8 @@ Object.assign(__ds_scope, { Button });
 
 // components/buttongroup/ButtonGroup.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function ButtonGroup({
   options = [],
@@ -731,6 +752,8 @@ Object.assign(__ds_scope, { ButtonGroup });
 
 // components/calendar/Calendar.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const CAL_TONES = {
   brand: ['var(--brand-100)', 'var(--brand-700)'],
@@ -909,6 +932,8 @@ Object.assign(__ds_scope, { Calendar });
 
 // components/card/Card.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Card({
   title,
@@ -982,6 +1007,8 @@ Object.assign(__ds_scope, { Card });
 
 // components/checkbox/Checkbox.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Checkbox({
   checked,
@@ -1058,6 +1085,8 @@ Object.assign(__ds_scope, { Checkbox });
 
 // components/chip/Chip.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const CHIP_TONES = {
   brand: ['var(--brand-100)', 'var(--brand-700)'],
@@ -1117,6 +1146,8 @@ Object.assign(__ds_scope, { Chip });
 
 // components/combobox/Combobox.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Combobox({
   label,
@@ -1355,6 +1386,8 @@ Object.assign(__ds_scope, { Combobox });
 
 // components/container/Container.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Container({
   width = 'app',
@@ -1379,6 +1412,8 @@ Object.assign(__ds_scope, { Container });
 
 // components/datepicker/DatePicker.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const KDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 function DatePicker({
@@ -1517,6 +1552,8 @@ Object.assign(__ds_scope, { DatePicker });
 
 // components/donut/Donut.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const DONUT_SEQ = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)'];
 function Donut({
@@ -1640,6 +1677,8 @@ Object.assign(__ds_scope, { Donut });
 
 // components/drawer/Drawer.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Drawer({
   open = true,
@@ -1744,6 +1783,8 @@ Object.assign(__ds_scope, { Drawer });
 
 // components/dropdown/Dropdown.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Dropdown({
   label = '메뉴',
@@ -1869,6 +1910,8 @@ Object.assign(__ds_scope, { Dropdown });
 
 // components/duelingpicklist/DuelingPicklist.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function DuelingPicklist({
   options = [],
@@ -2005,6 +2048,8 @@ Object.assign(__ds_scope, { DuelingPicklist });
 
 // components/emptystate/EmptyState.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function EmptyState({
   title = '아직 항목이 없습니다',
@@ -2069,6 +2114,8 @@ Object.assign(__ds_scope, { EmptyState });
 
 // components/fileupload/FileUpload.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const FU_ICONS = {
   done: ['var(--success-100)', 'var(--success-700)'],
@@ -2210,6 +2257,8 @@ Object.assign(__ds_scope, { FileUpload });
 
 // components/fileviewer/FileViewer.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function FileViewer({
   open = true,
@@ -2424,6 +2473,8 @@ Object.assign(__ds_scope, { FileViewer });
 
 // components/formfield/FormField.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function FormField({
   label,
@@ -2472,6 +2523,8 @@ Object.assign(__ds_scope, { FormField });
 
 // components/gantt/Gantt.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const GANTT_TONES = {
   brand: 'var(--chart-1)',
@@ -2650,6 +2703,8 @@ Object.assign(__ds_scope, { Gantt });
 
 // components/grid/Grid.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Grid({
   columns = 3,
@@ -2672,12 +2727,14 @@ Object.assign(__ds_scope, { Grid });
 
 // components/icon/Icon.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const FLUENT_CACHE = {};
 function fluentFetch(name, size, variant) {
   const key = name + '_' + size + '_' + variant;
   if (!FLUENT_CACHE[key]) {
-    FLUENT_CACHE[key] = fetch('https://unpkg.com/@fluentui/svg-icons/icons/' + key + '.svg').then(r => {
+    FLUENT_CACHE[key] = fetch(((typeof window !== 'undefined' && window.DEX_FLUENT_BASE) || 'https://unpkg.com/@fluentui/svg-icons/icons/') + key + '.svg').then(r => {
       if (!r.ok) throw new Error(key);
       return r.text();
     }).then(t => t.replace(/fill="#[0-9a-fA-F]{3,6}"/g, 'fill="currentColor"'));
@@ -2730,12 +2787,14 @@ Object.assign(__ds_scope, { Icon });
 
 // components/iconbutton/IconButton.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const IB_CACHE = {};
 function ibFetch(name, size, variant) {
   const key = name + '_' + size + '_' + variant;
   if (!IB_CACHE[key]) {
-    IB_CACHE[key] = fetch('https://unpkg.com/@fluentui/svg-icons/icons/' + key + '.svg').then(r => {
+    IB_CACHE[key] = fetch(((typeof window !== 'undefined' && window.DEX_FLUENT_BASE) || 'https://unpkg.com/@fluentui/svg-icons/icons/') + key + '.svg').then(r => {
       if (!r.ok) throw new Error(key);
       return r.text();
     }).then(t => t.replace(/fill="#[0-9a-fA-F]{3,6}"/g, 'fill="currentColor"'));
@@ -2829,6 +2888,8 @@ Object.assign(__ds_scope, { IconButton });
 
 // components/imageviewer/ImageViewer.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function ImageViewer({
   open = true,
@@ -3010,6 +3071,8 @@ Object.assign(__ds_scope, { ImageViewer });
 
 // components/input/Input.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Input({
   label,
@@ -3073,6 +3136,8 @@ Object.assign(__ds_scope, { Input });
 
 // components/loader/Loader.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Loader({
   size = 24,
@@ -3114,6 +3179,8 @@ Object.assign(__ds_scope, { Loader });
 
 // components/menu/Menu.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Menu({
   items = [],
@@ -3221,6 +3288,8 @@ Object.assign(__ds_scope, { Menu });
 
 // components/modal/Modal.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Modal({
   open = true,
@@ -3323,6 +3392,8 @@ Object.assign(__ds_scope, { Modal });
 
 // components/notificationpanel/NotificationPanel.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const NP_TONES = {
   brand: 'var(--brand-600)',
@@ -3487,6 +3558,8 @@ Object.assign(__ds_scope, { NotificationPanel });
 
 // components/numberfield/NumberField.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function NumberField({
   label,
@@ -3597,6 +3670,8 @@ Object.assign(__ds_scope, { NumberField });
 
 // components/orgchart/OrgChart.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const ORG_TONES = {
   brand: ['var(--brand-600)', 'var(--color-fg-on-brand)'],
@@ -3701,6 +3776,8 @@ Object.assign(__ds_scope, { OrgChart });
 
 // components/pageheader/PageHeader.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function PageHeader({
   title,
@@ -3762,6 +3839,8 @@ Object.assign(__ds_scope, { PageHeader });
 
 // components/pagination/Pagination.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Pagination({
   page = 1,
@@ -3836,6 +3915,8 @@ Object.assign(__ds_scope, { Pagination });
 
 // components/path/Path.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Path({
   stages = [],
@@ -3904,6 +3985,8 @@ Object.assign(__ds_scope, { Path });
 
 // components/progress/Progress.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const PROGRESS_TONES = {
   brand: 'var(--brand-600)',
@@ -3961,6 +4044,8 @@ Object.assign(__ds_scope, { Progress });
 
 // components/progressring/ProgressRing.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const RING_TONES = {
   brand: 'var(--brand-600)',
@@ -4056,6 +4141,8 @@ Object.assign(__ds_scope, { ProgressRing });
 
 // components/radio/Radio.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Radio({
   options = [],
@@ -4135,6 +4222,8 @@ Object.assign(__ds_scope, { Radio });
 
 // components/relationmap/RelationMap.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const RM_TONES = {
   brand: ['var(--brand-600)', 'var(--color-fg-on-brand)', 'var(--brand-600)'],
@@ -4303,6 +4392,8 @@ Object.assign(__ds_scope, { RelationMap });
 
 // components/search/Search.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Search({
   placeholder = '검색…',
@@ -4399,6 +4490,8 @@ Object.assign(__ds_scope, { Search });
 
 // components/select/Select.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Select({
   label,
@@ -4456,6 +4549,8 @@ Object.assign(__ds_scope, { Select });
 
 // components/skeleton/Skeleton.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Skeleton({
   variant = 'text',
@@ -4515,6 +4610,8 @@ Object.assign(__ds_scope, { Skeleton });
 
 // components/slider/Slider.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Slider({
   min = 0,
@@ -4591,6 +4688,8 @@ Object.assign(__ds_scope, { Slider });
 
 // components/splitbutton/SplitButton.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function SplitButton({
   label = '실행',
@@ -4706,6 +4805,8 @@ Object.assign(__ds_scope, { SplitButton });
 
 // components/stack/Stack.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Stack({
   direction = 'column',
@@ -4733,6 +4834,8 @@ Object.assign(__ds_scope, { Stack });
 
 // components/statcard/StatCard.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function StatCard({
   label,
@@ -4833,6 +4936,8 @@ Object.assign(__ds_scope, { StatCard });
 
 // components/steps/Steps.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Steps({
   items = [],
@@ -4919,6 +5024,8 @@ Object.assign(__ds_scope, { Steps });
 
 // components/table/Table.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Table({
   columns = [],
@@ -5030,6 +5137,8 @@ Object.assign(__ds_scope, { Table });
 
 // components/tabs/Tabs.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Tabs({
   items = [],
@@ -5093,6 +5202,8 @@ Object.assign(__ds_scope, { Tabs });
 
 // components/textarea/Textarea.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Textarea({
   label,
@@ -5160,6 +5271,8 @@ Object.assign(__ds_scope, { Textarea });
 
 // components/timeline/Timeline.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const TL_TONES = {
   brand: 'var(--brand-600)',
@@ -5252,6 +5365,8 @@ Object.assign(__ds_scope, { Timeline });
 
 // components/toast/Toast.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const TOAST_TONES = {
   info: ['var(--brand-600)'],
@@ -5339,6 +5454,8 @@ Object.assign(__ds_scope, { Toast });
 
 // components/toggle/Toggle.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Toggle({
   checked,
@@ -5400,6 +5517,8 @@ Object.assign(__ds_scope, { Toggle });
 
 // components/tooltip/Tooltip.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Tooltip({
   content,
@@ -5467,6 +5586,8 @@ Object.assign(__ds_scope, { Tooltip });
 
 // components/tree/Tree.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function TreeNode({
   node,
@@ -5588,6 +5709,8 @@ Object.assign(__ds_scope, { Tree });
 
 // components/verticalnav/VerticalNav.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function VerticalNav({
   groups = [],
@@ -5679,6 +5802,8 @@ Object.assign(__ds_scope, { VerticalNav });
 
 // components/visualpicker/VisualPicker.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function VisualPicker({
   options = [],
@@ -5795,6 +5920,8 @@ Object.assign(__ds_scope, { VisualPicker });
 
 // components/welcomemat/WelcomeMat.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function WelcomeMat({
   open = true,
@@ -6631,6 +6758,136 @@ try { (() => {
   }
 })();
 })(); } catch (e) { __ds_ns.__errors.push({ path: "slides/deck-stage.js", error: String((e && e.message) || e) }); }
+
+// tailwind.preset.cjs
+try { (() => {
+// DEX Design System — Tailwind preset (generated from colors_and_type.css)
+// usage: tailwind.config.js → { presets: [require('@digitalexpertsconsulting/design-system/tailwind.preset.cjs')] }
+// Rule for AI agents: use ONLY these palette keys (bg-brand-600, text-neutral-900, …) — never Tailwind default colors.
+module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        "brand": {
+          "50": "#F0F6FF",
+          "100": "#DCEAFE",
+          "200": "#B9D6FD",
+          "300": "#8CBAFB",
+          "400": "#5D9BF7",
+          "500": "#3B84F2",
+          "600": "#1F6FEB",
+          "700": "#145AD0",
+          "800": "#0F47A8",
+          "900": "#0D3880",
+          "950": "#0A2657"
+        },
+        "navy": {
+          "50": "#F4F7FB",
+          "100": "#E1E8F3",
+          "200": "#C2D0E7",
+          "300": "#8FA8D4",
+          "400": "#5C7FC0",
+          "500": "#2C57A8",
+          "600": "#1E4691",
+          "700": "#163774",
+          "800": "#0E2A57",
+          "900": "#0A1F44",
+          "950": "#060F22"
+        },
+        "neutral": {
+          "50": "#F8FAFC",
+          "100": "#F1F4F8",
+          "200": "#E4E8EF",
+          "300": "#D1D6DE",
+          "400": "#9CA3AF",
+          "500": "#6B7280",
+          "600": "#4B5563",
+          "700": "#374151",
+          "800": "#1F2937",
+          "900": "#111827"
+        },
+        "success": {
+          "100": "#D9F6E7",
+          "200": "#B2E9CD",
+          "600": "#12B76A",
+          "700": "#0E9355"
+        },
+        "warning": {
+          "100": "#FEF0C7",
+          "200": "#FDDF9B",
+          "600": "#F79009",
+          "700": "#B95E04"
+        },
+        "danger": {
+          "100": "#FEE4E2",
+          "200": "#FEC9C5",
+          "600": "#F04438",
+          "700": "#D92D20"
+        },
+        "purple": {
+          "100": "#ECE9FE",
+          "600": "#7A5AF8",
+          "700": "#6941F5"
+        },
+        "teal": {
+          "100": "#CFF9FE",
+          "600": "#06AED4",
+          "700": "#0788A5"
+        },
+        "pink": {
+          "100": "#FCE7F6",
+          "600": "#EE46BC",
+          "700": "#D42BA2"
+        },
+        "orange": {
+          "100": "#FFEAD5",
+          "600": "#FB6514",
+          "700": "#DC5303"
+        },
+        "indigo": {
+          "100": "#E0EAFF",
+          "600": "#6172F3",
+          "700": "#444CE7"
+        },
+        "sky": {
+          "100": "#E0F2FE",
+          "600": "#0BA5EC",
+          "700": "#026AA2"
+        },
+        "lime": {
+          "100": "#E9FBD3",
+          "600": "#66C61C",
+          "700": "#4CA30D"
+        },
+        "gold": {
+          "100": "#FEF7C3",
+          "600": "#EAAA08",
+          "700": "#A15C07"
+        }
+      },
+      borderRadius: {
+        "xs": "6px",
+        "sm": "10px",
+        "md": "14px",
+        "lg": "20px",
+        "xl": "28px",
+        "pill": "999px"
+      },
+      boxShadow: {
+        "xs": "0 1px 2px rgba(16, 63, 145, 0.05)",
+        "sm": "0 2px 8px rgba(16, 63, 145, 0.06)",
+        "md": "0 8px 24px rgba(16, 63, 145, 0.08)",
+        "lg": "0 16px 48px rgba(16, 63, 145, 0.10)",
+        "xl": "0 24px 72px rgba(16, 63, 145, 0.14)"
+      },
+      fontFamily: {
+        sans: ["'Pretendard Variable'", "Pretendard", "sans-serif"],
+        mono: ["'JetBrains Mono'", "monospace"]
+      }
+    }
+  }
+};
+})(); } catch (e) { __ds_ns.__errors.push({ path: "tailwind.preset.cjs", error: String((e && e.message) || e) }); }
 
 __ds_ns.Accordion = __ds_scope.Accordion;
 

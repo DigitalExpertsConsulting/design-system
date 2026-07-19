@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface SkeletonProps {
   variant?: 'text' | 'rect' | 'circle';
   width?: number | string;
@@ -6,4 +7,4 @@ export interface SkeletonProps {
   lines?: number;
   style?: object;
 }
-export declare function Skeleton(props: SkeletonProps): JSX.Element;
+export declare function Skeleton(props: SkeletonProps): React.JSX.Element;

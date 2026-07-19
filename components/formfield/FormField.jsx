@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function FormField({ label, required, error, helper, children, style }) {
   return (

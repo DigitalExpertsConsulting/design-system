@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface ProgressRingProps {
   value?: number;
   size?: number;
@@ -7,4 +8,4 @@ export interface ProgressRingProps {
   showValue?: boolean;
   style?: object;
 }
-export declare function ProgressRing(props: ProgressRingProps): JSX.Element;
+export declare function ProgressRing(props: ProgressRingProps): React.JSX.Element;

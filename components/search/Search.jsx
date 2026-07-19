@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Search({ placeholder = '검색…', value, defaultValue, onChange, onClear, size = 'md', style }) {
   const [internal, setInternal] = React.useState(defaultValue || '');

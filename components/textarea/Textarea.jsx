@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Textarea({ label, placeholder, value, defaultValue, onChange, rows = 4, error, helper, disabled, maxLength, style }) {
   return (

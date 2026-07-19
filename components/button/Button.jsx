@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Button({ variant = 'primary', size = 'md', disabled, loading, fullWidth, children, onClick, style }) {
   const sizes = {

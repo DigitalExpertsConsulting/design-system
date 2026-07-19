@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface ComboboxProps {
   label?: string;
   placeholder?: string;
@@ -10,4 +11,4 @@ export interface ComboboxProps {
   noResults?: string;
   style?: object;
 }
-export declare function Combobox(props: ComboboxProps): JSX.Element;
+export declare function Combobox(props: ComboboxProps): React.JSX.Element;

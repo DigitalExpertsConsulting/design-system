@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Menu({ items = [], onSelect, width = 200, style }) {
   const ref = React.useRef(null);

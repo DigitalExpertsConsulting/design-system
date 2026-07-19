@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface CardProps {
   title?: string;
   subtitle?: string;
@@ -7,4 +8,4 @@ export interface CardProps {
   style?: object;
   children?: any;
 }
-export declare function Card(props: CardProps): JSX.Element;
+export declare function Card(props: CardProps): React.JSX.Element;

@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface CheckboxProps {
   checked?: boolean;
   defaultChecked?: boolean;
@@ -6,4 +7,4 @@ export interface CheckboxProps {
   disabled?: boolean;
   style?: object;
 }
-export declare function Checkbox(props: CheckboxProps): JSX.Element;
+export declare function Checkbox(props: CheckboxProps): React.JSX.Element;

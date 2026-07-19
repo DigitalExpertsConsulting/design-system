@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Path({ stages = [], current = 0, onSelect, style }) {
   return (

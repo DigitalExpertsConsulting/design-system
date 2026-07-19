@@ -1,0 +1,267 @@
+# DEX Consulting Design System — llms.txt
+AI 에이전트용 사용 규칙 요약. 상세는 README.md, 브랜드 규칙은 SKILL.md.
+
+## Core rules (must follow)
+- Tokens only: never raw hex. Import tokens: "@digitalexpertsconsulting/design-system/tokens.css". Primary #1F6FEB = --brand-600 → use var(--color-bg-brand) etc.
+- Font: Pretendard Variable (Hangul+Latin). Numbers in tables: font-variant-numeric tabular-nums, right-aligned.
+- One primary Button per screen. Destructive = variant "danger" + confirm modal, target named in the label.
+- Korean copy, polite-formal (~합니다). English proper nouns kept as-is ("Power BI"). No emoji.
+- Radius: 10px buttons/inputs, 14px cards. Shadows blue-tinted rgba(16,63,145,…), never black.
+- Status: color + text badge, never color alone. Dark mode: data-theme="dark" on <html>, semantic tokens swap automatically.
+- Charts: time trend = line, comparison = bar, composition = donut (≤6 seg). Data labels ON by default. No dual axis, no 3D.
+- Editable tables: dirty cell = #FFFBEB bg + orange corner marker, batch commit via bottom save bar, save = 1 revision (audit log).
+- Audit: every read/create/update/delete/export of business data must be loggable (append-only).
+
+## Components (63) — all are client components ('use client')
+### Accordion
+import: @digitalexpertsconsulting/design-system/components/accordion/Accordion.jsx
+props: items?: Array<{ id: string; title: string; content?: any
+
+### Alert
+import: @digitalexpertsconsulting/design-system/components/alert/Alert.jsx
+props: tone?: 'info' | 'success' | 'warning' | 'danger' · title?: string · style?: object · children?: any
+
+### AppShell
+import: @digitalexpertsconsulting/design-system/components/appshell/AppShell.jsx
+props: sidebar?: any · header?: any · sidebarWidth?: number · background?: string · style?: object · children?: any
+
+### Avatar
+import: @digitalexpertsconsulting/design-system/components/avatar/Avatar.jsx
+props: name?: string · src?: string · size?: number · colorIndex?: number · style?: object
+
+### AvatarGroup
+import: @digitalexpertsconsulting/design-system/components/avatargroup/AvatarGroup.jsx
+props: names?: string[] · max?: number · size?: number · style?: object
+
+### Badge
+import: @digitalexpertsconsulting/design-system/components/badge/Badge.jsx
+props: tone?: 'brand' | 'neutral' | 'success' | 'warning' | 'danger' | 'purple' | 'teal' | 'pink' | 'orange' | 'indigo' | 'sky' | 'lime' | 'gold' · solid?: boolean · dot?: boolean · style?: object · children?: any
+
+### BarChart
+import: @digitalexpertsconsulting/design-system/components/barchart/BarChart.jsx
+props: data?: Array<{ label: string; value: number
+
+### Breadcrumb
+import: @digitalexpertsconsulting/design-system/components/breadcrumb/Breadcrumb.jsx
+props: items?: Array<string | { label: string; href?: string
+
+### Button
+import: @digitalexpertsconsulting/design-system/components/button/Button.jsx
+props: variant?: 'primary' | 'gradient' | 'secondary' | 'tinted' | 'ghost' | 'danger' · size?: 'sm' | 'md' | 'lg' · disabled?: boolean · loading?: boolean · fullWidth?: boolean · onClick?: () => void · style?: object · children?: any
+
+### ButtonGroup
+import: @digitalexpertsconsulting/design-system/components/buttongroup/ButtonGroup.jsx
+props: options?: Array<string | { value: string; label: string; disabled?: boolean
+
+### Calendar
+import: @digitalexpertsconsulting/design-system/components/calendar/Calendar.jsx
+props: month?: string · events?: Array<{ date: string; label: string; tone?: string
+
+### Card
+import: @digitalexpertsconsulting/design-system/components/card/Card.jsx
+props: title?: string · subtitle?: string · actions?: any · footer?: any · padding?: number | string · style?: object · children?: any
+
+### Checkbox
+import: @digitalexpertsconsulting/design-system/components/checkbox/Checkbox.jsx
+props: checked?: boolean · defaultChecked?: boolean · onChange?: (checked: boolean) => void · label?: string · disabled?: boolean · style?: object
+
+### Chip
+import: @digitalexpertsconsulting/design-system/components/chip/Chip.jsx
+props: tone?: 'brand' | 'neutral' | 'purple' | 'teal' | 'pink' | 'orange' | 'success' | 'indigo' | 'sky' | 'lime' | 'gold' · onDelete?: () => void · disabled?: boolean · style?: object · children?: any
+
+### Combobox
+import: @digitalexpertsconsulting/design-system/components/combobox/Combobox.jsx
+props: label?: string · placeholder?: string · options?: Array<string | { value: string; label: string
+
+### Container
+import: @digitalexpertsconsulting/design-system/components/container/Container.jsx
+props: width?: 'marketing' | 'app' | number · padding?: string · style?: object · children?: any
+
+### DatePicker
+import: @digitalexpertsconsulting/design-system/components/datepicker/DatePicker.jsx
+props: value?: string · defaultValue?: string · onChange?: (date: string) => void · style?: object
+
+### Donut
+import: @digitalexpertsconsulting/design-system/components/donut/Donut.jsx
+props: data?: Array<{ label: string; value: number; color?: string
+
+### Drawer
+import: @digitalexpertsconsulting/design-system/components/drawer/Drawer.jsx
+props: open?: boolean · title?: string · onClose?: () => void · footer?: any · width?: number | string · side?: 'left' | 'right' · style?: object · children?: any
+
+### Dropdown
+import: @digitalexpertsconsulting/design-system/components/dropdown/Dropdown.jsx
+props: label?: string · items?: Array<'-' | { id: string; label: string; danger?: boolean; disabled?: boolean
+
+### DuelingPicklist
+import: @digitalexpertsconsulting/design-system/components/duelingpicklist/DuelingPicklist.jsx
+props: options?: Array<string | { value: string; label: string
+
+### EmptyState
+import: @digitalexpertsconsulting/design-system/components/emptystate/EmptyState.jsx
+props: title?: string · description?: string · action?: any · visual?: any · style?: object
+
+### FileUpload
+import: @digitalexpertsconsulting/design-system/components/fileupload/FileUpload.jsx
+props: hint?: string · files?: Array<{ name: string; size?: string; status?: 'done' | 'uploading' | 'error'; message?: string
+
+### FileViewer
+import: @digitalexpertsconsulting/design-system/components/fileviewer/FileViewer.jsx
+props: open?: boolean · name?: string · meta?: string · page?: number · totalPages?: number · onPage?: (page: number) => void · onDownload?: () => void · onClose?: () => void · style?: object · children?: any
+
+### FormField
+import: @digitalexpertsconsulting/design-system/components/formfield/FormField.jsx
+props: label?: string · required?: boolean · error?: string · helper?: string · style?: object · children?: any
+
+### Gantt
+import: @digitalexpertsconsulting/design-system/components/gantt/Gantt.jsx
+props: tasks?: Array<{ label: string; start: string; end: string; tone?: string; progress?: number
+
+### Grid
+import: @digitalexpertsconsulting/design-system/components/grid/Grid.jsx
+props: columns?: number · minItemWidth?: number | string · gap?: number | string · style?: object · children?: any
+
+### Icon
+import: @digitalexpertsconsulting/design-system/components/icon/Icon.jsx
+props: name?: string · size?: number · variant?: 'regular' | 'filled' · color?: string · style?: object
+
+### IconButton
+import: @digitalexpertsconsulting/design-system/components/iconbutton/IconButton.jsx
+props: icon?: string · label?: string · variant?: 'ghost' | 'secondary' | 'primary' | 'tinted' · size?: 'sm' | 'md' | 'lg' · disabled?: boolean · onClick?: () => void · style?: object
+
+### ImageViewer
+import: @digitalexpertsconsulting/design-system/components/imageviewer/ImageViewer.jsx
+props: open?: boolean · images?: Array<{ src?: string; label?: string
+
+### Input
+import: @digitalexpertsconsulting/design-system/components/input/Input.jsx
+props: label?: string · placeholder?: string · value?: string · defaultValue?: string · onChange?: (value: string) => void · type?: string · error?: string · helper?: string · disabled?: boolean · style?: object
+
+### Loader
+import: @digitalexpertsconsulting/design-system/components/loader/Loader.jsx
+props: size?: number · color?: string · label?: string · style?: object
+
+### Menu
+import: @digitalexpertsconsulting/design-system/components/menu/Menu.jsx
+props: items?: Array<'-' | { heading: string
+
+### Modal
+import: @digitalexpertsconsulting/design-system/components/modal/Modal.jsx
+props: open?: boolean · title?: string · onClose?: () => void · footer?: any · width?: number | string · style?: object · children?: any
+
+### NotificationPanel
+import: @digitalexpertsconsulting/design-system/components/notificationpanel/NotificationPanel.jsx
+props: title?: string · items?: Array<{ title: string; description?: string; time?: string; unread?: boolean; tone?: string
+
+### NumberField
+import: @digitalexpertsconsulting/design-system/components/numberfield/NumberField.jsx
+props: label?: string · value?: number · defaultValue?: number · onChange?: (value: number) => void · min?: number · max?: number · step?: number · unit?: string · disabled?: boolean · style?: object
+
+### OrgChart
+import: @digitalexpertsconsulting/design-system/components/orgchart/OrgChart.jsx
+props: root?: { name: string; title?: string; tone?: 'brand' | 'light' | 'neutral'; children?: any[]
+
+### PageHeader
+import: @digitalexpertsconsulting/design-system/components/pageheader/PageHeader.jsx
+props: title?: string · subtitle?: string · breadcrumb?: any · actions?: any · tabs?: any · style?: object
+
+### Pagination
+import: @digitalexpertsconsulting/design-system/components/pagination/Pagination.jsx
+props: page?: number · totalPages?: number · onChange?: (page: number) => void · style?: object
+
+### Path
+import: @digitalexpertsconsulting/design-system/components/path/Path.jsx
+props: stages?: Array<string | { label: string
+
+### Progress
+import: @digitalexpertsconsulting/design-system/components/progress/Progress.jsx
+props: value?: number · tone?: 'brand' | 'success' | 'warning' | 'danger' | 'purple' | 'teal' · showLabel?: boolean · height?: number · style?: object
+
+### ProgressRing
+import: @digitalexpertsconsulting/design-system/components/progressring/ProgressRing.jsx
+props: value?: number · size?: number · thickness?: number · tone?: 'brand' | 'success' | 'warning' | 'danger' | 'purple' | 'teal' · label?: string · showValue?: boolean · style?: object
+
+### Radio
+import: @digitalexpertsconsulting/design-system/components/radio/Radio.jsx
+props: options?: Array<string | { value: string; label: string; disabled?: boolean
+
+### RelationMap
+import: @digitalexpertsconsulting/design-system/components/relationmap/RelationMap.jsx
+props: nodes?: Array<{ id: string; label: string; sublabel?: string; tone?: 'brand' | 'light' | 'neutral' | 'purple' | 'teal' | 'orange'
+
+### Search
+import: @digitalexpertsconsulting/design-system/components/search/Search.jsx
+props: placeholder?: string · value?: string · defaultValue?: string · onChange?: (value: string) => void · onClear?: () => void · size?: 'sm' | 'md' · style?: object
+
+### Select
+import: @digitalexpertsconsulting/design-system/components/select/Select.jsx
+props: label?: string · options?: Array<string | { value: string; label: string
+
+### Skeleton
+import: @digitalexpertsconsulting/design-system/components/skeleton/Skeleton.jsx
+props: variant?: 'text' | 'rect' | 'circle' · width?: number | string · height?: number | string · size?: number · lines?: number · style?: object
+
+### Slider
+import: @digitalexpertsconsulting/design-system/components/slider/Slider.jsx
+props: min?: number · max?: number · step?: number · value?: number · defaultValue?: number · onChange?: (value: number) => void · label?: string · unit?: string · disabled?: boolean · style?: object
+
+### SplitButton
+import: @digitalexpertsconsulting/design-system/components/splitbutton/SplitButton.jsx
+props: label?: string · onClick?: () => void · items?: Array<{ id: string; label: string; danger?: boolean
+
+### Stack
+import: @digitalexpertsconsulting/design-system/components/stack/Stack.jsx
+props: direction?: 'row' | 'column' · gap?: number | string · align?: string · justify?: string · wrap?: boolean · style?: object · children?: any
+
+### StatCard
+import: @digitalexpertsconsulting/design-system/components/statcard/StatCard.jsx
+props: label?: string · value?: string | number · unit?: string · delta?: string · deltaPositive?: boolean · sparkline?: number[] · style?: object
+
+### Steps
+import: @digitalexpertsconsulting/design-system/components/steps/Steps.jsx
+props: items?: Array<string | { label: string; description?: string
+
+### Table
+import: @digitalexpertsconsulting/design-system/components/table/Table.jsx
+props: columns?: Array<string | { key: string; label: string; align?: 'left' | 'center' | 'right'; sortable?: boolean
+
+### Tabs
+import: @digitalexpertsconsulting/design-system/components/tabs/Tabs.jsx
+props: items?: Array<string | { id: string; label: string; count?: number
+
+### Textarea
+import: @digitalexpertsconsulting/design-system/components/textarea/Textarea.jsx
+props: label?: string · placeholder?: string · value?: string · defaultValue?: string · onChange?: (value: string) => void · rows?: number · error?: string · helper?: string · disabled?: boolean · maxLength?: number · style?: object
+
+### Timeline
+import: @digitalexpertsconsulting/design-system/components/timeline/Timeline.jsx
+props: items?: Array<{ title: string; time?: string; description?: string; tone?: string
+
+### Toast
+import: @digitalexpertsconsulting/design-system/components/toast/Toast.jsx
+props: tone?: 'info' | 'success' | 'warning' | 'danger' · title?: string · action?: any · onClose?: () => void · style?: object · children?: any
+
+### Toggle
+import: @digitalexpertsconsulting/design-system/components/toggle/Toggle.jsx
+props: checked?: boolean · defaultChecked?: boolean · onChange?: (checked: boolean) => void · label?: string · disabled?: boolean · style?: object
+
+### Tooltip
+import: @digitalexpertsconsulting/design-system/components/tooltip/Tooltip.jsx
+props: content?: string · position?: 'top' | 'bottom' | 'left' | 'right' · open?: boolean · style?: object · children?: any
+
+### Tree
+import: @digitalexpertsconsulting/design-system/components/tree/Tree.jsx
+props: items?: Array<{ id: string; label: string; count?: number; children?: any[]
+
+### VerticalNav
+import: @digitalexpertsconsulting/design-system/components/verticalnav/VerticalNav.jsx
+props: groups?: Array<{ label?: string; items: Array<{ id: string; label: string; badge?: string
+
+### VisualPicker
+import: @digitalexpertsconsulting/design-system/components/visualpicker/VisualPicker.jsx
+props: options?: Array<{ value: string; label: string; description?: string; eyebrow?: string; meta?: string; disabled?: boolean
+
+### WelcomeMat
+import: @digitalexpertsconsulting/design-system/components/welcomemat/WelcomeMat.jsx
+props: open?: boolean · title?: string · subtitle?: string · steps?: Array<{ title: string; description?: string; done?: boolean
+

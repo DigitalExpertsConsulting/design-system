@@ -79,7 +79,8 @@
               "components/verticalnav/**",
               "components/visualpicker/**",
               "components/welcomemat/**",
-              "slides/**"
+              "slides/**",
+              "tailwind.preset.cjs"
             ],
             "message": "Import design-system components from 'index.js', not component internals."
           }

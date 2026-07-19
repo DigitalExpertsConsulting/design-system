@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Accordion({ items = [], defaultOpen, allowMultiple = false, style }) {
   const [open, setOpen] = React.useState(defaultOpen ? [defaultOpen] : []);

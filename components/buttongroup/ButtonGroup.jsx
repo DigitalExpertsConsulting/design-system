@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function ButtonGroup({ options = [], value, defaultValue, onChange, size = 'md', style }) {
   const opts = options.map((o) => (typeof o === 'string' ? { value: o, label: o } : o));

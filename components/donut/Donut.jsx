@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 const DONUT_SEQ = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)'];
 export function Donut({ data = [], size = 160, thickness = 22, centerLabel, centerValue, showLegend = true, style }) {

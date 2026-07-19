@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface FormFieldProps {
   label?: string;
   required?: boolean;
@@ -6,4 +7,4 @@ export interface FormFieldProps {
   style?: object;
   children?: any;
 }
-export declare function FormField(props: FormFieldProps): JSX.Element;
+export declare function FormField(props: FormFieldProps): React.JSX.Element;

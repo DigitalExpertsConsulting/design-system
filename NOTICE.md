@@ -4,7 +4,8 @@ NOTICE — Third-party & brand assets
 
 1. Pretendard (fonts/) — SIL Open Font License 1.1. © Kil Hyung-jin.
 2. JetBrains Mono (fonts/) — SIL Open Font License 1.1. © JetBrains.
-3. Fluent UI System Icons — MIT License. © Microsoft. Icon/IconButton 컴포넌트가 런타임에 참조.
+3. Fluent UI System Icons — MIT License. © Microsoft. Icon/IconButton 컴포넌트가 런타임에 참조하며,
+   자주 쓰는 아이콘 128종은 assets/icons/ 에 로컬 동봉 (@fluentui/svg-icons 원본 그대로).
 4. Microsoft 제품 아이콘 (assets/ms_*.svg, Power Platform 세트 등)
    — Microsoft 소유의 상표/브랜드 자산입니다. 본 저장소에는 **제품 설명·문서·데모 화면에서
    해당 Microsoft 제품을 지칭하는 용도로만** 포함되어 있습니다.

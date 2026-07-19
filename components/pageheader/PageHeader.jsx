@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function PageHeader({ title, subtitle, breadcrumb, actions, tabs, style }) {
   return (

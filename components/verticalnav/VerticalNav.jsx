@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function VerticalNav({ groups = [], active, onNavigate, style }) {
   return (

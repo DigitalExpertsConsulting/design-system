@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 const KDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 export function DatePicker({ value, defaultValue, onChange, style }) {

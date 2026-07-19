@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"DEXConsultingDesignSystem_019de4","components":[{"name":"Accordion","sourcePath":"components/accordion/Accordion.jsx"},{"name":"Alert","sourcePath":"components/alert/Alert.jsx"},{"name":"AppShell","sourcePath":"components/appshell/AppShell.jsx"},{"name":"Avatar","sourcePath":"components/avatar/Avatar.jsx"},{"name":"AvatarGroup","sourcePath":"components/avatargroup/AvatarGroup.jsx"},{"name":"Badge","sourcePath":"components/badge/Badge.jsx"},{"name":"BarChart","sourcePath":"components/barchart/BarChart.jsx"},{"name":"Breadcrumb","sourcePath":"components/breadcrumb/Breadcrumb.jsx"},{"name":"Button","sourcePath":"components/button/Button.jsx"},{"name":"ButtonGroup","sourcePath":"components/buttongroup/ButtonGroup.jsx"},{"name":"Calendar","sourcePath":"components/calendar/Calendar.jsx"},{"name":"Card","sourcePath":"components/card/Card.jsx"},{"name":"Checkbox","sourcePath":"components/checkbox/Checkbox.jsx"},{"name":"Chip","sourcePath":"components/chip/Chip.jsx"},{"name":"Combobox","sourcePath":"components/combobox/Combobox.jsx"},{"name":"Container","sourcePath":"components/container/Container.jsx"},{"name":"DatePicker","sourcePath":"components/datepicker/DatePicker.jsx"},{"name":"Donut","sourcePath":"components/donut/Donut.jsx"},{"name":"Drawer","sourcePath":"components/drawer/Drawer.jsx"},{"name":"Dropdown","sourcePath":"components/dropdown/Dropdown.jsx"},{"name":"DuelingPicklist","sourcePath":"components/duelingpicklist/DuelingPicklist.jsx"},{"name":"EmptyState","sourcePath":"components/emptystate/EmptyState.jsx"},{"name":"FileUpload","sourcePath":"components/fileupload/FileUpload.jsx"},{"name":"FileViewer","sourcePath":"components/fileviewer/FileViewer.jsx"},{"name":"FormField","sourcePath":"components/formfield/FormField.jsx"},{"name":"Gantt","sourcePath":"components/gantt/Gantt.jsx"},{"name":"Grid","sourcePath":"components/grid/Grid.jsx"},{"name":"Icon","sourcePath":"components/icon/Icon.jsx"},{"name":"IconButton","sourcePath":"components/iconbutton/IconButton.jsx"},{"name":"ImageViewer","sourcePath":"components/imageviewer/ImageViewer.jsx"},{"name":"Input","sourcePath":"components/input/Input.jsx"},{"name":"Loader","sourcePath":"components/loader/Loader.jsx"},{"name":"Menu","sourcePath":"components/menu/Menu.jsx"},{"name":"Modal","sourcePath":"components/modal/Modal.jsx"},{"name":"NotificationPanel","sourcePath":"components/notificationpanel/NotificationPanel.jsx"},{"name":"NumberField","sourcePath":"components/numberfield/NumberField.jsx"},{"name":"OrgChart","sourcePath":"components/orgchart/OrgChart.jsx"},{"name":"PageHeader","sourcePath":"components/pageheader/PageHeader.jsx"},{"name":"Pagination","sourcePath":"components/pagination/Pagination.jsx"},{"name":"Path","sourcePath":"components/path/Path.jsx"},{"name":"Progress","sourcePath":"components/progress/Progress.jsx"},{"name":"ProgressRing","sourcePath":"components/progressring/ProgressRing.jsx"},{"name":"Radio","sourcePath":"components/radio/Radio.jsx"},{"name":"RelationMap","sourcePath":"components/relationmap/RelationMap.jsx"},{"name":"Search","sourcePath":"components/search/Search.jsx"},{"name":"Select","sourcePath":"components/select/Select.jsx"},{"name":"Skeleton","sourcePath":"components/skeleton/Skeleton.jsx"},{"name":"Slider","sourcePath":"components/slider/Slider.jsx"},{"name":"SplitButton","sourcePath":"components/splitbutton/SplitButton.jsx"},{"name":"Stack","sourcePath":"components/stack/Stack.jsx"},{"name":"StatCard","sourcePath":"components/statcard/StatCard.jsx"},{"name":"Steps","sourcePath":"components/steps/Steps.jsx"},{"name":"Table","sourcePath":"components/table/Table.jsx"},{"name":"Tabs","sourcePath":"components/tabs/Tabs.jsx"},{"name":"Textarea","sourcePath":"components/textarea/Textarea.jsx"},{"name":"Timeline","sourcePath":"components/timeline/Timeline.jsx"},{"name":"Toast","sourcePath":"components/toast/Toast.jsx"},{"name":"Toggle","sourcePath":"components/toggle/Toggle.jsx"},{"name":"Tooltip","sourcePath":"components/tooltip/Tooltip.jsx"},{"name":"Tree","sourcePath":"components/tree/Tree.jsx"},{"name":"VerticalNav","sourcePath":"components/verticalnav/VerticalNav.jsx"},{"name":"VisualPicker","sourcePath":"components/visualpicker/VisualPicker.jsx"},{"name":"WelcomeMat","sourcePath":"components/welcomemat/WelcomeMat.jsx"}],"sourceHashes":{"components/accordion/Accordion.jsx":"4fe3d6f0ae13","components/alert/Alert.jsx":"42e2237329d3","components/appshell/AppShell.jsx":"31706248ead8","components/avatar/Avatar.jsx":"56b9f0743fb8","components/avatargroup/AvatarGroup.jsx":"bc83c474d91e","components/badge/Badge.jsx":"8e117891d4a7","components/barchart/BarChart.jsx":"fa106cf7f1ed","components/breadcrumb/Breadcrumb.jsx":"1907f6c26dc5","components/button/Button.jsx":"38de4cc1e008","components/buttongroup/ButtonGroup.jsx":"076993727fbe","components/calendar/Calendar.jsx":"c8676a21c42d","components/card/Card.jsx":"3ea22dc57142","components/checkbox/Checkbox.jsx":"9a9d8a053e43","components/chip/Chip.jsx":"18aaeb896a5a","components/combobox/Combobox.jsx":"e025f5eca91f","components/container/Container.jsx":"fe41e6487f06","components/datepicker/DatePicker.jsx":"b16ea1bd590c","components/donut/Donut.jsx":"4c54c5173e21","components/drawer/Drawer.jsx":"08d7c09214ad","components/dropdown/Dropdown.jsx":"8d7cdfbced74","components/duelingpicklist/DuelingPicklist.jsx":"642345bc1da2","components/emptystate/EmptyState.jsx":"4b5f24dccc86","components/fileupload/FileUpload.jsx":"b204ec8ce167","components/fileviewer/FileViewer.jsx":"b00248821c42","components/formfield/FormField.jsx":"c9e6f04bd064","components/gantt/Gantt.jsx":"2d7568db8dec","components/grid/Grid.jsx":"399f01c98ccf","components/icon/Icon.jsx":"bbf6590f8732","components/iconbutton/IconButton.jsx":"0b18c1b2e38b","components/imageviewer/ImageViewer.jsx":"dacfffdd1309","components/input/Input.jsx":"19d29e264518","components/loader/Loader.jsx":"b7fe2b984b47","components/menu/Menu.jsx":"cb21909cbf10","components/modal/Modal.jsx":"311211a92ef8","components/notificationpanel/NotificationPanel.jsx":"bc131f2b16c4","components/numberfield/NumberField.jsx":"ac963c1c44f8","components/orgchart/OrgChart.jsx":"1d1791870c02","components/pageheader/PageHeader.jsx":"ea4800c8ed41","components/pagination/Pagination.jsx":"619d9ac0bc8f","components/path/Path.jsx":"bbb95dfe1fe7","components/progress/Progress.jsx":"9f34a6c5144f","components/progressring/ProgressRing.jsx":"e7e429d42488","components/radio/Radio.jsx":"93ca6ae9154b","components/relationmap/RelationMap.jsx":"39d2961f6d35","components/search/Search.jsx":"8369a2776c5c","components/select/Select.jsx":"ffeba0ab7011","components/skeleton/Skeleton.jsx":"11bf4204a1bc","components/slider/Slider.jsx":"fee9f0c417ae","components/splitbutton/SplitButton.jsx":"a1902e80c476","components/stack/Stack.jsx":"cb08ab8c7054","components/statcard/StatCard.jsx":"08a7510c4271","components/steps/Steps.jsx":"fb50614dfc99","components/table/Table.jsx":"e27cd80447d2","components/tabs/Tabs.jsx":"2be78e9b3978","components/textarea/Textarea.jsx":"8102514785c0","components/timeline/Timeline.jsx":"56e73a4489e2","components/toast/Toast.jsx":"cde0834dbd28","components/toggle/Toggle.jsx":"6a28ae6cf2bd","components/tooltip/Tooltip.jsx":"ff23b77b9f7d","components/tree/Tree.jsx":"9b867f711611","components/verticalnav/VerticalNav.jsx":"0384ad7db23c","components/visualpicker/VisualPicker.jsx":"e3d5285f5421","components/welcomemat/WelcomeMat.jsx":"9045a0d51638","slides/deck-stage.js":"ad1c016a6256"},"inlinedExternals":[],"unexposedExports":[]} */
+/* @ds-bundle: {"format":4,"namespace":"DEXConsultingDesignSystem_019de4","components":[{"name":"Accordion","sourcePath":"components/accordion/Accordion.jsx"},{"name":"Alert","sourcePath":"components/alert/Alert.jsx"},{"name":"AppShell","sourcePath":"components/appshell/AppShell.jsx"},{"name":"Avatar","sourcePath":"components/avatar/Avatar.jsx"},{"name":"AvatarGroup","sourcePath":"components/avatargroup/AvatarGroup.jsx"},{"name":"Badge","sourcePath":"components/badge/Badge.jsx"},{"name":"BarChart","sourcePath":"components/barchart/BarChart.jsx"},{"name":"Breadcrumb","sourcePath":"components/breadcrumb/Breadcrumb.jsx"},{"name":"Button","sourcePath":"components/button/Button.jsx"},{"name":"ButtonGroup","sourcePath":"components/buttongroup/ButtonGroup.jsx"},{"name":"Calendar","sourcePath":"components/calendar/Calendar.jsx"},{"name":"Card","sourcePath":"components/card/Card.jsx"},{"name":"Checkbox","sourcePath":"components/checkbox/Checkbox.jsx"},{"name":"Chip","sourcePath":"components/chip/Chip.jsx"},{"name":"Combobox","sourcePath":"components/combobox/Combobox.jsx"},{"name":"Container","sourcePath":"components/container/Container.jsx"},{"name":"DatePicker","sourcePath":"components/datepicker/DatePicker.jsx"},{"name":"Donut","sourcePath":"components/donut/Donut.jsx"},{"name":"Drawer","sourcePath":"components/drawer/Drawer.jsx"},{"name":"Dropdown","sourcePath":"components/dropdown/Dropdown.jsx"},{"name":"DuelingPicklist","sourcePath":"components/duelingpicklist/DuelingPicklist.jsx"},{"name":"EmptyState","sourcePath":"components/emptystate/EmptyState.jsx"},{"name":"FileUpload","sourcePath":"components/fileupload/FileUpload.jsx"},{"name":"FileViewer","sourcePath":"components/fileviewer/FileViewer.jsx"},{"name":"FormField","sourcePath":"components/formfield/FormField.jsx"},{"name":"Gantt","sourcePath":"components/gantt/Gantt.jsx"},{"name":"Grid","sourcePath":"components/grid/Grid.jsx"},{"name":"Icon","sourcePath":"components/icon/Icon.jsx"},{"name":"IconButton","sourcePath":"components/iconbutton/IconButton.jsx"},{"name":"ImageViewer","sourcePath":"components/imageviewer/ImageViewer.jsx"},{"name":"Input","sourcePath":"components/input/Input.jsx"},{"name":"Loader","sourcePath":"components/loader/Loader.jsx"},{"name":"Menu","sourcePath":"components/menu/Menu.jsx"},{"name":"Modal","sourcePath":"components/modal/Modal.jsx"},{"name":"NotificationPanel","sourcePath":"components/notificationpanel/NotificationPanel.jsx"},{"name":"NumberField","sourcePath":"components/numberfield/NumberField.jsx"},{"name":"OrgChart","sourcePath":"components/orgchart/OrgChart.jsx"},{"name":"PageHeader","sourcePath":"components/pageheader/PageHeader.jsx"},{"name":"Pagination","sourcePath":"components/pagination/Pagination.jsx"},{"name":"Path","sourcePath":"components/path/Path.jsx"},{"name":"Progress","sourcePath":"components/progress/Progress.jsx"},{"name":"ProgressRing","sourcePath":"components/progressring/ProgressRing.jsx"},{"name":"Radio","sourcePath":"components/radio/Radio.jsx"},{"name":"RelationMap","sourcePath":"components/relationmap/RelationMap.jsx"},{"name":"Search","sourcePath":"components/search/Search.jsx"},{"name":"Select","sourcePath":"components/select/Select.jsx"},{"name":"Skeleton","sourcePath":"components/skeleton/Skeleton.jsx"},{"name":"Slider","sourcePath":"components/slider/Slider.jsx"},{"name":"SplitButton","sourcePath":"components/splitbutton/SplitButton.jsx"},{"name":"Stack","sourcePath":"components/stack/Stack.jsx"},{"name":"StatCard","sourcePath":"components/statcard/StatCard.jsx"},{"name":"Steps","sourcePath":"components/steps/Steps.jsx"},{"name":"Table","sourcePath":"components/table/Table.jsx"},{"name":"Tabs","sourcePath":"components/tabs/Tabs.jsx"},{"name":"Textarea","sourcePath":"components/textarea/Textarea.jsx"},{"name":"Timeline","sourcePath":"components/timeline/Timeline.jsx"},{"name":"Toast","sourcePath":"components/toast/Toast.jsx"},{"name":"Toggle","sourcePath":"components/toggle/Toggle.jsx"},{"name":"Tooltip","sourcePath":"components/tooltip/Tooltip.jsx"},{"name":"Tree","sourcePath":"components/tree/Tree.jsx"},{"name":"VerticalNav","sourcePath":"components/verticalnav/VerticalNav.jsx"},{"name":"VisualPicker","sourcePath":"components/visualpicker/VisualPicker.jsx"},{"name":"WelcomeMat","sourcePath":"components/welcomemat/WelcomeMat.jsx"}],"sourceHashes":{"components/accordion/Accordion.jsx":"37ef223c5dae","components/alert/Alert.jsx":"0cdb2bad9221","components/appshell/AppShell.jsx":"8a261831a563","components/avatar/Avatar.jsx":"654433f41fb3","components/avatargroup/AvatarGroup.jsx":"3f2ff840ffe9","components/badge/Badge.jsx":"64c12ed8b4cf","components/barchart/BarChart.jsx":"49b1a2c01d22","components/breadcrumb/Breadcrumb.jsx":"b5396fd82886","components/button/Button.jsx":"909f58ab9227","components/buttongroup/ButtonGroup.jsx":"e85572f5769a","components/calendar/Calendar.jsx":"c8af0eac292f","components/card/Card.jsx":"595ee6701a0f","components/checkbox/Checkbox.jsx":"714d0aa03796","components/chip/Chip.jsx":"7ace82b88d91","components/combobox/Combobox.jsx":"7eb9178de61a","components/container/Container.jsx":"0c55e93e3b5a","components/datepicker/DatePicker.jsx":"6f220be323ad","components/donut/Donut.jsx":"cbb46e890073","components/drawer/Drawer.jsx":"4b78b95bc255","components/dropdown/Dropdown.jsx":"7e4fa96dd8a8","components/duelingpicklist/DuelingPicklist.jsx":"cbd8e456f539","components/emptystate/EmptyState.jsx":"bcba5ea423b4","components/fileupload/FileUpload.jsx":"f30490347aa0","components/fileviewer/FileViewer.jsx":"9580272019ea","components/formfield/FormField.jsx":"b1f2c8bb450c","components/gantt/Gantt.jsx":"de8312a0ed76","components/grid/Grid.jsx":"3b155cb6439c","components/icon/Icon.jsx":"54179478e2c5","components/iconbutton/IconButton.jsx":"514208b634e9","components/imageviewer/ImageViewer.jsx":"cb9e0ce6a196","components/input/Input.jsx":"1d29ee26c1f2","components/loader/Loader.jsx":"7c47380f56f4","components/menu/Menu.jsx":"f1596b7362d7","components/modal/Modal.jsx":"3d76d35ea41a","components/notificationpanel/NotificationPanel.jsx":"7e4f8e191481","components/numberfield/NumberField.jsx":"f8503e4bbdae","components/orgchart/OrgChart.jsx":"bc0d9780f8b9","components/pageheader/PageHeader.jsx":"d0395f23d3a2","components/pagination/Pagination.jsx":"7e2bcd333bb8","components/path/Path.jsx":"429b773d8e5f","components/progress/Progress.jsx":"752531447e5c","components/progressring/ProgressRing.jsx":"9c3400bbdeba","components/radio/Radio.jsx":"1ae191ca1c9d","components/relationmap/RelationMap.jsx":"d64fa90b4fee","components/search/Search.jsx":"5ebd8f300bc9","components/select/Select.jsx":"c59924385a1b","components/skeleton/Skeleton.jsx":"3d20d209a8f2","components/slider/Slider.jsx":"6651092a1859","components/splitbutton/SplitButton.jsx":"b97dac1df28d","components/stack/Stack.jsx":"b6e40209eb9b","components/statcard/StatCard.jsx":"a65d527255d5","components/steps/Steps.jsx":"26d0fb0d4e59","components/table/Table.jsx":"40066b0bca88","components/tabs/Tabs.jsx":"3fccd4afffb1","components/textarea/Textarea.jsx":"bec12d5b1910","components/timeline/Timeline.jsx":"b46ea0fab0f8","components/toast/Toast.jsx":"92e4bafe5041","components/toggle/Toggle.jsx":"c3bbdd649c3d","components/tooltip/Tooltip.jsx":"904df51c02c0","components/tree/Tree.jsx":"8c524d02c1d6","components/verticalnav/VerticalNav.jsx":"eb7c5e47ce70","components/visualpicker/VisualPicker.jsx":"d205b092937a","components/welcomemat/WelcomeMat.jsx":"ea9f64360a17","slides/deck-stage.js":"ad1c016a6256","tailwind.preset.cjs":"126747885724"},"inlinedExternals":[],"unexposedExports":[]} */
 
 (() => {
 
@@ -10,6 +10,8 @@ const __ds_scope = {};
 
 // components/accordion/Accordion.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Accordion({
   items = [],
@@ -82,6 +84,8 @@ Object.assign(__ds_scope, { Accordion });
 
 // components/alert/Alert.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const ALERT_TONES = {
   info: ['var(--brand-50)', 'var(--brand-700)', 'var(--brand-200)'],
@@ -127,6 +131,8 @@ Object.assign(__ds_scope, { Alert });
 
 // components/appshell/AppShell.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function AppShell({
   sidebar,
@@ -259,6 +265,8 @@ Object.assign(__ds_scope, { AppShell });
 
 // components/avatar/Avatar.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const AVATAR_COLORS = [['var(--brand-100)', 'var(--brand-700)'], ['var(--purple-100)', 'var(--purple-700)'], ['var(--teal-100)', 'var(--teal-700)'], ['var(--pink-100)', 'var(--pink-700)'], ['var(--orange-100)', 'var(--orange-700)'], ['var(--success-100)', 'var(--success-700)']];
 function Avatar({
@@ -308,6 +316,8 @@ Object.assign(__ds_scope, { Avatar });
 
 // components/avatargroup/AvatarGroup.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const AG_COLORS = [['var(--brand-100)', 'var(--brand-700)'], ['var(--purple-100)', 'var(--purple-700)'], ['var(--teal-100)', 'var(--teal-700)'], ['var(--pink-100)', 'var(--pink-700)'], ['var(--orange-100)', 'var(--orange-700)'], ['var(--success-100)', 'var(--success-700)']];
 function AvatarGroup({
@@ -358,6 +368,8 @@ Object.assign(__ds_scope, { AvatarGroup });
 
 // components/badge/Badge.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const BADGE_TONES = {
   brand: ['var(--brand-100)', 'var(--brand-700)'],
@@ -411,6 +423,8 @@ Object.assign(__ds_scope, { Badge });
 
 // components/barchart/BarChart.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const BAR_TONES = {
   brand: ['var(--chart-1)', 'var(--brand-200)'],
@@ -513,6 +527,8 @@ Object.assign(__ds_scope, { BarChart });
 
 // components/breadcrumb/Breadcrumb.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Breadcrumb({
   items = [],
@@ -561,6 +577,8 @@ Object.assign(__ds_scope, { Breadcrumb });
 
 // components/button/Button.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Button({
   variant = 'primary',
@@ -668,6 +686,8 @@ Object.assign(__ds_scope, { Button });
 
 // components/buttongroup/ButtonGroup.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function ButtonGroup({
   options = [],
@@ -729,6 +749,8 @@ Object.assign(__ds_scope, { ButtonGroup });
 
 // components/calendar/Calendar.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const CAL_TONES = {
   brand: ['var(--brand-100)', 'var(--brand-700)'],
@@ -907,6 +929,8 @@ Object.assign(__ds_scope, { Calendar });
 
 // components/card/Card.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Card({
   title,
@@ -980,6 +1004,8 @@ Object.assign(__ds_scope, { Card });
 
 // components/checkbox/Checkbox.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Checkbox({
   checked,
@@ -1056,6 +1082,8 @@ Object.assign(__ds_scope, { Checkbox });
 
 // components/chip/Chip.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const CHIP_TONES = {
   brand: ['var(--brand-100)', 'var(--brand-700)'],
@@ -1115,6 +1143,8 @@ Object.assign(__ds_scope, { Chip });
 
 // components/combobox/Combobox.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Combobox({
   label,
@@ -1353,6 +1383,8 @@ Object.assign(__ds_scope, { Combobox });
 
 // components/container/Container.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Container({
   width = 'app',
@@ -1377,6 +1409,8 @@ Object.assign(__ds_scope, { Container });
 
 // components/datepicker/DatePicker.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const KDAYS = ['일', '월', '화', '수', '목', '금', '토'];
 function DatePicker({
@@ -1515,6 +1549,8 @@ Object.assign(__ds_scope, { DatePicker });
 
 // components/donut/Donut.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const DONUT_SEQ = ['var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)'];
 function Donut({
@@ -1638,6 +1674,8 @@ Object.assign(__ds_scope, { Donut });
 
 // components/drawer/Drawer.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Drawer({
   open = true,
@@ -1742,6 +1780,8 @@ Object.assign(__ds_scope, { Drawer });
 
 // components/dropdown/Dropdown.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Dropdown({
   label = '메뉴',
@@ -1867,6 +1907,8 @@ Object.assign(__ds_scope, { Dropdown });
 
 // components/duelingpicklist/DuelingPicklist.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function DuelingPicklist({
   options = [],
@@ -2003,6 +2045,8 @@ Object.assign(__ds_scope, { DuelingPicklist });
 
 // components/emptystate/EmptyState.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function EmptyState({
   title = '아직 항목이 없습니다',
@@ -2067,6 +2111,8 @@ Object.assign(__ds_scope, { EmptyState });
 
 // components/fileupload/FileUpload.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const FU_ICONS = {
   done: ['var(--success-100)', 'var(--success-700)'],
@@ -2208,6 +2254,8 @@ Object.assign(__ds_scope, { FileUpload });
 
 // components/fileviewer/FileViewer.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function FileViewer({
   open = true,
@@ -2422,6 +2470,8 @@ Object.assign(__ds_scope, { FileViewer });
 
 // components/formfield/FormField.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function FormField({
   label,
@@ -2470,6 +2520,8 @@ Object.assign(__ds_scope, { FormField });
 
 // components/gantt/Gantt.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const GANTT_TONES = {
   brand: 'var(--chart-1)',
@@ -2648,6 +2700,8 @@ Object.assign(__ds_scope, { Gantt });
 
 // components/grid/Grid.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Grid({
   columns = 3,
@@ -2670,12 +2724,14 @@ Object.assign(__ds_scope, { Grid });
 
 // components/icon/Icon.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const FLUENT_CACHE = {};
 function fluentFetch(name, size, variant) {
   const key = name + '_' + size + '_' + variant;
   if (!FLUENT_CACHE[key]) {
-    FLUENT_CACHE[key] = fetch('https://unpkg.com/@fluentui/svg-icons/icons/' + key + '.svg').then(r => {
+    FLUENT_CACHE[key] = fetch(((typeof window !== 'undefined' && window.DEX_FLUENT_BASE) || 'https://unpkg.com/@fluentui/svg-icons/icons/') + key + '.svg').then(r => {
       if (!r.ok) throw new Error(key);
       return r.text();
     }).then(t => t.replace(/fill="#[0-9a-fA-F]{3,6}"/g, 'fill="currentColor"'));
@@ -2728,12 +2784,14 @@ Object.assign(__ds_scope, { Icon });
 
 // components/iconbutton/IconButton.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const IB_CACHE = {};
 function ibFetch(name, size, variant) {
   const key = name + '_' + size + '_' + variant;
   if (!IB_CACHE[key]) {
-    IB_CACHE[key] = fetch('https://unpkg.com/@fluentui/svg-icons/icons/' + key + '.svg').then(r => {
+    IB_CACHE[key] = fetch(((typeof window !== 'undefined' && window.DEX_FLUENT_BASE) || 'https://unpkg.com/@fluentui/svg-icons/icons/') + key + '.svg').then(r => {
       if (!r.ok) throw new Error(key);
       return r.text();
     }).then(t => t.replace(/fill="#[0-9a-fA-F]{3,6}"/g, 'fill="currentColor"'));
@@ -2827,6 +2885,8 @@ Object.assign(__ds_scope, { IconButton });
 
 // components/imageviewer/ImageViewer.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function ImageViewer({
   open = true,
@@ -3008,6 +3068,8 @@ Object.assign(__ds_scope, { ImageViewer });
 
 // components/input/Input.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Input({
   label,
@@ -3071,6 +3133,8 @@ Object.assign(__ds_scope, { Input });
 
 // components/loader/Loader.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Loader({
   size = 24,
@@ -3112,6 +3176,8 @@ Object.assign(__ds_scope, { Loader });
 
 // components/menu/Menu.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Menu({
   items = [],
@@ -3219,6 +3285,8 @@ Object.assign(__ds_scope, { Menu });
 
 // components/modal/Modal.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Modal({
   open = true,
@@ -3321,6 +3389,8 @@ Object.assign(__ds_scope, { Modal });
 
 // components/notificationpanel/NotificationPanel.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const NP_TONES = {
   brand: 'var(--brand-600)',
@@ -3485,6 +3555,8 @@ Object.assign(__ds_scope, { NotificationPanel });
 
 // components/numberfield/NumberField.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function NumberField({
   label,
@@ -3595,6 +3667,8 @@ Object.assign(__ds_scope, { NumberField });
 
 // components/orgchart/OrgChart.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const ORG_TONES = {
   brand: ['var(--brand-600)', 'var(--color-fg-on-brand)'],
@@ -3699,6 +3773,8 @@ Object.assign(__ds_scope, { OrgChart });
 
 // components/pageheader/PageHeader.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function PageHeader({
   title,
@@ -3760,6 +3836,8 @@ Object.assign(__ds_scope, { PageHeader });
 
 // components/pagination/Pagination.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Pagination({
   page = 1,
@@ -3834,6 +3912,8 @@ Object.assign(__ds_scope, { Pagination });
 
 // components/path/Path.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Path({
   stages = [],
@@ -3902,6 +3982,8 @@ Object.assign(__ds_scope, { Path });
 
 // components/progress/Progress.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const PROGRESS_TONES = {
   brand: 'var(--brand-600)',
@@ -3959,6 +4041,8 @@ Object.assign(__ds_scope, { Progress });
 
 // components/progressring/ProgressRing.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const RING_TONES = {
   brand: 'var(--brand-600)',
@@ -4054,6 +4138,8 @@ Object.assign(__ds_scope, { ProgressRing });
 
 // components/radio/Radio.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Radio({
   options = [],
@@ -4133,6 +4219,8 @@ Object.assign(__ds_scope, { Radio });
 
 // components/relationmap/RelationMap.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const RM_TONES = {
   brand: ['var(--brand-600)', 'var(--color-fg-on-brand)', 'var(--brand-600)'],
@@ -4301,6 +4389,8 @@ Object.assign(__ds_scope, { RelationMap });
 
 // components/search/Search.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Search({
   placeholder = '검색…',
@@ -4397,6 +4487,8 @@ Object.assign(__ds_scope, { Search });
 
 // components/select/Select.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Select({
   label,
@@ -4454,6 +4546,8 @@ Object.assign(__ds_scope, { Select });
 
 // components/skeleton/Skeleton.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Skeleton({
   variant = 'text',
@@ -4513,6 +4607,8 @@ Object.assign(__ds_scope, { Skeleton });
 
 // components/slider/Slider.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Slider({
   min = 0,
@@ -4589,6 +4685,8 @@ Object.assign(__ds_scope, { Slider });
 
 // components/splitbutton/SplitButton.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function SplitButton({
   label = '실행',
@@ -4704,6 +4802,8 @@ Object.assign(__ds_scope, { SplitButton });
 
 // components/stack/Stack.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Stack({
   direction = 'column',
@@ -4731,6 +4831,8 @@ Object.assign(__ds_scope, { Stack });
 
 // components/statcard/StatCard.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function StatCard({
   label,
@@ -4831,6 +4933,8 @@ Object.assign(__ds_scope, { StatCard });
 
 // components/steps/Steps.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Steps({
   items = [],
@@ -4917,6 +5021,8 @@ Object.assign(__ds_scope, { Steps });
 
 // components/table/Table.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Table({
   columns = [],
@@ -5028,6 +5134,8 @@ Object.assign(__ds_scope, { Table });
 
 // components/tabs/Tabs.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Tabs({
   items = [],
@@ -5091,6 +5199,8 @@ Object.assign(__ds_scope, { Tabs });
 
 // components/textarea/Textarea.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Textarea({
   label,
@@ -5158,6 +5268,8 @@ Object.assign(__ds_scope, { Textarea });
 
 // components/timeline/Timeline.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const TL_TONES = {
   brand: 'var(--brand-600)',
@@ -5250,6 +5362,8 @@ Object.assign(__ds_scope, { Timeline });
 
 // components/toast/Toast.jsx
 try { (() => {
+'use client';
+
 /* global React */
 const TOAST_TONES = {
   info: ['var(--brand-600)'],
@@ -5337,6 +5451,8 @@ Object.assign(__ds_scope, { Toast });
 
 // components/toggle/Toggle.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Toggle({
   checked,
@@ -5398,6 +5514,8 @@ Object.assign(__ds_scope, { Toggle });
 
 // components/tooltip/Tooltip.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function Tooltip({
   content,
@@ -5465,6 +5583,8 @@ Object.assign(__ds_scope, { Tooltip });
 
 // components/tree/Tree.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function TreeNode({
   node,
@@ -5586,6 +5706,8 @@ Object.assign(__ds_scope, { Tree });
 
 // components/verticalnav/VerticalNav.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function VerticalNav({
   groups = [],
@@ -5677,6 +5799,8 @@ Object.assign(__ds_scope, { VerticalNav });
 
 // components/visualpicker/VisualPicker.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function VisualPicker({
   options = [],
@@ -5793,6 +5917,8 @@ Object.assign(__ds_scope, { VisualPicker });
 
 // components/welcomemat/WelcomeMat.jsx
 try { (() => {
+'use client';
+
 /* global React */
 function WelcomeMat({
   open = true,
@@ -6629,6 +6755,136 @@ try { (() => {
   }
 })();
 })(); } catch (e) { __ds_ns.__errors.push({ path: "slides/deck-stage.js", error: String((e && e.message) || e) }); }
+
+// tailwind.preset.cjs
+try { (() => {
+// DEX Design System — Tailwind preset (generated from colors_and_type.css)
+// usage: tailwind.config.js → { presets: [require('@digitalexpertsconsulting/design-system/tailwind.preset.cjs')] }
+// Rule for AI agents: use ONLY these palette keys (bg-brand-600, text-neutral-900, …) — never Tailwind default colors.
+module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        "brand": {
+          "50": "#F0F6FF",
+          "100": "#DCEAFE",
+          "200": "#B9D6FD",
+          "300": "#8CBAFB",
+          "400": "#5D9BF7",
+          "500": "#3B84F2",
+          "600": "#1F6FEB",
+          "700": "#145AD0",
+          "800": "#0F47A8",
+          "900": "#0D3880",
+          "950": "#0A2657"
+        },
+        "navy": {
+          "50": "#F4F7FB",
+          "100": "#E1E8F3",
+          "200": "#C2D0E7",
+          "300": "#8FA8D4",
+          "400": "#5C7FC0",
+          "500": "#2C57A8",
+          "600": "#1E4691",
+          "700": "#163774",
+          "800": "#0E2A57",
+          "900": "#0A1F44",
+          "950": "#060F22"
+        },
+        "neutral": {
+          "50": "#F8FAFC",
+          "100": "#F1F4F8",
+          "200": "#E4E8EF",
+          "300": "#D1D6DE",
+          "400": "#9CA3AF",
+          "500": "#6B7280",
+          "600": "#4B5563",
+          "700": "#374151",
+          "800": "#1F2937",
+          "900": "#111827"
+        },
+        "success": {
+          "100": "#D9F6E7",
+          "200": "#B2E9CD",
+          "600": "#12B76A",
+          "700": "#0E9355"
+        },
+        "warning": {
+          "100": "#FEF0C7",
+          "200": "#FDDF9B",
+          "600": "#F79009",
+          "700": "#B95E04"
+        },
+        "danger": {
+          "100": "#FEE4E2",
+          "200": "#FEC9C5",
+          "600": "#F04438",
+          "700": "#D92D20"
+        },
+        "purple": {
+          "100": "#ECE9FE",
+          "600": "#7A5AF8",
+          "700": "#6941F5"
+        },
+        "teal": {
+          "100": "#CFF9FE",
+          "600": "#06AED4",
+          "700": "#0788A5"
+        },
+        "pink": {
+          "100": "#FCE7F6",
+          "600": "#EE46BC",
+          "700": "#D42BA2"
+        },
+        "orange": {
+          "100": "#FFEAD5",
+          "600": "#FB6514",
+          "700": "#DC5303"
+        },
+        "indigo": {
+          "100": "#E0EAFF",
+          "600": "#6172F3",
+          "700": "#444CE7"
+        },
+        "sky": {
+          "100": "#E0F2FE",
+          "600": "#0BA5EC",
+          "700": "#026AA2"
+        },
+        "lime": {
+          "100": "#E9FBD3",
+          "600": "#66C61C",
+          "700": "#4CA30D"
+        },
+        "gold": {
+          "100": "#FEF7C3",
+          "600": "#EAAA08",
+          "700": "#A15C07"
+        }
+      },
+      borderRadius: {
+        "xs": "6px",
+        "sm": "10px",
+        "md": "14px",
+        "lg": "20px",
+        "xl": "28px",
+        "pill": "999px"
+      },
+      boxShadow: {
+        "xs": "0 1px 2px rgba(16, 63, 145, 0.05)",
+        "sm": "0 2px 8px rgba(16, 63, 145, 0.06)",
+        "md": "0 8px 24px rgba(16, 63, 145, 0.08)",
+        "lg": "0 16px 48px rgba(16, 63, 145, 0.10)",
+        "xl": "0 24px 72px rgba(16, 63, 145, 0.14)"
+      },
+      fontFamily: {
+        sans: ["'Pretendard Variable'", "Pretendard", "sans-serif"],
+        mono: ["'JetBrains Mono'", "monospace"]
+      }
+    }
+  }
+};
+})(); } catch (e) { __ds_ns.__errors.push({ path: "tailwind.preset.cjs", error: String((e && e.message) || e) }); }
 
 __ds_ns.Accordion = __ds_scope.Accordion;
 

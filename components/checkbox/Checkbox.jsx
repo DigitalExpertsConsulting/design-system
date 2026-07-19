@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Checkbox({ checked, defaultChecked = false, onChange, label, disabled, style }) {
   const [internal, setInternal] = React.useState(defaultChecked);

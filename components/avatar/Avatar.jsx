@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 const AVATAR_COLORS = [
   ['var(--brand-100)', 'var(--brand-700)'],

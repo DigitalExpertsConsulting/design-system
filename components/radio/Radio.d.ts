@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface RadioProps {
   options?: Array<string | { value: string; label: string; disabled?: boolean }>;
   value?: string;
@@ -7,4 +8,4 @@ export interface RadioProps {
   disabled?: boolean;
   style?: object;
 }
-export declare function Radio(props: RadioProps): JSX.Element;
+export declare function Radio(props: RadioProps): React.JSX.Element;

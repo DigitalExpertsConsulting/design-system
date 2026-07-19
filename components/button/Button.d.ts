@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface ButtonProps {
   variant?: 'primary' | 'gradient' | 'secondary' | 'tinted' | 'ghost' | 'danger';
   size?: 'sm' | 'md' | 'lg';
@@ -8,4 +9,4 @@ export interface ButtonProps {
   style?: object;
   children?: any;
 }
-export declare function Button(props: ButtonProps): JSX.Element;
+export declare function Button(props: ButtonProps): React.JSX.Element;

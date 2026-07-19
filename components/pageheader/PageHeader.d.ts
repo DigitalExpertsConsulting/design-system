@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface PageHeaderProps {
   title?: string;
   subtitle?: string;
@@ -6,4 +7,4 @@ export interface PageHeaderProps {
   tabs?: any;
   style?: object;
 }
-export declare function PageHeader(props: PageHeaderProps): JSX.Element;
+export declare function PageHeader(props: PageHeaderProps): React.JSX.Element;

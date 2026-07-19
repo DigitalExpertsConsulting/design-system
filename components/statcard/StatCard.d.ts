@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface StatCardProps {
   label?: string;
   value?: string | number;
@@ -7,4 +8,4 @@ export interface StatCardProps {
   sparkline?: number[];
   style?: object;
 }
-export declare function StatCard(props: StatCardProps): JSX.Element;
+export declare function StatCard(props: StatCardProps): React.JSX.Element;

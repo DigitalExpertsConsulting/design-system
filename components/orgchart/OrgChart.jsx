@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 const ORG_TONES = { brand: ['var(--brand-600)', 'var(--color-fg-on-brand)'], light: ['var(--brand-50)', 'var(--brand-700)'], neutral: ['var(--color-bg-elevated)', 'var(--color-fg-primary)'] };
 function OrgNode({ node, isRoot }) {

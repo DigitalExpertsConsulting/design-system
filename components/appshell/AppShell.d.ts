@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface AppShellProps {
   sidebar?: any;
   header?: any;
@@ -6,4 +7,4 @@ export interface AppShellProps {
   style?: object;
   children?: any;
 }
-export declare function AppShell(props: AppShellProps): JSX.Element;
+export declare function AppShell(props: AppShellProps): React.JSX.Element;

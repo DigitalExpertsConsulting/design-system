@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 const FU_ICONS = { done: ['var(--success-100)', 'var(--success-700)'], uploading: ['var(--brand-100)', 'var(--brand-700)'], error: ['var(--danger-100)', 'var(--danger-700)'] };
 export function FileUpload({ hint = 'PDF, PNG, XLSX · 최대 10MB', files = [], onFiles, onRemove, multiple = true, accept, style }) {

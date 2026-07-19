@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface StackProps {
   direction?: 'row' | 'column';
   gap?: number | string;
@@ -7,4 +8,4 @@ export interface StackProps {
   style?: object;
   children?: any;
 }
-export declare function Stack(props: StackProps): JSX.Element;
+export declare function Stack(props: StackProps): React.JSX.Element;

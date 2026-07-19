@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface InputProps {
   label?: string;
   placeholder?: string;
@@ -10,4 +11,4 @@ export interface InputProps {
   disabled?: boolean;
   style?: object;
 }
-export declare function Input(props: InputProps): JSX.Element;
+export declare function Input(props: InputProps): React.JSX.Element;

@@ -3,6 +3,21 @@
 All notable changes to the DEX Consulting Design System.
 버전 규칙: **major** = 컴포넌트 API·토큰 삭제 등 파괴적 변경 · **minor** = 컴포넌트/템플릿/토큰 추가 · **patch** = 버그·문서 수정.
 
+## [1.1.0] — 2026-07-19
+
+바이브코딩(AI 빌더) 호환성 개선.
+
+- 컴포넌트 63종 전부에 `'use client'` 배너 — Next.js App Router에서 즉시 사용 가능
+- `.d.ts` 반환 타입 `JSX.Element` → `React.JSX.Element` (React 17/18/19 호환)
+- `llms.txt` 추가 — AI 에이전트용 컴포넌트 63종 props + 핵심 규칙 요약 (패키지 동봉)
+- `tailwind.preset.cjs` 추가 — 토큰을 Tailwind 팔레트로 노출 (`bg-brand-600` 등)
+- npm `files`에 SKILL.md·_ds_manifest.json·llms.txt·tailwind.preset.cjs 포함, `sideEffects: ["*.css"]`
+- README: 클라우드 AI 빌더(v0·Lovable·Bolt)에서는 복사 방식 사용 안내
+- npm 엔트리(index.mjs/cjs/d.ts)에 `'use client'` 배너 — Next.js·Vite 양쪽 호환
+- `copilot/dex-design-system.instructions.md` — 소비 프로젝트 `.github/instructions/`에 복사하는 Copilot 규칙 템플릿
+- Fluent 아이콘 128종 로컬 동봉(`assets/icons/`, MIT) + `window.DEX_FLUENT_BASE`로 아이콘 소스 전환 가능 (폐쇄망/CSP 대응)
+- 시스템 전체 미리보기를 `docs/preview.html`로 정리
+
 ## [1.0.0] — 2026-07-19
 
 첫 표준 릴리스.

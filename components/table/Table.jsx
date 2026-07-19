@@ -1,3 +1,4 @@
+'use client';
 /* global React */
 export function Table({ columns = [], rows = [], compact, sortKey, sortDir, onSort, defaultSortKey, defaultSortDir = 'asc', style }) {
   const pad = compact ? '10px 16px' : '14px 20px';

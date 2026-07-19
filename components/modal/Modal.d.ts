@@ -1,3 +1,4 @@
+import * as React from 'react';
 export interface ModalProps {
   open?: boolean;
   title?: string;
@@ -7,4 +8,4 @@ export interface ModalProps {
   style?: object;
   children?: any;
 }
-export declare function Modal(props: ModalProps): JSX.Element;
+export declare function Modal(props: ModalProps): React.JSX.Element;
