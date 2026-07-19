@@ -1,6 +1,8 @@
 name: Publish to GitHub Packages
 
 on:
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +18,19 @@ jobs:
         with:
           node-version: 20
           registry-url: https://npm.pkg.github.com
+      - name: 태그 ↔ package.json 버전 일치 확인
+        if: github.event_name == 'release'
+        run: |
+          PKG_V="v$(node -p "require('./package.json').version")"
+          [ "$GITHUB_REF_NAME" = "$PKG_V" ] || { echo "::error::릴리스 태그($GITHUB_REF_NAME)와 package.json 버전($PKG_V)이 다릅니다"; exit 1; }
+      - name: 이미 배포된 버전인지 확인
+        run: |
+          V="$(node -p "require('./package.json').version")"
+          if npm view "@digitalexpertsconsulting/design-system@$V" version >/dev/null 2>&1; then
+            echo "::error::$V 은(는) 이미 배포된 버전입니다 — package.json 버전을 올리세요"; exit 1
+          fi
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

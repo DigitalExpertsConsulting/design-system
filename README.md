@@ -223,7 +223,7 @@ How screens handle create / read / update / delete (see the "CRUD patterns" guid
    import '@digitalexpertsconsulting/design-system/tokens.css';
    import { Button, Modal, Table } from '@digitalexpertsconsulting/design-system'; // ESM/CJS/SSR, Vite·Next.js 모두 지원
    ```
-   빌드 도구 없는 정적 페이지는 `<script>`용 브라우저 번들 사용: `@digitalexpertsconsulting/design-system/bundle` (전역 `React` 로드 후 삽입, `window.DEXConsultingDesignSystem_019de4`에 노출). `components/<name>/<Name>.jsx` 소스 개별 임포트는 JSX 변환이 node_modules까지 적용되는 번들러(Vite 등)에서만. 배포는 릴리스 시 `npm publish` (package.json에 GitHub Packages registry 설정됨). 번들 재생성 시 `npm run build`로 엔트리(index.mjs/cjs/d.ts)도 함께 재생성할 것.
+   빌드 도구 없는 정적 페이지는 `<script>`용 브라우저 번들 사용: `@digitalexpertsconsulting/design-system/bundle` (전역 `React` 로드 후 삽입, `window.DEXConsultingDesignSystem_019de4`에 노출). 개별 컴포넌트 소스가 필요하면 raw `.jsx` 딥임포트(`…/components/button/Button.jsx`)가 아니라 **`npx dex-ds add button`으로 복사해서 쓰세요(권장)** — Next.js·webpack 등 대부분의 기본 설정은 node_modules 안의 JSX를 트랜스파일하지 않아 딥임포트는 빌드가 깨집니다. 배포는 릴리스 시 `npm publish` (package.json에 GitHub Packages registry 설정됨). 번들 재생성 시 `npm run build`로 엔트리(index.mjs/cjs/d.ts)도 함께 재생성할 것.
 
    ⚠ **클라우드 AI 빌더(v0·Lovable·Bolt 등)에서는 npm 설치가 실패합니다** — GitHub Packages는 인증 토큰이 필요한데 샌드박스엔 없음. 그 환경에서는 **방식 1(복사)** 사용: `colors_and_type.css` + 필요한 `components/<name>/` 폴더를 프로젝트에 붙여넣고, AI에게는 `llms.txt` 내용을 프롬프트로 전달하세요. 사내 Cursor/Claude Code는 `.npmrc` + `read:packages` 토큰이면 정상 설치됩니다.
 
