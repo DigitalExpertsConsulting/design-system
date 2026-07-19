@@ -7,25 +7,44 @@
     "type": "git",
     "url": "https://github.com/DigitalExpertsConsulting/design-system.git"
   },
-  "main": "_ds_bundle.js",
+  "main": "index.cjs",
+  "module": "index.mjs",
+  "types": "index.d.ts",
   "style": "colors_and_type.css",
   "exports": {
-    ".": "./_ds_bundle.js",
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.mjs",
+      "require": "./index.cjs",
+      "default": "./index.mjs"
+    },
+    "./bundle": "./_ds_bundle.js",
     "./tokens.css": "./colors_and_type.css",
     "./components/*": "./components/*",
     "./assets/*": "./assets/*",
-    "./fonts/*": "./fonts/*"
+    "./fonts/*": "./fonts/*",
+    "./package.json": "./package.json"
   },
   "files": [
+    "index.mjs",
+    "index.cjs",
+    "index.d.ts",
     "_ds_bundle.js",
     "colors_and_type.css",
     "components/",
     "assets/",
     "fonts/",
+    "scripts/build-entries.js",
     "README.md",
     "NOTICE.md",
     "CHANGELOG.md"
   ],
+  "scripts": {
+    "build": "node scripts/build-entries.js"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },

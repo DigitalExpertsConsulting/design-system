@@ -218,7 +218,12 @@ How screens handle create / read / update / delete (see the "CRUD patterns" guid
    @digitalexpertsconsulting:registry=https://npm.pkg.github.com
    npm install @digitalexpertsconsulting/design-system
    ```
-   사용: `import '@digitalexpertsconsulting/design-system/tokens.css'` + 번들(`main`) 또는 `components/<name>/<Name>.jsx` 개별 임포트. 배포는 릴리스 시 `npm publish` (package.json에 GitHub Packages registry 설정됨).
+   사용 (peer dependency로 `react` >=17 필요):
+   ```js
+   import '@digitalexpertsconsulting/design-system/tokens.css';
+   import { Button, Modal, Table } from '@digitalexpertsconsulting/design-system'; // ESM/CJS/SSR 모두 지원
+   ```
+   빌드 도구 없는 정적 페이지는 `<script>`용 브라우저 번들 사용: `@digitalexpertsconsulting/design-system/bundle` (전역 `React` 로드 후 삽입, `window.DEXConsultingDesignSystem_019de4`에 노출). `components/<name>/<Name>.jsx` 소스 개별 임포트는 JSX 변환이 node_modules까지 적용되는 번들러(Vite 등)에서만. 배포는 릴리스 시 `npm publish` (package.json에 GitHub Packages registry 설정됨). 번들 재생성 시 `npm run build`로 엔트리(index.mjs/cjs/d.ts)도 함께 재생성할 것.
 
 공통 규칙: 소비 프로젝트에서 토큰 값을 덮어쓰지 말 것(테마는 `data-theme` 스코프로) · 컴포넌트 수정이 필요하면 fork가 아니라 이 저장소에 PR (CONTRIBUTING.md).
 
