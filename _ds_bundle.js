@@ -2946,7 +2946,7 @@ function ImageViewer({
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      background: 'repeating-linear-gradient(45deg, #2A3550 0 12px, #232C44 12px 24px)',
+      background: 'repeating-linear-gradient(45deg, var(--navy-700) 0 12px, var(--navy-800) 12px 24px)',
       color: 'rgba(255,255,255,0.55)',
       fontFamily: 'var(--font-mono)',
       fontSize: big ? 13 : 8

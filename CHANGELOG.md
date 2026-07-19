@@ -12,6 +12,7 @@ All notable changes to the DEX Consulting Design System.
 - `npx dex-ds tokens` / `icons` / `list` — 토큰·폰트 복사, Fluent 아이콘 로컬 셋 복사(폐쇄망), 컴포넌트 목록
 - 기존 파일은 기본 보호(`--force`로 덮어쓰기), 대상 경로는 `--dir`로 변경
 - npm `bin: dex-ds` 등록, `copilot/` 패키지 동봉
+- ImageViewer placeholder 패턴의 raw hex 2건을 navy 토큰으로 교체 — 이제 63종 전체 raw hex 0건
 
 ## [1.1.0] — 2026-07-19
 

@@ -23,7 +23,7 @@ export function ImageViewer({ open = true, images = [], defaultIndex = 0, index,
   const nav = { position: 'absolute', top: '50%', transform: 'translateY(-50%)', width: 40, height: 40, borderRadius: 999, border: 0, background: 'rgba(255,255,255,0.14)', color: '#fff', fontSize: 18, cursor: 'pointer', fontFamily: 'inherit', zIndex: 2 };
   const frame = (im, big) => im.src
     ? <img src={im.src} alt={im.label || ''} style={{ width: '100%', height: '100%', objectFit: big ? 'contain' : 'cover' }} />
-    : <span style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'repeating-linear-gradient(45deg, #2A3550 0 12px, #232C44 12px 24px)', color: 'rgba(255,255,255,0.55)', fontFamily: 'var(--font-mono)', fontSize: big ? 13 : 8 }}>{im.label || 'image'}</span>;
+    : <span style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'repeating-linear-gradient(45deg, var(--navy-700) 0 12px, var(--navy-800) 12px 24px)', color: 'rgba(255,255,255,0.55)', fontFamily: 'var(--font-mono)', fontSize: big ? 13 : 8 }}>{im.label || 'image'}</span>;
   return (
     <div onClick={onClose} style={{ position: 'fixed', inset: 0, background: 'rgba(7, 15, 34, 0.92)', zIndex: 'var(--z-overlay)', display: 'flex', flexDirection: 'column', fontFamily: 'var(--font-sans)', ...style }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '14px 20px', color: '#fff', flexShrink: 0 }} onClick={(e) => e.stopPropagation()}>
