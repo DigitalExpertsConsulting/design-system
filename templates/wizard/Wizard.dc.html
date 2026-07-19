@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Form Wizard" description="다단계 폼 위저드 — 단계 표시 · 플랜 선택 · 확인/제출" -->
+<helmet><script src="./ds-base.js"></script></helmet>
+<div style="min-height:100vh;background:#F8FAFC;font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;padding:48px 24px;box-sizing:border-box;">
+  <div style="max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:24px;">
+    <div style="text-align:center;">
+      <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;letter-spacing:-0.01em;">DEX 솔루션 도입 신청</h1>
+      <p style="margin:6px 0 0;font-size:14px;color:#6B7280;">3단계로 끝나는 간단한 신청입니다.</p>
+    </div>
+    <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;align-items:flex-start;justify-content:center;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px;"><div style="width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#1F6FEB;color:#fff;border:2px solid #1F6FEB;box-sizing:border-box;">1</div><div style="font-size:12px;font-weight:600;color:#111827;white-space:nowrap;">기본 정보</div></div>
+        <div style="flex:1;max-width:120px;height:2px;border-radius:2px;background:#E4E8EF;margin-top:15px;"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px;"><div style="width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#fff;color:#6B7280;border:2px solid #D1D6DE;box-sizing:border-box;">2</div><div style="font-size:12px;font-weight:600;color:#6B7280;white-space:nowrap;">플랜 선택</div></div>
+        <div style="flex:1;max-width:120px;height:2px;border-radius:2px;background:#E4E8EF;margin-top:15px;"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px;"><div style="width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#fff;color:#6B7280;border:2px solid #D1D6DE;box-sizing:border-box;">3</div><div style="font-size:12px;font-weight:600;color:#6B7280;white-space:nowrap;">확인·제출</div></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:flex-start;justify-content:center;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px;"><div style="width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#F0F6FF;color:#145AD0;border:2px solid #1F6FEB;box-sizing:border-box;">✓</div><div style="font-size:12px;font-weight:600;color:#111827;white-space:nowrap;">기본 정보</div></div>
+        <div style="flex:1;max-width:120px;height:2px;border-radius:2px;background:#1F6FEB;margin-top:15px;"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px;"><div style="width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#1F6FEB;color:#fff;border:2px solid #1F6FEB;box-sizing:border-box;">2</div><div style="font-size:12px;font-weight:600;color:#111827;white-space:nowrap;">플랜 선택</div></div>
+        <div style="flex:1;max-width:120px;height:2px;border-radius:2px;background:#E4E8EF;margin-top:15px;"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px;"><div style="width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#fff;color:#6B7280;border:2px solid #D1D6DE;box-sizing:border-box;">3</div><div style="font-size:12px;font-weight:600;color:#6B7280;white-space:nowrap;">확인·제출</div></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+      <div style="display:flex;align-items:flex-start;justify-content:center;">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px;"><div style="width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#F0F6FF;color:#145AD0;border:2px solid #1F6FEB;box-sizing:border-box;">✓</div><div style="font-size:12px;font-weight:600;color:#111827;white-space:nowrap;">기본 정보</div></div>
+        <div style="flex:1;max-width:120px;height:2px;border-radius:2px;background:#1F6FEB;margin-top:15px;"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px;"><div style="width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#F0F6FF;color:#145AD0;border:2px solid #1F6FEB;box-sizing:border-box;">✓</div><div style="font-size:12px;font-weight:600;color:#111827;white-space:nowrap;">플랜 선택</div></div>
+        <div style="flex:1;max-width:120px;height:2px;border-radius:2px;background:#1F6FEB;margin-top:15px;"></div>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 12px;"><div style="width:32px;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:#1F6FEB;color:#fff;border:2px solid #1F6FEB;box-sizing:border-box;">3</div><div style="font-size:12px;font-weight:600;color:#111827;white-space:nowrap;">확인·제출</div></div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isStep1 }}" hint-placeholder-val="{{ true }}">
+      <div style="background:#fff;border:1px solid #E4E8EF;border-radius:16px;box-shadow:0 2px 8px rgba(16,63,145,0.06);padding:28px;display:flex;flex-direction:column;gap:18px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div style="display:flex;flex-direction:column;gap:6px;"><label style="font-size:13px;font-weight:600;color:#111827;">회사명 <span style="color:#D92D20;">*</span></label><input placeholder="주식회사 …" style="padding:10px 12px;font-size:14px;font-family:inherit;color:#111827;border:1px solid #D1D6DE;border-radius:10px;outline:none;box-sizing:border-box;width:100%;"></div>
+          <div style="display:flex;flex-direction:column;gap:6px;"><label style="font-size:13px;font-weight:600;color:#111827;">업종</label><select style="padding:10px 12px;font-size:14px;font-family:inherit;color:#111827;border:1px solid #D1D6DE;border-radius:10px;background:#fff;width:100%;"><option>제조</option><option>금융</option><option>유통</option><option>공공</option></select></div>
+          <div style="display:flex;flex-direction:column;gap:6px;"><label style="font-size:13px;font-weight:600;color:#111827;">담당자 이름 <span style="color:#D92D20;">*</span></label><input placeholder="홍길동" style="padding:10px 12px;font-size:14px;font-family:inherit;color:#111827;border:1px solid #D1D6DE;border-radius:10px;outline:none;box-sizing:border-box;width:100%;"></div>
+          <div style="display:flex;flex-direction:column;gap:6px;"><label style="font-size:13px;font-weight:600;color:#111827;">업무 이메일 <span style="color:#D92D20;">*</span></label><input placeholder="name@company.com" style="padding:10px 12px;font-size:14px;font-family:inherit;color:#111827;border:1px solid #D1D6DE;border-radius:10px;outline:none;box-sizing:border-box;width:100%;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;"><label style="font-size:13px;font-weight:600;color:#111827;">현재 고민</label><textarea rows="3" placeholder="예: 사내 문서 검색에 시간이 너무 많이 듭니다." style="padding:10px 12px;font-size:14px;font-family:inherit;line-height:1.6;color:#111827;border:1px solid #D1D6DE;border-radius:10px;outline:none;box-sizing:border-box;width:100%;resize:vertical;"></textarea></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;"><button style="background:#1F6FEB;color:#fff;border:0;padding:11px 24px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;">다음 단계 →</button></div>
+    </sc-if>
+    <sc-if value="{{ isStep2 }}" hint-placeholder-val="{{ false }}">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+        <div style="background:#fff;border:1px solid #D1D6DE;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px;">
+          <span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#6B7280;">2주</span>
+          <span style="font-size:15px;font-weight:700;color:#111827;">PoC</span>
+          <span style="font-size:12px;line-height:1.55;color:#4B5563;">단일 시나리오 검증</span>
+          <span style="font-size:13px;font-weight:700;color:#111827;margin-top:2px;">무료 상담</span>
+        </div>
+        <div style="background:#F0F6FF;border:1.5px solid #1F6FEB;border-radius:14px;padding:17.5px;display:flex;flex-direction:column;gap:6px;position:relative;box-shadow:0 2px 8px rgba(16,63,145,0.16);">
+          <span style="position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:999px;background:#1F6FEB;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;">✓</span>
+          <span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#145AD0;">6주</span>
+          <span style="font-size:15px;font-weight:700;color:#111827;">Standard</span>
+          <span style="font-size:12px;line-height:1.55;color:#4B5563;">파일럿 구축 + 교육</span>
+          <span style="font-size:13px;font-weight:700;color:#145AD0;margin-top:2px;">견적 문의</span>
+        </div>
+        <div style="background:#fff;border:1px solid #D1D6DE;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px;">
+          <span style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#6B7280;">12주+</span>
+          <span style="font-size:15px;font-weight:700;color:#111827;">Enterprise</span>
+          <span style="font-size:12px;line-height:1.55;color:#4B5563;">전사 확산 + 운영 이관</span>
+          <span style="font-size:13px;font-weight:700;color:#111827;margin-top:2px;">견적 문의</span>
+        </div>
+      </div>
+      <div style="background:#fff;border:1px solid #E4E8EF;border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:12px;">
+        <span style="font-size:14px;font-weight:700;color:#111827;">관심 솔루션 (복수 선택)</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="background:#DCEAFE;color:#145AD0;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;">DIAGPT ✕</span>
+          <span style="background:#DCEAFE;color:#145AD0;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;">Power Automate ✕</span>
+          <span style="background:#fff;color:#374151;border:1px solid #D1D6DE;padding:6px 12px;border-radius:8px;font-size:13px;font-weight:600;">+ 추가</span>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;">
+        <button style="background:#fff;color:#374151;border:1px solid #D1D6DE;padding:11px 20px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;">← 이전</button>
+        <button style="background:#1F6FEB;color:#fff;border:0;padding:11px 24px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;">다음 단계 →</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isStep3 }}" hint-placeholder-val="{{ false }}">
+      <div style="background:#fff;border:1px solid #E4E8EF;border-radius:16px;box-shadow:0 2px 8px rgba(16,63,145,0.06);overflow:hidden;">
+        <div style="padding:16px 24px;border-bottom:1px solid #E4E8EF;font-size:15px;font-weight:700;color:#111827;">신청 내용 확인</div>
+        <div style="display:grid;grid-template-columns:140px 1fr;gap:0;font-size:13px;">
+          <div style="padding:13px 24px;color:#6B7280;border-bottom:1px solid #F1F4F8;">회사명</div><div style="padding:13px 24px 13px 0;font-weight:600;color:#111827;border-bottom:1px solid #F1F4F8;">주식회사 한빛제조</div>
+          <div style="padding:13px 24px;color:#6B7280;border-bottom:1px solid #F1F4F8;">담당자</div><div style="padding:13px 24px 13px 0;font-weight:600;color:#111827;border-bottom:1px solid #F1F4F8;">홍길동 · hong@hanbit.co.kr</div>
+          <div style="padding:13px 24px;color:#6B7280;border-bottom:1px solid #F1F4F8;">플랜</div><div style="padding:13px 24px 13px 0;font-weight:600;color:#145AD0;border-bottom:1px solid #F1F4F8;">Standard (6주)</div>
+          <div style="padding:13px 24px;color:#6B7280;">관심 솔루션</div><div style="padding:13px 24px 13px 0;font-weight:600;color:#111827;">DIAGPT · Power Automate</div>
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;gap:9px;font-size:13px;color:#374151;cursor:pointer;"><span style="width:20px;height:20px;border-radius:6px;background:#1F6FEB;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;">✓</span>개인정보 수집·이용에 동의합니다. <a href="#" style="color:#1F6FEB;font-weight:600;text-decoration:none;">전문 보기</a></label>
+      <div style="display:flex;justify-content:space-between;">
+        <button style="background:#fff;color:#374151;border:1px solid #D1D6DE;padding:11px 20px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;">← 이전</button>
+        <button style="background:#1F6FEB;color:#fff;border:0;padding:11px 28px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;box-shadow:0 2px 8px rgba(16,63,145,0.16);">신청 제출하기</button>
+      </div>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;step&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[1,2,3],&quot;default&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;단계&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const step = Number(this.props.step ?? 1);
+    const on = '#1F6FEB', off = '#fff', offBorder = '#D1D6DE', done = '#F0F6FF';
+    return {
+      isStep1: step === 1, isStep2: step === 2, isStep3: step === 3,
+      s1bg: step > 1 ? done : on, s1fg: step > 1 ? '#145AD0' : '#fff',
+      s2bg: step === 2 ? on : step > 2 ? done : off, s2fg: step === 2 ? '#fff' : step > 2 ? '#145AD0' : '#6B7280', s2border: step >= 2 ? on : offBorder,
+      s3bg: step === 3 ? on : off, s3fg: step === 3 ? '#fff' : '#6B7280', s3border: step === 3 ? on : offBorder,
+      line1: step > 1 ? on : '#E4E8EF', line2: step > 2 ? on : '#E4E8EF',
+    };
+  }
+}
+</script>
+</body>
+</html>

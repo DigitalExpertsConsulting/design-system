@@ -1,0 +1,442 @@
+/* ==========================================================================
+   DEX Consulting — Color & Type Foundations (Bright SaaS edition)
+   White-canvas product UI system for web & app services.
+   Import this file at the top of every HTML page in the system.
+   ========================================================================== */
+
+/* --- Self-hosted fonts (project files in /fonts) ------------------------- */
+@font-face {
+  font-family: 'Pretendard Variable';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('fonts/PretendardVariable.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('fonts/JetBrainsMono-Regular.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('fonts/JetBrainsMono-Medium.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('fonts/JetBrainsMono-Bold.woff2') format('woff2');
+}
+
+:root {
+  /* ======================================================================
+     COLORS — RAW PALETTE
+     ====================================================================== */
+
+  /* Brand blue ramp — PRIMARY. Bright, Microsoft-aligned. ---------------- */
+  --brand-950: #0A2657;
+  --brand-900: #0D3880;
+  --brand-800: #0F47A8;
+  --brand-700: #145AD0;   /* pressed / brand text */
+  --brand-600: #1F6FEB;   /* PRIMARY brand blue */
+  --brand-500: #3B84F2;
+  --brand-400: #5D9BF7;
+  --brand-300: #8CBAFB;
+  --brand-200: #B9D6FD;
+  --brand-100: #DCEAFE;
+  --brand-50:  #F0F6FF;
+
+  /* Legacy navy ramp — kept for deep-ink text & heritage surfaces -------- */
+  --navy-950: #060F22;
+  --navy-900: #0A1F44;
+  --navy-800: #0E2A57;   /* ink navy — headings on marketing, footer text */
+  --navy-700: #163774;
+  --navy-600: #1E4691;
+  --navy-500: #2C57A8;
+  --navy-400: #5C7FC0;
+  --navy-300: #8FA8D4;
+  --navy-200: #C2D0E7;
+  --navy-100: #E1E8F3;
+  --navy-50:  #F4F7FB;
+
+  /* Alias: --blue-* now points at the brand ramp ------------------------- */
+  --blue-700: var(--brand-700);
+  --blue-600: var(--brand-600);
+  --blue-500: var(--brand-500);
+  --blue-100: var(--brand-100);
+  --blue-50:  var(--brand-50);
+
+  /* Neutrals (cool gray, biased toward blue) ----------------------------- */
+  --neutral-1000: #0B1220;
+  --neutral-900:  #111827;
+  --neutral-800:  #1F2937;
+  --neutral-700:  #374151;
+  --neutral-600:  #4B5563;
+  --neutral-500:  #6B7280;
+  --neutral-400:  #9CA3AF;
+  --neutral-300:  #D1D6DE;
+  --neutral-200:  #E4E8EF;
+  --neutral-100:  #F1F4F8;
+  --neutral-50:   #F8FAFC;
+  --white:        #FFFFFF;
+
+  /* Semantic status colors — brighter, friendlier ------------------------ */
+  --success-700: #0E9355;
+  --success-600: #12B76A;
+  --success-200: #B2E9CD;
+  --success-100: #D9F6E7;
+  --warning-700: #B95E04;
+  --warning-600: #F79009;
+  --warning-200: #FDDF9B;
+  --warning-100: #FEF0C7;
+  --danger-700:  #D92D20;
+  --danger-600:  #F04438;
+  --danger-200:  #FEC9C5;
+  --danger-100:  #FEE4E2;
+  --info-600:    var(--brand-600);
+  --info-100:    var(--brand-100);
+
+  /* Colorful accents — tags, charts, avatars, illustration --------------- */
+  --purple-700: #6941F5;
+  --purple-600: #7A5AF8;
+  --purple-100: #ECE9FE;
+  --teal-700:   #0788A5;
+  --teal-600:   #06AED4;
+  --teal-100:   #CFF9FE;
+  --pink-700:   #D42BA2;
+  --pink-600:   #EE46BC;
+  --pink-100:   #FCE7F6;
+  --orange-700: #DC5303;
+  --orange-600: #FB6514;
+  --orange-100: #FFEAD5;
+  --indigo-700: #444CE7;
+  --indigo-600: #6172F3;
+  --indigo-100: #E0EAFF;
+  --sky-700:    #026AA2;
+  --sky-600:    #0BA5EC;
+  --sky-100:    #E0F2FE;
+  --lime-700:   #4CA30D;
+  --lime-600:   #66C61C;
+  --lime-100:   #E9FBD3;
+  --gold-700:   #A15C07;
+  --gold-600:   #EAAA08;
+  --gold-100:   #FEF7C3;
+
+  /* File-type colors (Vibe-inspired) — FileUpload, attachment chips ------ */
+  --file-pdf:   #BB0706;
+  --file-excel: #207245;
+  --file-word:  #2A5699;
+  --file-ppt:   #D64E2A;
+  --file-zip:   #E4901C;
+
+  /* Product accent hues (DEX AI Solutions) ------------------------------- */
+  --accent-diagpt: #EE46BC;   /* DIAGPT — pink */
+  --accent-dadam:  #00C9A7;   /* DADAM  — teal (from logo) */
+  --accent-daruda: #4C63E6;   /* DARUDA — purple-blue (from logo) */
+
+  /* Gradients — hero & CTA only ------------------------------------------ */
+  --gradient-hero: linear-gradient(180deg, #FFFFFF 0%, #F0F6FF 100%); /* @kind other */
+  --gradient-cta:  linear-gradient(135deg, #1F6FEB 0%, #7A5AF8 100%); /* @kind other */
+
+  /* ======================================================================
+     COLORS — SEMANTIC TOKENS
+     ====================================================================== */
+
+  /* Foreground */
+  --color-fg-primary:    var(--neutral-900);   /* body & display text */
+  --color-fg-secondary:  var(--neutral-700);   /* supporting text */
+  --color-fg-tertiary:   var(--neutral-500);   /* meta, captions */
+  --color-fg-disabled:   var(--neutral-400);
+  --color-fg-on-brand:   var(--white);         /* text on brand blue */
+  --color-fg-brand:      var(--brand-700);     /* brand-colored text */
+  --color-fg-link:       var(--brand-600);
+
+  /* Background */
+  --color-bg-canvas:     var(--white);
+  --color-bg-subtle:     var(--neutral-50);    /* app canvas behind cards */
+  --color-bg-tint:       var(--brand-50);      /* alternating sections */
+  --color-bg-muted:      var(--neutral-100);
+  --color-bg-brand:      var(--brand-600);     /* primary btn, active nav */
+  --color-bg-brand-pressed: var(--brand-700);
+  --color-bg-elevated:   var(--white);
+
+  /* Border */
+  --color-border-default: var(--neutral-200);
+  --color-border-strong:  var(--neutral-300);
+  --color-border-brand:   var(--brand-600);
+  --color-border-focus:   var(--brand-500);
+
+  /* Interaction states (Vibe-inspired) — use these, not ad-hoc values */
+  --color-bg-hover:          var(--neutral-100);   /* generic hover fill */
+  --color-bg-pressed:        var(--neutral-200);   /* generic pressed/active fill */
+  --color-bg-selected:       var(--brand-50);      /* selected row/item */
+  --color-bg-selected-hover: var(--brand-100);
+  --color-fg-selected:       var(--brand-700);
+  --color-fg-placeholder:    var(--neutral-400);
+  --color-fg-icon:           var(--neutral-500);
+  --color-bg-disabled:       var(--neutral-200);
+  --color-backdrop:          rgba(16, 63, 145, 0.35);  /* modal/drawer scrim */
+  --disabled-opacity: 0.45; /* @kind other */
+
+  /* ======================================================================
+     Z-INDEX SCALE (SLDS-inspired) — never invent new layers
+     ====================================================================== */
+  --z-sticky:   40; /* @kind other */
+  --z-tooltip:  50; /* @kind other */
+  --z-dropdown: 60; /* @kind other */
+  --z-overlay:  100; /* @kind other */
+  --z-toast:    110; /* @kind other */
+
+  /* Control heights & border widths (SLDS styling hooks) */
+  --control-height-sm: 34px;
+  --control-height-md: 40px;
+  --control-height-lg: 48px;
+  --border-width-1: 1px;
+  --border-width-2: 1.5px;
+
+  /* ======================================================================
+     COMPONENT TOKENS — layer 3 (primitive → semantic → component)
+     ====================================================================== */
+  --btn-primary-bg:       var(--color-bg-brand);
+  --btn-primary-bg-hover: var(--color-bg-brand-pressed);
+  --btn-primary-fg:       var(--color-fg-on-brand);
+  --btn-radius:           var(--radius-sm);
+  --input-radius:         var(--radius-sm);
+  --input-border:         var(--color-border-strong);
+  --input-border-focus:   var(--color-border-focus);
+  --input-border-error:   var(--danger-600);
+  --card-radius:          var(--radius-md);
+  --card-border:          var(--color-border-default);
+  --card-shadow:          var(--shadow-sm);
+  /* Inline edit — 셀 편집 상태 머신. 상태 = 토큰 = 로직이 1:1 (edit-states 카드 참조) */
+  --cell-editing-border:  var(--brand-600);    /* 편집 중: 로컬 draft, 커밋 전 */
+  --cell-dirty-bg:        #FFFBEB;             /* 미저장: 서버 미반영, 리비전 없음 */
+  --cell-dirty-marker:    var(--warning-600);  /* 미저장 좌상단 삼각형 */
+  --cell-error-border:    var(--danger-700);   /* 저장 실패: 값은 유지, 재시도 대상 */
+  --cell-error-bg:        #FEF3F2;
+  --cell-saved-flash:     var(--success-100);  /* 저장 직후 1회 플래시(600ms) 후 제거 */
+
+  /* ======================================================================
+     LAYOUT — breakpoints, containers, grid
+     ====================================================================== */
+  --bp-sm: 640px;    /* mobile landscape */
+  --bp-md: 768px;    /* tablet */
+  --bp-lg: 1024px;   /* desktop */
+  --bp-xl: 1280px;   /* wide desktop */
+  --container-marketing: 1200px;
+  --container-app:       1440px;
+  --grid-columns: 12; /* @kind other */
+  --grid-gutter:  24px;
+  --grid-margin-mobile:  16px;
+  --grid-margin-desktop: 40px;
+
+  /* ======================================================================
+     ACCESSIBILITY
+     ====================================================================== */
+  --focus-ring-color: var(--brand-500);
+  /* Chart color sequence — use in order for series */
+  --chart-1: var(--brand-600);
+  --chart-2: var(--purple-600);
+  --chart-3: var(--teal-600);
+  --chart-4: var(--orange-600);
+  --chart-5: var(--pink-600);
+  --chart-6: var(--success-600);
+  --chart-7: var(--sky-600);
+  --chart-8: var(--indigo-600);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --hit-target-min: 44px;
+
+  /* ======================================================================
+     SPACING — 8px base grid
+     ====================================================================== */
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  32px;
+  --space-7:  48px;
+  --space-8:  64px;
+  --space-9:  96px;
+  --space-10: 128px;
+
+  /* ======================================================================
+     RADII — rounder, friendlier
+     ====================================================================== */
+  --radius-xs: 6px;
+  --radius-sm: 10px;   /* buttons & inputs default */
+  --radius-md: 14px;   /* cards */
+  --radius-lg: 20px;   /* panels, modals */
+  --radius-xl: 28px;   /* hero containers */
+  --radius-pill: 999px;
+
+  /* ======================================================================
+     SHADOWS — soft, wide, blue-tinted (never harsh)
+     ====================================================================== */
+  --shadow-xs: 0 1px 2px rgba(16, 63, 145, 0.05);
+  --shadow-sm: 0 2px 8px rgba(16, 63, 145, 0.06);
+  --shadow-md: 0 8px 24px rgba(16, 63, 145, 0.08);
+  --shadow-lg: 0 16px 48px rgba(16, 63, 145, 0.10);
+  --shadow-xl: 0 24px 72px rgba(16, 63, 145, 0.14);
+  --shadow-brand-sm: 0 2px 8px rgba(16, 63, 145, 0.16);
+
+  /* ======================================================================
+     MOTION
+     ====================================================================== */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1); /* @kind other */
+  --ease-emphasis: cubic-bezier(0.2, 0, 0, 1); /* @kind other */
+  --duration-fast: 120ms; /* @kind other */
+  --duration-base: 200ms; /* @kind other */
+  --duration-slow: 320ms; /* @kind other */
+  /* Vibe-inspired motion split: productive(조작 피드백) / expressive(진입·강조) */
+  --motion-productive: 120ms; /* @kind other */
+  --motion-expressive: 280ms; /* @kind other */
+
+  /* ======================================================================
+     TYPE — RAW SCALE
+     ====================================================================== */
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+               'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', 'D2Coding', Menlo, Consolas, monospace;
+
+  /* Sizes */
+  --fs-display:  56px;
+  --fs-h1:       40px;
+  --fs-h2:       32px;
+  --fs-h3:       24px;
+  --fs-h4:       20px;
+  --fs-body-lg:  18px;
+  --fs-body:     16px;
+  --fs-body-sm:  14px;
+  --fs-caption:  12px;
+
+  /* Line heights — Korean needs more breathing room */
+  --lh-display: 1.15; /* @kind font */
+  --lh-heading: 1.25; /* @kind font */
+  --lh-body:    1.6; /* @kind font */
+  --lh-tight:   1.4; /* @kind font */
+
+  /* Weights */
+  --fw-regular:  400; /* @kind font */
+  --fw-medium:   500; /* @kind font */
+  --fw-semibold: 600; /* @kind font */
+  --fw-bold:     700; /* @kind font */
+
+  /* Tracking */
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.04em;
+  --tracking-caps:   0.08em;
+
+  /* ======================================================================
+     TYPE — SEMANTIC TOKENS
+     ====================================================================== */
+  --text-display-size:    var(--fs-display);
+  --text-display-weight:  var(--fw-bold);
+  --text-display-lh:      var(--lh-display);
+  --text-display-tracking: var(--tracking-tight);
+
+  --text-h1-size:   var(--fs-h1);
+  --text-h1-weight: var(--fw-bold);
+  --text-h1-lh:     var(--lh-heading);
+
+  --text-h2-size:   var(--fs-h2);
+  --text-h2-weight: var(--fw-bold);
+  --text-h2-lh:     var(--lh-heading);
+
+  --text-h3-size:   var(--fs-h3);
+  --text-h3-weight: var(--fw-semibold);
+  --text-h3-lh:     var(--lh-heading);
+
+  --text-h4-size:   var(--fs-h4);
+  --text-h4-weight: var(--fw-semibold);
+  --text-h4-lh:     var(--lh-tight);
+
+  --text-body-size: var(--fs-body);
+  --text-body-weight: var(--fw-regular);
+  --text-body-lh:   var(--lh-body);
+
+  --text-meta-size: var(--fs-body-sm);
+  --text-meta-weight: var(--fw-regular);
+  --text-meta-lh:   var(--lh-body);
+
+  --text-eyebrow-size: var(--fs-caption);
+  --text-eyebrow-weight: var(--fw-semibold);
+  --text-eyebrow-tracking: var(--tracking-caps);
+  --text-eyebrow-transform: uppercase;
+}
+
+/* ==========================================================================
+   BASE / RESET
+   ========================================================================== */
+html { -webkit-text-size-adjust: 100%; }
+
+:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset); }
+@keyframes ds-spin { to { transform: rotate(360deg); } }
+@keyframes ds-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-fg-primary);
+  background: var(--color-bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: var(--color-fg-link); }
+a:hover { color: var(--brand-700); }
+
+/* Heading utility classes ------------------------------------------------ */
+.text-display {
+  font-size: var(--text-display-size);
+  font-weight: var(--text-display-weight);
+  line-height: var(--text-display-lh);
+  letter-spacing: var(--text-display-tracking);
+  color: var(--color-fg-primary);
+}
+.text-h1 { font-size: var(--text-h1-size); font-weight: var(--text-h1-weight); line-height: var(--text-h1-lh); color: var(--color-fg-primary); letter-spacing: var(--tracking-tight); }
+.text-h2 { font-size: var(--text-h2-size); font-weight: var(--text-h2-weight); line-height: var(--text-h2-lh); color: var(--color-fg-primary); }
+.text-h3 { font-size: var(--text-h3-size); font-weight: var(--text-h3-weight); line-height: var(--text-h3-lh); color: var(--color-fg-primary); }
+.text-h4 { font-size: var(--text-h4-size); font-weight: var(--text-h4-weight); line-height: var(--text-h4-lh); color: var(--color-fg-primary); }
+.text-body { font-size: var(--text-body-size); line-height: var(--text-body-lh); color: var(--color-fg-secondary); }
+.text-meta { font-size: var(--text-meta-size); line-height: var(--text-meta-lh); color: var(--color-fg-tertiary); }
+.text-eyebrow {
+  font-size: var(--text-eyebrow-size);
+  font-weight: var(--text-eyebrow-weight);
+  letter-spacing: var(--text-eyebrow-tracking);
+  text-transform: var(--text-eyebrow-transform);
+  color: var(--color-fg-brand);
+}
+
+/* ==========================================================================
+   DARK THEME — semantic-token swap. Apply data-theme="dark" on <html> or a
+   container. (Foundation layer; component hardcoded whites migrate next.)
+   ========================================================================== */
+[data-theme="dark"] {
+  --color-fg-primary: #F1F4F8;
+  --color-fg-secondary: #C7CDD6;
+  --color-fg-tertiary: #8A93A3;
+  --color-fg-disabled: #5A6372;
+  --color-fg-brand: var(--brand-300);
+  --color-fg-link: var(--brand-400);
+  --color-bg-canvas: #0F1522;
+  --color-bg-subtle: #131B2C;
+  --color-bg-tint: #14213A;
+  --color-bg-muted: #1C2740;
+  --color-bg-brand: var(--brand-500);
+  --color-bg-brand-pressed: var(--brand-600);
+  --color-bg-elevated: #16203A;
+  --color-border-default: #26324A;
+  --color-border-strong: #35435F;
+}

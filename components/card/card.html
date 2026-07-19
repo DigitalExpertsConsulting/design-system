@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Card" subtitle="Header, body, actions, footer" viewport="700x260" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../colors_and_type.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const { Card, Button, Badge } = window.DEXConsultingDesignSystem_019de4;
+ReactDOM.createRoot(document.getElementById('root')).render(<div style={{maxWidth:520}}>
+  <Card title="프로젝트 현황" subtitle="Power Platform 거버넌스 구축" actions={<Button size="sm" variant="secondary">편집</Button>} footer={<span style={{fontSize:13,color:'var(--color-fg-tertiary)'}}>마지막 업데이트 2시간 전</span>}>
+    <div style={{display:'flex',gap:8,alignItems:'center'}}><Badge tone="success" dot>정상</Badge><span style={{fontSize:14,color:'var(--color-fg-secondary)'}}>3개 워크스트림 모두 일정 내 진행 중입니다.</span></div>
+  </Card>
+</div>);
+</script></body></html>

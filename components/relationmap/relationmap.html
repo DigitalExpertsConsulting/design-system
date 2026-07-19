@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- @dsCard group="Data Viz" name="RelationMap" subtitle="관계도 — 좌→우 마인드맵 흐름 (radial 옵션)" viewport="760x420" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../colors_and_type.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const { RelationMap } = window.DEXConsultingDesignSystem_019de4;
+ReactDOM.createRoot(document.getElementById('root')).render(
+<RelationMap width={700} height={360} center="diagpt" nodes={[
+  {id:'diagpt',label:'DIAGPT',sublabel:'생성형 AI 챗봇'},
+  {id:'sp',label:'SharePoint',sublabel:'문서 색인',tone:'teal'},
+  {id:'dv',label:'Dataverse',sublabel:'업무 데이터',tone:'purple'},
+  {id:'aoai',label:'Azure OpenAI',sublabel:'LLM 추론',tone:'orange'},
+  {id:'teams',label:'Teams',sublabel:'사용자 채널',tone:'light'},
+  {id:'pa',label:'Power Automate',sublabel:'승인 플로우',tone:'light'},
+  {id:'approve',label:'결재 시스템',sublabel:'그룹웨어'},
+]} links={[
+  {from:'diagpt',to:'sp'},
+  {from:'diagpt',to:'dv'},
+  {from:'diagpt',to:'aoai',strong:true},
+  {from:'diagpt',to:'teams',strong:true},
+  {from:'diagpt',to:'pa',dashed:true},
+  {from:'pa',to:'approve',label:'연동'},
+]} />);
+</script></body></html>

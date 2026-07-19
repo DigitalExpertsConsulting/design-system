@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Audit Log" description="감사 로그 — 행위자·유형·기간 필터 · 조회 포함 전 행위 · 이전값→새값 diff 드로어" -->
+<helmet><script src="./ds-base.js"></script></helmet>
+<div style="min-height:100vh;background:#F8FAFC;font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;padding:36px 32px;box-sizing:border-box;position:relative;">
+  <div style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:16px;">
+    <div style="display:flex;align-items:flex-end;gap:12px;">
+      <div style="flex:1;">
+        <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;letter-spacing:-0.01em;">감사 로그</h1>
+        <p style="margin:6px 0 0;font-size:14px;color:#6B7280;">조회 포함 모든 행위가 기록됩니다 · append-only, 수정·삭제 불가</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+        <button style="background:#fff;color:#374151;border:1px solid #D1D6DE;padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">CSV 내보내기</button>
+        <span style="font-size:10px;color:#9CA3AF;">이 내보내기도 기록됩니다</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <select style="padding:8px 12px;font-size:13px;font-family:inherit;color:#111827;border:1px solid #D1D6DE;border-radius:10px;background:#fff;"><option>최근 7일</option><option>오늘</option><option>최근 30일</option><option>기간 지정…</option></select>
+      <select style="padding:8px 12px;font-size:13px;font-family:inherit;color:#111827;border:1px solid #D1D6DE;border-radius:10px;background:#fff;"><option>행위자: 전체</option><option>김민수</option><option>이서연</option><option>시스템 (API)</option></select>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <span style="background:#1F6FEB;color:#fff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;">전체</span>
+        <span style="background:#fff;color:#374151;border:1px solid #D1D6DE;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;">조회</span>
+        <span style="background:#fff;color:#374151;border:1px solid #D1D6DE;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;">생성</span>
+        <span style="background:#fff;color:#374151;border:1px solid #D1D6DE;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;">수정</span>
+        <span style="background:#fff;color:#374151;border:1px solid #D1D6DE;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;">삭제</span>
+        <span style="background:#fff;color:#374151;border:1px solid #D1D6DE;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;cursor:pointer;">권한</span>
+      </div>
+      <input placeholder="대상 검색 (계약, 멤버, 자산…)" style="margin-left:auto;width:220px;padding:8px 12px;font-size:13px;font-family:inherit;color:#111827;border:1px solid #D1D6DE;border-radius:10px;outline:none;box-sizing:border-box;">
+    </div>
+    <div style="background:#fff;border:1px solid #E4E8EF;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(16,63,145,0.06);">
+      <div style="display:grid;grid-template-columns:130px 150px 90px 1fr 170px;padding:10px 20px;background:#F8FAFC;border-bottom:1px solid #E4E8EF;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.05em;"><span>시각</span><span>행위자</span><span>행위</span><span>대상</span><span>컨텍스트</span></div>
+      <div style="display:grid;grid-template-columns:130px 150px 90px 1fr 170px;align-items:center;padding:11px 20px;border-bottom:1px solid #F1F4F8;font-size:13px;background:#F0F6FF;border-left:3px solid #1F6FEB;cursor:pointer;">
+        <span style="color:#6B7280;font-variant-numeric:tabular-nums;font-size:12px;">14:02:11</span>
+        <span style="display:flex;align-items:center;gap:7px;"><span style="width:22px;height:22px;border-radius:999px;background:#DCEAFE;color:#145AD0;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;">김</span><span style="font-weight:600;color:#111827;">김민수</span></span>
+        <span><span style="background:#FEF0C7;color:#B95E04;padding:2px 9px;border-radius:6px;font-size:11px;font-weight:600;">수정</span></span>
+        <span style="color:#111827;">계약 › A사 DIAGPT 도입 <span style="color:#6B7280;">· 필드 3개 변경</span></span>
+        <span style="color:#9CA3AF;font-size:12px;">웹 · 리비전 #482</span>
+      </div>
+      <div style="display:grid;grid-template-columns:130px 150px 90px 1fr 170px;align-items:center;padding:11px 20px;border-bottom:1px solid #F1F4F8;font-size:13px;border-left:3px solid transparent;">
+        <span style="color:#6B7280;font-variant-numeric:tabular-nums;font-size:12px;">13:58:40</span>
+        <span style="display:flex;align-items:center;gap:7px;"><span style="width:22px;height:22px;border-radius:999px;background:#ECE9FE;color:#6941F5;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;">이</span><span style="font-weight:600;color:#111827;">이서연</span></span>
+        <span><span style="background:#F1F4F8;color:#4B5563;padding:2px 9px;border-radius:6px;font-size:11px;font-weight:600;">조회</span></span>
+        <span style="color:#111827;">계약 › B사 Power Apps 전환 <span style="color:#B95E04;">· 민감 필드 열람 (계약 금액)</span></span>
+        <span style="color:#9CA3AF;font-size:12px;">웹 · 상세 화면</span>
+      </div>
+      <div style="display:grid;grid-template-columns:130px 150px 90px 1fr 170px;align-items:center;padding:11px 20px;border-bottom:1px solid #F1F4F8;font-size:13px;border-left:3px solid transparent;">
+        <span style="color:#6B7280;font-variant-numeric:tabular-nums;font-size:12px;">13:41:07</span>
+        <span style="display:flex;align-items:center;gap:7px;"><span style="width:22px;height:22px;border-radius:999px;background:#F1F4F8;color:#4B5563;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;">⚙</span><span style="font-weight:600;color:#111827;">시스템 (API)</span></span>
+        <span><span style="background:#DCEAFE;color:#145AD0;padding:2px 9px;border-radius:6px;font-size:11px;font-weight:600;">생성</span></span>
+        <span style="color:#111827;">자산 대장 › 5,192건 <span style="color:#6B7280;">· 배치 1건, 펼쳐서 상세 보기</span> <span style="color:#1F6FEB;font-size:11px;font-weight:600;cursor:pointer;">▸ 펼치기</span></span>
+        <span style="color:#9CA3AF;font-size:12px;">가져오기 · IMP-2044</span>
+      </div>
+      <div style="display:grid;grid-template-columns:130px 150px 90px 1fr 170px;align-items:center;padding:11px 20px;border-bottom:1px solid #F1F4F8;font-size:13px;border-left:3px solid transparent;">
+        <span style="color:#6B7280;font-variant-numeric:tabular-nums;font-size:12px;">13:12:55</span>
+        <span style="display:flex;align-items:center;gap:7px;"><span style="width:22px;height:22px;border-radius:999px;background:#CFF9FE;color:#0788A5;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;">박</span><span style="font-weight:600;color:#111827;">박지훈</span></span>
+        <span><span style="background:#FEE4E2;color:#D92D20;padding:2px 9px;border-radius:6px;font-size:11px;font-weight:600;">삭제</span></span>
+        <span style="color:#111827;">멤버 › guest@partner.com <span style="color:#6B7280;">· 소프트 삭제, 30일 내 복원 가능</span> <span style="color:#1F6FEB;font-size:11px;font-weight:600;cursor:pointer;">복원</span></span>
+        <span style="color:#9CA3AF;font-size:12px;">웹 · 멤버 관리</span>
+      </div>
+      <div style="display:grid;grid-template-columns:130px 150px 90px 1fr 170px;align-items:center;padding:11px 20px;border-bottom:1px solid #F1F4F8;font-size:13px;border-left:3px solid transparent;">
+        <span style="color:#6B7280;font-variant-numeric:tabular-nums;font-size:12px;">12:47:30</span>
+        <span style="display:flex;align-items:center;gap:7px;"><span style="width:22px;height:22px;border-radius:999px;background:#DCEAFE;color:#145AD0;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;">김</span><span style="font-weight:600;color:#111827;">김민수</span></span>
+        <span><span style="background:#ECE9FE;color:#6941F5;padding:2px 9px;border-radius:6px;font-size:11px;font-weight:600;">내보내기</span></span>
+        <span style="color:#111827;">계약 목록 CSV <span style="color:#6B7280;">· 128건, 필터: 진행 중</span></span>
+        <span style="color:#9CA3AF;font-size:12px;">웹 · 검색 화면</span>
+      </div>
+      <div style="display:grid;grid-template-columns:130px 150px 90px 1fr 170px;align-items:center;padding:11px 20px;font-size:13px;border-left:3px solid transparent;">
+        <span style="color:#6B7280;font-variant-numeric:tabular-nums;font-size:12px;">12:30:02</span>
+        <span style="display:flex;align-items:center;gap:7px;"><span style="width:22px;height:22px;border-radius:999px;background:#FFEAD5;color:#DC5303;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;">최</span><span style="font-weight:600;color:#111827;">최은지</span></span>
+        <span><span style="background:#CFF9FE;color:#0788A5;padding:2px 9px;border-radius:6px;font-size:11px;font-weight:600;">권한</span></span>
+        <span style="color:#111827;">멤버 › 이서연 <span style="color:#6B7280;">· 역할: 편집자 → 관리자</span></span>
+        <span style="color:#9CA3AF;font-size:12px;">웹 · 권한 설정</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;font-size:12px;color:#6B7280;"><span>오늘 1,204건 중 6건 표시</span><span style="margin-left:auto;display:flex;gap:6px;"><span style="width:30px;height:30px;border-radius:8px;background:#1F6FEB;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;">1</span><span style="width:30px;height:30px;border-radius:8px;color:#374151;display:inline-flex;align-items:center;justify-content:center;font-weight:600;cursor:pointer;">2</span><span style="width:30px;height:30px;border-radius:8px;color:#374151;display:inline-flex;align-items:center;justify-content:center;font-weight:600;cursor:pointer;">3</span><span style="width:30px;height:30px;border-radius:8px;color:#9CA3AF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;">›</span></span></div>
+  </div>
+  <sc-if value="{{ showDiff }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;inset:0;background:rgba(16,63,145,0.35);display:flex;justify-content:flex-end;z-index:10;">
+      <div style="width:440px;max-width:92%;background:#fff;height:100%;box-shadow:0 24px 72px rgba(16,63,145,0.14);display:flex;flex-direction:column;">
+        <div style="display:flex;align-items:center;gap:10px;padding:18px 24px;border-bottom:1px solid #E4E8EF;">
+          <span style="min-width:0;flex:1;"><span style="display:block;font-size:16px;font-weight:700;color:#111827;">리비전 #482</span><span style="display:block;font-size:12px;color:#6B7280;margin-top:2px;">계약 › A사 DIAGPT 도입 · 김민수 · 14:02:11</span></span>
+          <button style="border:0;background:#F1F4F8;color:#374151;width:30px;height:30px;border-radius:999px;font-size:15px;cursor:pointer;font-family:inherit;">✕</button>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <span style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.05em;">변경 내용 (3)</span>
+            <div style="border:1px solid #E4E8EF;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;">
+              <span style="font-size:12px;font-weight:600;color:#111827;">계약 금액</span>
+              <span style="display:flex;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums;"><span style="background:#FEF3F2;color:#D92D20;text-decoration:line-through;padding:3px 9px;border-radius:6px;">14억</span><span style="color:#9CA3AF;">→</span><span style="background:#D9F6E7;color:#0E9355;font-weight:600;padding:3px 9px;border-radius:6px;">16억</span></span>
+            </div>
+            <div style="border:1px solid #E4E8EF;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;">
+              <span style="font-size:12px;font-weight:600;color:#111827;">우선순위</span>
+              <span style="display:flex;align-items:center;gap:8px;font-size:13px;"><span style="background:#FEF3F2;color:#D92D20;text-decoration:line-through;padding:3px 9px;border-radius:6px;">보통</span><span style="color:#9CA3AF;">→</span><span style="background:#D9F6E7;color:#0E9355;font-weight:600;padding:3px 9px;border-radius:6px;">높음</span></span>
+            </div>
+            <div style="border:1px solid #E4E8EF;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;">
+              <span style="font-size:12px;font-weight:600;color:#111827;">진행률</span>
+              <span style="display:flex;align-items:center;gap:8px;font-size:13px;font-variant-numeric:tabular-nums;"><span style="background:#FEF3F2;color:#D92D20;text-decoration:line-through;padding:3px 9px;border-radius:6px;">68%</span><span style="color:#9CA3AF;">→</span><span style="background:#D9F6E7;color:#0E9355;font-weight:600;padding:3px 9px;border-radius:6px;">72%</span></span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <span style="font-size:11px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.05em;">컨텍스트</span>
+            <div style="border:1px solid #E4E8EF;border-radius:12px;padding:4px 14px;font-size:12px;">
+              <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #F1F4F8;"><span style="color:#6B7280;">진입 경로</span><span style="color:#111827;font-weight:600;">데이터 그리드 · 인라인 편집</span></div>
+              <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #F1F4F8;"><span style="color:#6B7280;">세션</span><span style="color:#111827;font-family:'JetBrains Mono',monospace;font-size:11px;">ses_8f2c…91</span></div>
+              <div style="display:flex;justify-content:space-between;padding:9px 0;"><span style="color:#6B7280;">IP</span><span style="color:#111827;font-variant-numeric:tabular-nums;">211.34.●●.●●</span></div>
+            </div>
+          </div>
+          <span style="font-size:11px;color:#9CA3AF;line-height:1.6;">로그 자체는 수정·삭제할 수 없습니다. 되돌리기는 이전 값으로의 <b>새 리비전</b>을 만듭니다.</span>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding:16px 24px;border-top:1px solid #E4E8EF;background:#F8FAFC;">
+          <button style="background:#fff;color:#374151;border:1px solid #D1D6DE;padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">이 리비전으로 되돌리기</button>
+          <button style="background:#1F6FEB;color:#fff;border:0;padding:9px 18px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">닫기</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showDiff&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;시나리오&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return { showDiff: this.props.showDiff ?? true };
+  }
+}
+</script>
+</body>
+</html>

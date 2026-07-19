@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>DEX Consulting — Pitch Deck</title>
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; background: #0D2043; }
+  deck-stage { background: #0D2043; }
+
+  section {
+    width: 1280px; height: 720px;
+    background: #fff; color: var(--color-fg-primary);
+    font-family: var(--font-sans);
+    display: flex; flex-direction: column;
+    position: relative; overflow: hidden;
+  }
+
+  /* ════════════════════════════════════════════════════════════════
+     STANDARD SLIDE TEMPLATE — 모든 콘텐츠 슬라이드는 이 구조를 씁니다.
+
+       <section data-screen-label="..">
+         <div class="slide-pad">
+           <div class="slide-eyebrow">CATEGORY</div>      ← 선택
+           <h2 class="slide-header">헤더 메시지(핵심 한 줄)</h2>   ← 필수
+           <p  class="slide-lead">리딩 메시지(보조 한 줄)</p>      ← 필수
+           <div class="slide-divider"></div>
+           <div class="slide-body"> …본문… </div>
+         </div>
+         <div class="slide-foot">…</div>
+       </section>
+
+     ★ 새 슬라이드를 만들 때: 위 뼈대를 복사 → 헤더/리드 텍스트만 교체 →
+       본문은 아래 유틸리티 클래스(.grid-3, .card, .kpi …)를 조합.
+       인라인 스타일을 새로 쓰지 마세요. 손이 많이 갑니다.
+     ════════════════════════════════════════════════════════════════ */
+  .slide-pad     { padding: 64px 96px 56px; flex: 1; display: flex; flex-direction: column; }
+  .slide-eyebrow { font-size: 12px; font-weight: 600; color: var(--color-fg-brand); letter-spacing: 0.12em; text-transform: uppercase; }
+  .slide-header  { font-size: 36px; font-weight: 700; color: var(--color-fg-brand); line-height: 1.25; letter-spacing: -0.015em; margin: 12px 0 0; max-width: 1000px; }
+  .slide-lead    { font-size: 18px; font-weight: 400; color: var(--color-fg-secondary); line-height: 1.55; margin: 12px 0 0; max-width: 920px; }
+  .slide-divider { height: 1px; background: var(--color-border-default); margin: 28px 0 32px; }
+  .slide-body    { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .slide-body.center { justify-content: center; }
+  .slide-foot    { position: absolute; bottom: 24px; left: 96px; right: 96px; display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: center; font-size: 12px; color: var(--color-fg-tertiary); }
+  .slide-foot img { height: 18px; opacity: 0.85; }
+
+  /* ── Body utilities (조합해서 사용) ─────────────────────────────── */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 64px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+  /* 솔루션/피처 카드 */
+  .card        { background: var(--color-bg-subtle); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .card-icon   { width: 64px; height: 64px; }
+  .card-title  { font-size: 24px; font-weight: 700; color: var(--color-fg-brand); letter-spacing: 0.5px; }
+  .card-desc   { font-size: 14px; color: var(--color-fg-secondary); line-height: 1.55; }
+
+  /* KPI 숫자 블록 */
+  .kpi-num     { font-size: 80px; font-weight: 700; color: var(--color-fg-brand); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .kpi-num small { font-size: 40px; }
+  .kpi-label   { font-size: 15px; color: var(--color-fg-secondary); margin-top: 12px; line-height: 1.5; }
+
+  /* 어젠다 행 */
+  .agenda-row  { display: flex; gap: 20px; align-items: baseline; font-size: 20px; }
+  .agenda-num  { color: var(--brand-400); font-weight: 700; font-variant-numeric: tabular-nums; min-width: 32px; }
+  .agenda-label{ color: var(--color-fg-primary); font-weight: 600; }
+  .agenda-time { color: var(--color-fg-tertiary); font-size: 14px; margin-left: auto; }
+
+  /* 기둥(pillar) 블록 */
+  .pillar-tag  { font-size: 14px; font-weight: 600; color: var(--color-fg-tertiary); letter-spacing: 0.06em; text-transform: uppercase; }
+  .pillar-title{ margin-top: 12px; font-size: 22px; font-weight: 700; color: var(--color-fg-primary); line-height: 1.3; }
+  .pillar-desc { margin-top: 8px; font-size: 15px; color: var(--color-fg-secondary); line-height: 1.55; }
+
+  /* 연락처/정의 필드 */
+  .field-label { font-size: 11px; font-weight: 600; color: var(--color-fg-brand); letter-spacing: 0.12em; text-transform: uppercase; }
+  .field-value { font-size: 26px; font-weight: 700; color: var(--color-fg-brand); margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .field-value.sm { font-size: 16px; font-weight: 400; color: var(--color-fg-secondary); line-height: 1.55; }
+
+  /* ── Special layouts (타이틀 / 섹션 표지만 예외) ────────────────── */
+  .slide-title-xl { font-size: 64px; font-weight: 700; color: var(--color-fg-brand); line-height: 1.1; letter-spacing: -0.02em; margin: 0; }
+  .section-numeral{ font-size: 200px; font-weight: 700; color: var(--brand-100); line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+
+  /* ── Background variants ───────────────────────────────────────── */
+  .navy-bg { background: linear-gradient(135deg, #145AD0 0%, #1F6FEB 55%, #6B54E8 100%); color: #fff; }
+  .navy-bg .slide-eyebrow,
+  .navy-bg .pillar-tag    { color: rgba(255,255,255,0.72); }
+  .navy-bg .slide-header,
+  .navy-bg .pillar-title  { color: #fff; }
+  .navy-bg .slide-lead,
+  .navy-bg .pillar-desc   { color: rgba(255,255,255,0.85); }
+  .navy-bg .slide-divider { background: rgba(255,255,255,0.22); }
+  .navy-bg .slide-foot    { color: rgba(255,255,255,0.6); }
+  .subtle-bg { background: var(--color-bg-tint); }
+
+  /* Entrance animation — only when active, respects reduced motion & print */
+  @media (prefers-reduced-motion: no-preference) {
+    section[data-deck-active] .slide-header { animation: rise 420ms var(--ease-standard) both; }
+    section[data-deck-active] .slide-lead   { animation: rise 420ms var(--ease-standard) 60ms both; }
+    section[data-deck-active] .slide-body   { animation: rise 420ms var(--ease-standard) 120ms both; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+</style>
+</head>
+<body>
+<deck-stage>
+
+  <!-- ═══ 1. TITLE (special) ═══ -->
+  <section data-screen-label="01 Title" class="navy-bg">
+    <div class="slide-pad" style="justify-content: space-between;">
+      <img src="../assets/dexconsulting_logo_w.svg" style="height: 36px;">
+      <div>
+        <div class="slide-eyebrow">Microsoft Solutions Partner</div>
+        <h1 class="slide-title-xl" style="margin-top: 24px; color: #fff; font-size: 72px;">기업용 AI 솔루션,<br>디지털 전환의 파트너</h1>
+        <div style="margin-top: 32px; font-size: 20px; color: rgba(255,255,255,0.75);">DEX Consulting · 2026</div>
+      </div>
+      <div style="font-size: 12px; color: rgba(255,255,255,0.55); letter-spacing: 0.04em;">CONFIDENTIAL · 외부 공유 금지</div>
+    </div>
+  </section>
+
+  <!-- ═══ 2. AGENDA (standard) ═══ -->
+  <section data-screen-label="02 Agenda">
+    <div class="slide-pad">
+      <div class="slide-eyebrow">Agenda</div>
+      <h2 class="slide-header">오늘 60분 동안, 6개의 안건을 다룹니다.</h2>
+      <p class="slide-lead">회사 소개부터 도입 사례, 그리고 다음 단계까지 — 의사결정에 필요한 핵심만 추렸습니다.</p>
+      <div class="slide-divider"></div>
+      <div class="slide-body center">
+        <div class="grid-2" style="row-gap: 22px;">
+          <div class="agenda-row"><span class="agenda-num">01</span><span class="agenda-label">회사 소개</span><span class="agenda-time">5분</span></div>
+          <div class="agenda-row"><span class="agenda-num">02</span><span class="agenda-label">DEX AI Solutions</span><span class="agenda-time">15분</span></div>
+          <div class="agenda-row"><span class="agenda-num">03</span><span class="agenda-label">Microsoft 기반 서비스</span><span class="agenda-time">10분</span></div>
+          <div class="agenda-row"><span class="agenda-num">04</span><span class="agenda-label">도입 사례</span><span class="agenda-time">15분</span></div>
+          <div class="agenda-row"><span class="agenda-num">05</span><span class="agenda-label">로드맵 및 다음 단계</span><span class="agenda-time">10분</span></div>
+          <div class="agenda-row"><span class="agenda-num">06</span><span class="agenda-label">Q&amp;A</span><span class="agenda-time">5분</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><img src="../assets/dexconsulting_logo_b.svg"><span>02 / 07</span></div>
+  </section>
+
+  <!-- ═══ 3. SECTION DIVIDER (special) ═══ -->
+  <section data-screen-label="03 Section">
+    <div class="slide-pad" style="justify-content: center; align-items: flex-start;">
+      <div class="section-numeral">01</div>
+      <div class="slide-eyebrow" style="margin-top: 24px;">Section</div>
+      <h2 class="slide-title-xl" style="margin-top: 8px;">DEX AI Solutions</h2>
+      <p class="slide-lead" style="margin-top: 20px; font-size: 22px; max-width: 820px;">Microsoft Azure 위에서 자체 개발한 세 가지 생성형 AI 솔루션으로 고객의 디지털 전환을 가속합니다.</p>
+    </div>
+    <div class="slide-foot"><img src="../assets/dexconsulting_logo_b.svg"><span>03 / 07</span></div>
+  </section>
+
+  <!-- ═══ 4. SOLUTIONS LINEUP (standard) ═══ -->
+  <section data-screen-label="04 Solutions">
+    <div class="slide-pad">
+      <div class="slide-eyebrow">Solutions</div>
+      <h2 class="slide-header">자체 개발한 세 가지 생성형 AI 솔루션 라인업.</h2>
+      <p class="slide-lead">검색·요약·비교 — 기업 업무의 가장 무거운 세 영역을 각각 전담합니다.</p>
+      <div class="slide-divider"></div>
+      <div class="slide-body center">
+        <div class="grid-3">
+          <div class="card">
+            <img class="card-icon" src="../assets/dex_DIAGPT.svg">
+            <div class="card-title">DIAGPT</div>
+            <div class="card-desc">내부 데이터로 학습된 DEX Custom 생성형 AI ChatBot. 기업 내 흩어진 지식을 단일 진입점으로.</div>
+          </div>
+          <div class="card">
+            <img class="card-icon" src="../assets/dex_DADAM.svg">
+            <div class="card-title">DADAM</div>
+            <div class="card-desc">글로벌 회의 환경에 최적화된 차세대 AI 회의록. 다국어 실시간 전사·요약·액션 아이템.</div>
+          </div>
+          <div class="card">
+            <img class="card-icon" src="../assets/dex_DARUDA.svg">
+            <div class="card-title">DARUDA</div>
+            <div class="card-desc">다양한 원본 문서 레이아웃 그대로 비교 조회. 계약·규정·표 비교에 특화.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><img src="../assets/dexconsulting_logo_b.svg"><span>04 / 07</span></div>
+  </section>
+
+  <!-- ═══ 5. METRICS (standard) ═══ -->
+  <section data-screen-label="05 Metrics" class="subtle-bg">
+    <div class="slide-pad">
+      <div class="slide-eyebrow">Track Record</div>
+      <h2 class="slide-header">설립 7년차, 120건 이상의 엔터프라이즈 도입 경험.</h2>
+      <p class="slide-lead">Microsoft Solutions Partner 3개 영역 인증 — 국내 상위권 파트너 그룹입니다.</p>
+      <div class="slide-divider"></div>
+      <div class="slide-body center">
+        <div class="grid-4">
+          <div><div class="kpi-num">3</div><div class="kpi-label">Microsoft Solutions<br>Partner 영역</div></div>
+          <div><div class="kpi-num">120<small>+</small></div><div class="kpi-label">엔터프라이즈<br>도입 프로젝트</div></div>
+          <div><div class="kpi-num">8</div><div class="kpi-label">Microsoft 플랫폼<br>전문 영역</div></div>
+          <div><div class="kpi-num">2019</div><div class="kpi-label">설립 — 누적 운영<br>경험</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><img src="../assets/dexconsulting_logo_b.svg"><span>05 / 07</span></div>
+  </section>
+
+  <!-- ═══ 6. BRAND PROMISE (standard, navy) ═══ -->
+  <section data-screen-label="06 Promise" class="navy-bg">
+    <div class="slide-pad">
+      <div class="slide-eyebrow">Brand Promise</div>
+      <h2 class="slide-header">기술적 정확성과 고객 중심의 실용적 접근.</h2>
+      <p class="slide-lead">우리는 트렌디한 데모가 아니라, 운영에서 살아남는 솔루션을 만듭니다.</p>
+      <div class="slide-divider"></div>
+      <div class="slide-body center">
+        <div class="grid-3" style="gap: 32px; max-width: 1000px;">
+          <div>
+            <div class="pillar-tag">01 · Accuracy</div>
+            <div class="pillar-title">기술적 정확성</div>
+            <div class="pillar-desc">Microsoft 인증 아키텍처와 검증된 컴포넌트만 사용합니다.</div>
+          </div>
+          <div>
+            <div class="pillar-tag">02 · Practicality</div>
+            <div class="pillar-title">실용적 접근</div>
+            <div class="pillar-desc">고객 업무 흐름에 맞춘 점진적 도입을 제안합니다.</div>
+          </div>
+          <div>
+            <div class="pillar-tag">03 · Partnership</div>
+            <div class="pillar-title">장기 파트너십</div>
+            <div class="pillar-desc">PoC가 아닌 운영 단계까지 함께 책임집니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><img src="../assets/dexconsulting_logo_w.svg"><span>06 / 07</span></div>
+  </section>
+
+  <!-- ═══ 7. CONTACT (standard) ═══ -->
+  <section data-screen-label="07 Contact">
+    <div class="slide-pad">
+      <div class="slide-eyebrow">Get in Touch</div>
+      <h2 class="slide-header">함께 시작하시겠습니까?</h2>
+      <p class="slide-lead">아래 연락처로 문의 주시면, 확인 후 1영업일 내 답변 드리겠습니다.</p>
+      <div class="slide-divider"></div>
+      <div class="slide-body center">
+        <div class="grid-2" style="row-gap: 36px; max-width: 900px;">
+          <div><div class="field-label">대표전화</div><div class="field-value">02-552-6082</div></div>
+          <div><div class="field-label">웹사이트</div><div class="field-value">dexconsulting.net</div></div>
+          <div><div class="field-label">주소</div><div class="field-value sm">서울 종로구 경희궁길 28, 4층<br>(우)03175</div></div>
+          <div><div class="field-label">팔로우</div><div class="field-value sm">YouTube · LinkedIn<br>Facebook · Naver Blog</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot"><img src="../assets/dexconsulting_logo_b.svg"><span>07 / 07</span></div>
+  </section>
+
+</deck-stage>
+
+<script src="deck-stage.js"></script>
+</body>
+</html>

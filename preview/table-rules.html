@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- @dsCard group="Guidelines" name="테이블 정의 규칙" subtitle="정렬 · 서식 · 고정 · 집계 기본값" viewport="700x360" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css"><style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);color:var(--color-fg-primary);}</style></head><body>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:12px;">
+  <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">정렬 기준</div><div style="color:#4B5563;line-height:1.65;">텍스트·배지 = <b>왼쪽</b>, 숫자·금액·날짜 = <b>오른쪽</b>. 헤더는 항상 데이터와 같은 방향(가운데 정렬 금지). 액션 열만 가운데 허용.</div></div>
+  <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">숫자 서식</div><div style="color:#4B5563;line-height:1.65;">tabular-nums 필수 · 천 단위 쉼표 · 큰 금액은 축약(14억). 단위는 헤더나 접미 한 곳에만. 정밀도는 열 단위로 통일(행마다 다르게 금지).</div></div>
+  <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">날짜 서식</div><div style="color:#4B5563;line-height:1.65;">7일 이내 = 상대(5분 전, 어제) · 이후 = 절대 <b>YYYY.MM.DD</b>(같은 해는 MM.DD). 한 열 안에서 혼용은 "업데이트" 열만 허용.</div></div>
+  <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">열 고정</div><div style="color:#4B5563;line-height:1.65;">왼쪽 고정은 <b>최대 2열</b>(선택 체크박스 + 식별자). 오른쪽 고정은 액션(⋯) 1열만. 고정 열엔 그림자로 경계를 표시합니다.</div></div>
+  <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">푸터 집계 기본값</div><div style="color:#4B5563;line-height:1.65;">금액 = <b>합계</b> · 진행률/% = <b>평균</b> · 텍스트·배지 = <b>개수</b> · 날짜 = 없음. 선택지는 합계/평균/중앙값/최소/최대/개수 — 열 유형이 허용하는 것만 노출.</div></div>
+  <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">정렬·그룹·보기</div><div style="color:#4B5563;line-height:1.65;">정렬은 단일 열 기본(▲▼ 헤더 표시). 그룹은 1개 필드, 그룹별 집계 행 제공. 필터+정렬+그룹 조합은 <b>저장된 보기</b>로 이름 붙여 재사용.</div></div>
+</div>
+</body></html>

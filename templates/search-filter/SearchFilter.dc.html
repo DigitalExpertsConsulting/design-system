@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Search + Filter" description="검색+필터 패널 — 패싯 필터 · 적용 칩 · 결과 하이라이트 · 빈 결과" -->
+<helmet><script src="./ds-base.js"></script></helmet>
+<div style="min-height:100vh;background:#F8FAFC;font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;padding:36px 32px;box-sizing:border-box;">
+  <div style="max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:16px;">
+    <div>
+      <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;letter-spacing:-0.01em;">계약 검색</h1>
+      <p style="margin:6px 0 0;font-size:14px;color:#6B7280;">키워드 + 패싯 필터로 계약·프로젝트를 찾습니다.</p>
+    </div>
+    <div style="display:flex;gap:10px;">
+      <div style="flex:1;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #1F6FEB;border-radius:12px;padding:0 16px;box-shadow:0 0 0 3px #DCEAFE;">
+        <span style="color:#1F6FEB;font-size:15px;">⌕</span>
+        <input value="Copilot" style="flex:1;border:0;outline:none;padding:12px 0;font-size:15px;font-family:inherit;color:#111827;background:transparent;">
+        <span style="color:#9CA3AF;font-size:12px;cursor:pointer;">✕</span>
+      </div>
+      <button style="background:#1F6FEB;color:#fff;border:0;padding:0 24px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">검색</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span style="display:inline-flex;align-items:center;gap:6px;background:#F0F6FF;color:#145AD0;border:1px solid #B9D6FD;padding:5px 8px 5px 12px;border-radius:999px;font-size:12px;font-weight:600;">상태: 진행 중 <span style="cursor:pointer;opacity:0.7;">✕</span></span>
+      <span style="display:inline-flex;align-items:center;gap:6px;background:#F0F6FF;color:#145AD0;border:1px solid #B9D6FD;padding:5px 8px 5px 12px;border-radius:999px;font-size:12px;font-weight:600;">금액 ≥ 5억 <span style="cursor:pointer;opacity:0.7;">✕</span></span>
+      <span style="display:inline-flex;align-items:center;gap:6px;background:#F0F6FF;color:#145AD0;border:1px solid #B9D6FD;padding:5px 8px 5px 12px;border-radius:999px;font-size:12px;font-weight:600;">기간: 2026 Q2 <span style="cursor:pointer;opacity:0.7;">✕</span></span>
+      <span style="font-size:12px;font-weight:600;color:#6B7280;cursor:pointer;">모두 지우기</span>
+      <span style="margin-left:auto;font-size:12px;font-weight:600;color:#1F6FEB;cursor:pointer;">☆ 이 검색 저장</span>
+    </div>
+    <div style="display:flex;gap:16px;align-items:flex-start;">
+      <sc-if value="{{ showFilterPanel }}" hint-placeholder-val="{{ true }}">
+        <div style="width:230px;flex-shrink:0;background:#fff;border:1px solid #E4E8EF;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:18px;box-shadow:0 2px 8px rgba(16,63,145,0.06);">
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <span style="font-size:12px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.05em;">상태</span>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#111827;cursor:pointer;"><span style="width:17px;height:17px;border-radius:5px;background:#1F6FEB;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:10px;">✓</span>진행 중 <span style="margin-left:auto;color:#9CA3AF;font-size:12px;font-variant-numeric:tabular-nums;">96</span></label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#111827;cursor:pointer;"><span style="width:17px;height:17px;border-radius:5px;border:1px solid #D1D6DE;background:#fff;"></span>완료 <span style="margin-left:auto;color:#9CA3AF;font-size:12px;font-variant-numeric:tabular-nums;">31</span></label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#111827;cursor:pointer;"><span style="width:17px;height:17px;border-radius:5px;border:1px solid #D1D6DE;background:#fff;"></span>보류 <span style="margin-left:auto;color:#9CA3AF;font-size:12px;font-variant-numeric:tabular-nums;">1</span></label>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <span style="font-size:12px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.05em;">담당</span>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#111827;cursor:pointer;"><span style="width:17px;height:17px;border-radius:5px;border:1px solid #D1D6DE;background:#fff;"></span><span style="width:20px;height:20px;border-radius:999px;background:#DCEAFE;color:#145AD0;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;">김</span>김민수 <span style="margin-left:auto;color:#9CA3AF;font-size:12px;font-variant-numeric:tabular-nums;">42</span></label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#111827;cursor:pointer;"><span style="width:17px;height:17px;border-radius:5px;border:1px solid #D1D6DE;background:#fff;"></span><span style="width:20px;height:20px;border-radius:999px;background:#ECE9FE;color:#6941F5;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;">이</span>이서연 <span style="margin-left:auto;color:#9CA3AF;font-size:12px;font-variant-numeric:tabular-nums;">37</span></label>
+            <span style="font-size:12px;font-weight:600;color:#1F6FEB;cursor:pointer;">+ 4명 더 보기</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <span style="font-size:12px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.05em;">계약 금액</span>
+            <div style="position:relative;height:4px;border-radius:999px;background:#E4E8EF;margin:6px 6px 0;">
+              <span style="position:absolute;left:30%;right:15%;height:4px;border-radius:999px;background:#1F6FEB;"></span>
+              <span style="position:absolute;left:30%;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:999px;background:#fff;border:2px solid #1F6FEB;box-shadow:0 1px 4px rgba(16,63,145,0.2);"></span>
+              <span style="position:absolute;left:85%;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:999px;background:#fff;border:2px solid #1F6FEB;box-shadow:0 1px 4px rgba(16,63,145,0.2);"></span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#374151;font-variant-numeric:tabular-nums;"><span>5억</span><span>18억</span></div>
+          </div>
+          <button style="background:#fff;color:#374151;border:1px solid #D1D6DE;padding:9px 0;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">필터 초기화</button>
+        </div>
+      </sc-if>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;">
+        <sc-if value="{{ hasResults }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span style="font-size:13px;color:#374151;"><b style="color:#111827;">128건</b> · 0.2초</span>
+            <span style="margin-left:auto;background:#fff;color:#374151;border:1px solid #D1D6DE;padding:7px 12px;border-radius:9px;font-size:12px;font-weight:600;white-space:nowrap;">정렬: 관련도 ▼</span>
+          </div>
+          <div style="background:#fff;border:1px solid #E4E8EF;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(16,63,145,0.06);">
+            <div style="padding:14px 20px;border-bottom:1px solid #F1F4F8;display:flex;flex-direction:column;gap:5px;cursor:pointer;">
+              <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:14px;font-weight:700;color:#111827;">C사 <mark style="background:#FEF0C7;color:#93370D;border-radius:3px;padding:0 2px;">Copilot</mark> Studio PoC</span><span style="background:#DCEAFE;color:#145AD0;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600;">진행 중</span></div>
+              <span style="font-size:12px;color:#6B7280;">계약 12억 · 담당 김민수 · 2026.04 – 2026.08 · …사내 <mark style="background:#FEF0C7;color:#93370D;border-radius:3px;padding:0 2px;">Copilot</mark> 라이선스 800석 배포 및 거버넌스…</span>
+            </div>
+            <div style="padding:14px 20px;border-bottom:1px solid #F1F4F8;display:flex;flex-direction:column;gap:5px;cursor:pointer;">
+              <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:14px;font-weight:700;color:#111827;">F사 M365 <mark style="background:#FEF0C7;color:#93370D;border-radius:3px;padding:0 2px;">Copilot</mark> 도입 교육</span><span style="background:#DCEAFE;color:#145AD0;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600;">진행 중</span></div>
+              <span style="font-size:12px;color:#6B7280;">계약 6억 · 담당 이서연 · 2026.05 – 2026.07 · …임원 대상 <mark style="background:#FEF0C7;color:#93370D;border-radius:3px;padding:0 2px;">Copilot</mark> 활용 워크숍 12회…</span>
+            </div>
+            <div style="padding:14px 20px;display:flex;flex-direction:column;gap:5px;cursor:pointer;">
+              <div style="display:flex;align-items:center;gap:8px;"><span style="font-size:14px;font-weight:700;color:#111827;">A사 DIAGPT + <mark style="background:#FEF0C7;color:#93370D;border-radius:3px;padding:0 2px;">Copilot</mark> 연동</span><span style="background:#DCEAFE;color:#145AD0;padding:2px 8px;border-radius:6px;font-size:11px;font-weight:600;">진행 중</span></div>
+              <span style="font-size:12px;color:#6B7280;">계약 14억 · 담당 김민수 · 2026.05 – 2026.06 · …Graph 커넥터로 <mark style="background:#FEF0C7;color:#93370D;border-radius:3px;padding:0 2px;">Copilot</mark> 검색 범위 확장…</span>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:center;gap:6px;padding:6px 0;font-size:13px;">
+            <span style="width:32px;height:32px;border-radius:9px;background:#1F6FEB;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600;">1</span>
+            <span style="width:32px;height:32px;border-radius:9px;color:#374151;display:inline-flex;align-items:center;justify-content:center;font-weight:600;cursor:pointer;">2</span>
+            <span style="width:32px;height:32px;border-radius:9px;color:#374151;display:inline-flex;align-items:center;justify-content:center;font-weight:600;cursor:pointer;">3</span>
+            <span style="width:32px;height:32px;border-radius:9px;color:#9CA3AF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;">›</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ noResults }}" hint-placeholder-val="{{ false }}">
+          <div style="background:#fff;border:1px solid #E4E8EF;border-radius:14px;padding:56px 24px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;box-shadow:0 2px 8px rgba(16,63,145,0.06);">
+            <span style="width:52px;height:52px;border-radius:999px;background:#F1F4F8;color:#9CA3AF;display:inline-flex;align-items:center;justify-content:center;font-size:22px;">⌕</span>
+            <span style="font-size:16px;font-weight:700;color:#111827;">'Copilot' 검색 결과가 없습니다</span>
+            <span style="font-size:13px;color:#6B7280;line-height:1.6;">필터 3개가 적용되어 있습니다. 범위를 넓히거나<br>키워드 맞춤법을 확인해 보세요.</span>
+            <div style="display:flex;gap:10px;margin-top:10px;">
+              <button style="background:#fff;color:#374151;border:1px solid #D1D6DE;padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">필터 모두 해제</button>
+              <button style="background:#1F6FEB;color:#fff;border:0;padding:9px 18px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">전체에서 다시 검색</button>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showFilterPanel&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;시나리오&quot;},&quot;emptyResults&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;시나리오&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const empty = this.props.emptyResults ?? false;
+    return { showFilterPanel: this.props.showFilterPanel ?? true, hasResults: !empty, noResults: empty };
+  }
+}
+</script>
+</body>
+</html>

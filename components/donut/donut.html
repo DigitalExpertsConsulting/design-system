@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- @dsCard group="Data Viz" name="Donut" subtitle="도넛 차트 — --chart 시퀀스 자동 적용" viewport="700x220" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../colors_and_type.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const { Donut } = window.DEXConsultingDesignSystem_019de4;
+ReactDOM.createRoot(document.getElementById('root')).render(<Donut centerValue="₩3.2B" centerLabel="2026 Q1" data={[{label:'Power Platform',value:42},{label:'AI Solutions',value:28},{label:'Dynamics 365',value:18},{label:'기업 교육',value:12}]} />);
+</script></body></html>

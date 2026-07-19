@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- @dsCard group="Guidelines" name="컴포넌트 설정기 규칙" subtitle="props 스키마 = 설정 UI · editor 매핑 · 규칙 강제" viewport="700x430" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css"><style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);color:var(--color-fg-primary);}td,th{padding:7px 10px;text-align:left;font-size:11px;border-bottom:1px solid #F1F4F8;vertical-align:top;line-height:1.5;}th{font-size:10px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.04em;background:#F8FAFC;}code{font-family:var(--font-mono);font-size:10px;color:#145AD0;background:#F0F6FF;padding:1px 5px;border-radius:4px;}</style></head><body>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:12px;">
+  <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;background:#F8FAFC;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">원칙 — 설정기는 별도 설계물이 아니다</div><div style="color:#4B5563;line-height:1.7;">설정 패널은 컴포넌트 <b>props 스키마의 렌더링</b>입니다. 코드에 선언된 항목(타입·기본값·옵션·min/max)만 화면에 나타나고, 스키마가 바뀌면 설정기도 따라 바뀝니다 — 단일 소스. 개발자는 컴포넌트+스키마를 만들고(코드), 사용자는 인스턴스를 구성합니다(노코드). 섹션 순서는 모든 설정기 공통: <b>데이터 → 시각화 → 옵션</b>.</div></div>
+  <table style="border-collapse:collapse;width:100%;border:1px solid #E4E8EF;border-radius:12px;overflow:hidden;">
+    <tr><th style="width:130px;">스키마 타입</th><th style="width:150px;">설정 UI</th><th>규칙</th></tr>
+    <tr><td><code>enum</code> ≤4개</td><td>세그먼트 컨트롤</td><td>전 옵션 상시 노출. 불가 조합은 숨기지 말고 <b>비활성 + 사유 툴팁</b>.</td></tr>
+    <tr><td><code>enum</code> &gt;4개</td><td>Select / Combobox</td><td>7개 초과면 검색형 Combobox.</td></tr>
+    <tr><td><code>boolean</code></td><td>Toggle</td><td>기본값이 켜짐인 옵션은 "기본 켜짐" 캡션 표기 (예: 데이터 레이블).</td></tr>
+    <tr><td><code>number</code></td><td>NumberField 스테퍼</td><td>min/max/step/unit 스키마 필수 — 자유 입력이어도 클램프.</td></tr>
+    <tr><td><code>color</code></td><td>토큰 스와치</td><td>--chart-1~8 등 <b>지정 스와치만</b>. 자유 컬러 피커 금지.</td></tr>
+    <tr><td>데이터 참조</td><td>Combobox (검색)</td><td>보드·열·멤버 등 실데이터 참조는 항상 검색형 + 최근 사용 우선.</td></tr>
+  </table>
+  <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">동작 계약</div><div style="color:#4B5563;line-height:1.7;">미리보기는 <b>실시간</b>(설정 변경 즉시 반영), 커밋은 <b>명시적</b>("위젯 저장" — 편집 상태 머신과 동일). 저장 시 설정 diff가 리비전으로 기록됨(감사 로그 규칙). 디자인 규칙 위반 조합(예: 추이 데이터 + 막대)은 막지 않되 <b>경고 배너</b>로 권장안을 안내.</div></div>
+</div>
+</body></html>

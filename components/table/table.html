@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Table" subtitle="Sortable headers + filter toolbar pattern" viewport="700x340" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../colors_and_type.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const { Table, Badge, Input, Dropdown, Button } = window.DEXConsultingDesignSystem_019de4;
+ReactDOM.createRoot(document.getElementById('root')).render(
+<div style={{border:'1px solid var(--color-border-default)',borderRadius:14,overflow:'hidden',boxShadow:'var(--shadow-sm)'}}>
+  <div style={{display:'flex',gap:10,alignItems:'center',padding:'12px 16px',borderBottom:'1px solid var(--color-border-default)',background:'#fff'}}>
+    <Input placeholder="프로젝트 검색…" style={{width:220}} />
+    <Dropdown label="상태: 전체" items={[{id:'all',label:'전체'},{id:'ok',label:'정상'},{id:'late',label:'지연'}]} />
+    <Dropdown label="PM: 전체" items={[{id:'all',label:'전체'},{id:'kim',label:'김민수'},{id:'lee',label:'이서연'}]} />
+    <span style={{marginLeft:'auto',fontSize:13,color:'var(--color-fg-tertiary)'}}>3건</span>
+  </div>
+  <Table compact defaultSortKey="rate" defaultSortDir="desc"
+    columns={[{key:'name',label:'프로젝트',sortable:true},{key:'pm',label:'PM'},{key:'status',label:'상태'},{key:'rate',label:'진행률 %',align:'right',sortable:true}]}
+    rows={[
+      {name:'Power Platform 거버넌스', pm:'김민수', status:<Badge tone="success" dot>정상</Badge>, rate:82},
+      {name:'DIAGPT 구축', pm:'이서연', status:<Badge tone="warning" dot>지연</Badge>, rate:45},
+      {name:'Copilot Studio PoC', pm:'박지훈', status:<Badge dot>착수</Badge>, rate:12},
+    ].map(r=>({...r, rate: r.rate}))} />
+</div>);
+</script></body></html>

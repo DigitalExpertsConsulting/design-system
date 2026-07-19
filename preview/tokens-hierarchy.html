@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- @dsCard group="Guidelines" name="Token architecture" subtitle="Primitive → Semantic → Component" viewport="700x230" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css"><style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);color:var(--color-fg-primary);}</style></head><body>
+<div style="display:flex;align-items:stretch;gap:0;">
+  <div style="flex:1;border:1px solid #E4E8EF;border-radius:12px;padding:14px 16px;">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6B7280;margin-bottom:8px;">1 · Primitive</div>
+    <div style="font-family:var(--font-mono);font-size:12px;line-height:2;color:#111827;">--brand-600<br>--neutral-900<br>--radius-sm</div>
+    <div style="font-size:11px;color:#6B7280;margin-top:6px;">원시 값. UI에서 직접 쓰지 않는다.</div>
+  </div>
+  <div style="display:flex;align-items:center;padding:0 10px;color:#9CA3AF;font-size:18px;">→</div>
+  <div style="flex:1;border:1px solid #B9D6FD;background:#F0F6FF;border-radius:12px;padding:14px 16px;">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#145AD0;margin-bottom:8px;">2 · Semantic</div>
+    <div style="font-family:var(--font-mono);font-size:12px;line-height:2;color:#111827;">--color-bg-brand<br>--color-fg-primary<br>--color-border-focus</div>
+    <div style="font-size:11px;color:#145AD0;margin-top:6px;">의미 기반. 기본 사용 계층 — 다크모드·테마는 여기서 스왑.</div>
+  </div>
+  <div style="display:flex;align-items:center;padding:0 10px;color:#9CA3AF;font-size:18px;">→</div>
+  <div style="flex:1;border:1px solid #E4E8EF;border-radius:12px;padding:14px 16px;">
+    <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#6B7280;margin-bottom:8px;">3 · Component</div>
+    <div style="font-family:var(--font-mono);font-size:12px;line-height:2;color:#111827;">--btn-primary-bg<br>--input-border-error<br>--card-radius</div>
+    <div style="font-size:11px;color:#6B7280;margin-top:6px;">컴포넌트 전용. 예외 스킨이 필요할 때만 재정의.</div>
+  </div>
+</div>
+</body></html>

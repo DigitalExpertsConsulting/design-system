@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- @dsCard group="Guidelines" name="Error pages" subtitle="404 · 403 · 500 패턴" viewport="700x250" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css"><style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);color:var(--color-fg-primary);}</style></head><body>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;text-align:center;">
+  <div style="border:1px solid #E4E8EF;border-radius:14px;padding:22px 14px;">
+    <div style="font-family:var(--font-mono);font-size:26px;font-weight:700;color:#1F6FEB;">404</div>
+    <div style="font-size:13px;font-weight:700;margin-top:6px;">페이지를 찾을 수 없습니다</div>
+    <div style="font-size:11px;color:#6B7280;line-height:1.6;margin-top:4px;">주소가 변경되었거나 삭제되었습니다.</div>
+    <span style="display:inline-block;margin-top:10px;background:#1F6FEB;color:#fff;font-size:11px;font-weight:600;padding:6px 12px;border-radius:8px;">홈으로 이동</span>
+  </div>
+  <div style="border:1px solid #E4E8EF;border-radius:14px;padding:22px 14px;">
+    <div style="font-family:var(--font-mono);font-size:26px;font-weight:700;color:#F79009;">403</div>
+    <div style="font-size:13px;font-weight:700;margin-top:6px;">접근 권한이 없습니다</div>
+    <div style="font-size:11px;color:#6B7280;line-height:1.6;margin-top:4px;">관리자에게 권한을 요청해 주세요.</div>
+    <span style="display:inline-block;margin-top:10px;background:#F0F6FF;color:#145AD0;font-size:11px;font-weight:600;padding:6px 12px;border-radius:8px;">권한 요청하기</span>
+  </div>
+  <div style="border:1px solid #E4E8EF;border-radius:14px;padding:22px 14px;">
+    <div style="font-family:var(--font-mono);font-size:26px;font-weight:700;color:#F04438;">500</div>
+    <div style="font-size:13px;font-weight:700;margin-top:6px;">일시적인 오류가 발생했습니다</div>
+    <div style="font-size:11px;color:#6B7280;line-height:1.6;margin-top:4px;">잠시 후 다시 시도해 주세요.</div>
+    <span style="display:inline-block;margin-top:10px;background:#fff;border:1px solid #D1D6DE;color:#374151;font-size:11px;font-weight:600;padding:6px 12px;border-radius:8px;">다시 시도</span>
+  </div>
+</div>
+<div style="margin-top:10px;font-size:13px;color:#374151;">구성: 상태 코드(모노) + 제목 + 원인/해결 한 줄 + CTA 1개. EmptyState 컴포넌트로 구현.</div>
+</body></html>

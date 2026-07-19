@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- @dsCard group="Data Viz" name="Calendar" subtitle="월간 일정 뷰 — 이벤트 칩·오늘 표시" viewport="760x480" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../colors_and_type.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const { Calendar } = window.DEXConsultingDesignSystem_019de4;
+ReactDOM.createRoot(document.getElementById('root')).render(<Calendar month="2026-07" events={[
+  {date:'2026-07-07',label:'킥오프',tone:'brand'},{date:'2026-07-14',label:'스프린트 리뷰',tone:'purple'},
+  {date:'2026-07-19',label:'월간 보고',tone:'success'},{date:'2026-07-19',label:'UAT 시작',tone:'orange'},
+  {date:'2026-07-28',label:'마감',tone:'danger'},
+]} />);
+</script></body></html>

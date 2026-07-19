@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- @dsCard group="Data Viz" name="StatCard" subtitle="KPI 카드 — 값·증감·스파크라인" viewport="700x190" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../colors_and_type.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const { StatCard } = window.DEXConsultingDesignSystem_019de4;
+ReactDOM.createRoot(document.getElementById('root')).render(<div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(160px,1fr))',gap:14}}>
+  <StatCard label="활성 프로젝트" value="24" delta="+3 QoQ" sparkline={[62,70,74,71,78,82,85,87]} />
+  <StatCard label="가동률" value="87" unit="%" delta="+5.2%p" sparkline={[70,72,75,74,80,83,85,87]} />
+  <StatCard label="지연 위험" value="2" delta="+1 WoW" deltaPositive={false} />
+</div>);
+</script></body></html>

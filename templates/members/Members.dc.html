@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Members" description="멤버·권한 관리 — 테이블 · 역할 배지 · 권한 할당 드로어" -->
+<helmet><script src="./ds-base.js"></script></helmet>
+<div style="min-height:100vh;background:#F8FAFC;font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;padding:36px 32px;box-sizing:border-box;position:relative;">
+  <div style="max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:20px;">
+    <div style="display:flex;align-items:flex-end;gap:12px;">
+      <div style="flex:1;">
+        <h1 style="margin:0;font-size:24px;font-weight:700;color:#111827;letter-spacing:-0.01em;">멤버</h1>
+        <p style="margin:6px 0 0;font-size:14px;color:#6B7280;">6명 · 관리자 2명 · 좌석 10석 중 6석 사용</p>
+      </div>
+      <input placeholder="이름, 이메일 검색…" style="width:220px;padding:9px 12px;font-size:13px;font-family:inherit;color:#111827;border:1px solid #D1D6DE;border-radius:10px;outline:none;box-sizing:border-box;">
+      <button style="background:#1F6FEB;color:#fff;border:0;padding:9px 18px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">+ 멤버 초대</button>
+    </div>
+    <div style="background:#fff;border:1px solid #E4E8EF;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(16,63,145,0.06);">
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 56px;padding:10px 20px;background:#F8FAFC;border-bottom:1px solid #E4E8EF;font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.05em;"><span>멤버</span><span>역할</span><span>상태</span><span>마지막 접속</span><span></span></div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 56px;align-items:center;padding:12px 20px;border-bottom:1px solid #F1F4F8;background:#F0F6FF;border-left:3px solid #1F6FEB;">
+        <div style="display:flex;align-items:center;gap:10px;"><span style="width:32px;height:32px;border-radius:999px;background:#DCEAFE;color:#145AD0;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;">김민</span><span><span style="display:block;font-size:14px;font-weight:600;color:#111827;">김민수</span><span style="display:block;font-size:12px;color:#6B7280;">minsu.kim@dex.co.kr</span></span></div>
+        <span><span style="background:#1F6FEB;color:#fff;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;">관리자</span></span>
+        <span><span style="background:#D9F6E7;color:#0E9355;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;">활성</span></span>
+        <span style="font-size:13px;color:#6B7280;font-variant-numeric:tabular-nums;">방금 전</span>
+        <span style="text-align:right;color:#9CA3AF;">⋯</span>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 56px;align-items:center;padding:12px 20px;border-bottom:1px solid #F1F4F8;border-left:3px solid transparent;">
+        <div style="display:flex;align-items:center;gap:10px;"><span style="width:32px;height:32px;border-radius:999px;background:#ECE9FE;color:#6941F5;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;">이서</span><span><span style="display:block;font-size:14px;font-weight:600;color:#111827;">이서연</span><span style="display:block;font-size:12px;color:#6B7280;">seoyeon.lee@dex.co.kr</span></span></div>
+        <span><span style="background:#DCEAFE;color:#145AD0;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;">편집자</span></span>
+        <span><span style="background:#D9F6E7;color:#0E9355;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;">활성</span></span>
+        <span style="font-size:13px;color:#6B7280;font-variant-numeric:tabular-nums;">1시간 전</span>
+        <span style="text-align:right;color:#9CA3AF;">⋯</span>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 56px;align-items:center;padding:12px 20px;border-bottom:1px solid #F1F4F8;border-left:3px solid transparent;">
+        <div style="display:flex;align-items:center;gap:10px;"><span style="width:32px;height:32px;border-radius:999px;background:#CFF9FE;color:#0788A5;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;">박지</span><span><span style="display:block;font-size:14px;font-weight:600;color:#111827;">박지훈</span><span style="display:block;font-size:12px;color:#6B7280;">jihoon.park@dex.co.kr</span></span></div>
+        <span><span style="background:#DCEAFE;color:#145AD0;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;">편집자</span></span>
+        <span><span style="background:#FEF0C7;color:#B95E04;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;">초대 대기</span></span>
+        <span style="font-size:13px;color:#6B7280;font-variant-numeric:tabular-nums;">—</span>
+        <span style="text-align:right;color:#9CA3AF;">⋯</span>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr 56px;align-items:center;padding:12px 20px;border-left:3px solid transparent;">
+        <div style="display:flex;align-items:center;gap:10px;"><span style="width:32px;height:32px;border-radius:999px;background:#FFEAD5;color:#DC5303;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;">최은</span><span><span style="display:block;font-size:14px;font-weight:600;color:#111827;">최은지</span><span style="display:block;font-size:12px;color:#6B7280;">eunji.choi@dex.co.kr</span></span></div>
+        <span><span style="background:#F1F4F8;color:#4B5563;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;">뷰어</span></span>
+        <span><span style="background:#F1F4F8;color:#4B5563;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600;">비활성</span></span>
+        <span style="font-size:13px;color:#6B7280;font-variant-numeric:tabular-nums;">30일 전</span>
+        <span style="text-align:right;color:#9CA3AF;">⋯</span>
+      </div>
+    </div>
+  </div>
+  <sc-if value="{{ showDrawer }}" hint-placeholder-val="{{ true }}">
+    <div style="position:absolute;inset:0;background:rgba(16,63,145,0.35);display:flex;justify-content:flex-end;z-index:10;">
+      <div style="width:420px;max-width:90%;background:#fff;height:100%;box-shadow:0 24px 72px rgba(16,63,145,0.14);display:flex;flex-direction:column;">
+        <div style="display:flex;align-items:center;gap:10px;padding:18px 24px;border-bottom:1px solid #E4E8EF;">
+          <span style="width:32px;height:32px;border-radius:999px;background:#DCEAFE;color:#145AD0;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;">김민</span>
+          <span style="flex:1;font-size:16px;font-weight:700;color:#111827;">김민수 — 권한 설정</span>
+          <button style="border:0;background:#F1F4F8;color:#374151;width:30px;height:30px;border-radius:999px;font-size:15px;cursor:pointer;font-family:inherit;">✕</button>
+        </div>
+        <div style="flex:1;overflow-y:auto;padding:24px;display:flex;flex-direction:column;gap:18px;">
+          <div style="display:flex;flex-direction:column;gap:6px;"><label style="font-size:13px;font-weight:600;color:#111827;">역할</label><select style="padding:10px 12px;font-size:14px;font-family:inherit;color:#111827;border:1px solid #D1D6DE;border-radius:10px;background:#fff;width:100%;"><option>관리자</option><option>편집자</option><option>뷰어</option></select></div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <label style="font-size:13px;font-weight:600;color:#111827;">프로젝트 접근 권한</label>
+            <div style="display:flex;gap:10px;">
+              <div style="flex:1;display:flex;flex-direction:column;gap:5px;"><span style="font-size:12px;color:#6B7280;">전체 (3)</span><div style="border:1px solid #D1D6DE;border-radius:10px;padding:5px;height:130px;overflow-y:auto;"><div style="padding:7px 10px;border-radius:7px;font-size:13px;color:#111827;">C사 Copilot PoC</div><div style="padding:7px 10px;border-radius:7px;font-size:13px;background:#F0F6FF;color:#145AD0;font-weight:600;">D사 Fabric 마이그</div><div style="padding:7px 10px;border-radius:7px;font-size:13px;color:#111827;">E사 기업교육</div></div></div>
+              <div style="display:flex;flex-direction:column;gap:6px;justify-content:center;"><button style="width:32px;height:32px;border-radius:9px;border:1px solid #D1D6DE;background:#fff;cursor:pointer;font-size:12px;color:#374151;font-family:inherit;">▶</button><button style="width:32px;height:32px;border-radius:9px;border:1px solid #D1D6DE;background:#fff;cursor:pointer;font-size:12px;color:#9CA3AF;font-family:inherit;">◀</button></div>
+              <div style="flex:1;display:flex;flex-direction:column;gap:5px;"><span style="font-size:12px;color:#6B7280;">할당됨 (2)</span><div style="border:1px solid #D1D6DE;border-radius:10px;padding:5px;height:130px;overflow-y:auto;"><div style="padding:7px 10px;border-radius:7px;font-size:13px;color:#111827;">A사 DIAGPT 도입</div><div style="padding:7px 10px;border-radius:7px;font-size:13px;color:#111827;">B사 Power Apps</div></div></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px;">
+            <div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #F1F4F8;"><div style="flex:1;"><div style="font-size:14px;font-weight:600;color:#111827;">청구 정보 열람</div><div style="font-size:12px;color:#6B7280;margin-top:1px;">계약 금액·청구서 접근</div></div><span style="width:40px;height:24px;border-radius:999px;background:#1F6FEB;position:relative;flex-shrink:0;"><span style="position:absolute;top:3px;left:19px;width:18px;height:18px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(16,63,145,0.25);"></span></span></div>
+            <div style="display:flex;align-items:center;gap:14px;padding:12px 0;"><div style="flex:1;"><div style="font-size:14px;font-weight:600;color:#111827;">멤버 초대 권한</div><div style="font-size:12px;color:#6B7280;margin-top:1px;">새 멤버를 초대할 수 있습니다</div></div><span style="width:40px;height:24px;border-radius:999px;background:#D1D6DE;position:relative;flex-shrink:0;"><span style="position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(16,63,145,0.25);"></span></span></div>
+          
+</div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding:16px 24px;border-top:1px solid #E4E8EF;background:#F8FAFC;">
+          <button style="background:#fff;color:#374151;border:1px solid #D1D6DE;padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">취소</button>
+          <button style="background:#1F6FEB;color:#fff;border:0;padding:9px 18px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">권한 저장</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div></x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showDrawer&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;옵션&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return { showDrawer: this.props.showDrawer ?? true };
+  }
+}
+</script>
+</body>
+</html>

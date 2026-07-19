@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- @dsCard group="Guidelines" name="편집 상태 × 토큰 × 로직" subtitle="상태 머신 · 토큰 바인딩 · 버전 기록 규칙" viewport="700x430" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css"><style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);color:var(--color-fg-primary);}td,th{padding:7px 10px;text-align:left;font-size:11px;border-bottom:1px solid #F1F4F8;vertical-align:top;line-height:1.5;}th{font-size:10px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.04em;background:#F8FAFC;}code{font-family:var(--font-mono);font-size:10px;color:#145AD0;background:#F0F6FF;padding:1px 5px;border-radius:4px;}</style></head><body>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:12px;">
+  <table style="border-collapse:collapse;width:100%;border:1px solid #E4E8EF;border-radius:12px;overflow:hidden;">
+    <tr><th style="width:74px;">상태</th><th style="width:150px;">토큰</th><th>개발 로직 (토큰이 곧 계약)</th></tr>
+    <tr><td><b>편집 중</b></td><td><code>--cell-editing-border</code></td><td>로컬 draft만 존재. Enter/blur = draft 확정 → 미저장으로, Esc = draft 폐기. 서버 호출 없음.</td></tr>
+    <tr><td style="background:#FFFBEB;"><b>미저장</b></td><td><code>--cell-dirty-bg</code> <code>--cell-dirty-marker</code></td><td>확정된 draft, 서버 미반영. <b>리비전 없음</b>. 이탈 시 "저장되지 않은 변경 N건" 경고 필수. 저장 바 카운트 = dirty 셀 수.</td></tr>
+    <tr><td><b>저장 중</b></td><td>opacity 0.6 + Loader</td><td>일괄 커밋 요청 비행 중. 해당 셀 입력 잠금, 저장 바 버튼 비활성.</td></tr>
+    <tr><td style="color:#0E9355;"><b>저장됨</b></td><td><code>--cell-saved-flash</code></td><td>커밋 성공 = <b>리비전 1건 생성</b>. 초록 플래시 600ms 후 기본 상태 복귀(잔류 금지).</td></tr>
+    <tr><td style="color:#D92D20;"><b>저장 실패</b></td><td><code>--cell-error-border</code> <code>--cell-error-bg</code></td><td>실패 셀만 표시(행 전체 물들이기 금지). 입력값 유지, 툴팁에 사유, 리비전 없음. 재시도 or Esc로 서버값 복원.</td></tr>
+    <tr><td style="color:#B95E04;"><b>충돌</b></td><td>warning 배지 + 대화상자</td><td>커밋 시 서버 버전 ≠ 내 기준 버전. 덮어쓰기 금지 — 내 값/서버 값 비교 후 선택.</td></tr>
+  </table>
+  <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">버전 기록 규칙</div><div style="color:#4B5563;line-height:1.7;">리비전 단위 = <b>커밋 1회</b>(셀 3개 고쳐 저장하면 리비전 1건에 변경 3개 포함). 각 변경은 <b>필드·이전값·새값·행위자·시각</b>을 보관하고 Timeline 컴포넌트로 노출("김민수: 계약 금액 14억 → 16억"). 항상-편집(monday형) 보드는 셀 변경 즉시가 커밋이므로 리비전이 셀 단위로 쌓이며, 이 경우 Ctrl+Z 실행취소는 마지막 자기 변경까지만 허용.</div></div>
+</div>
+</body></html>

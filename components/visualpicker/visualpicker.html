@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="VisualPicker" subtitle="SLDS Visual Picker — 카드형 선택 라디오" viewport="700x240" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../colors_and_type.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const { VisualPicker } = window.DEXConsultingDesignSystem_019de4;
+ReactDOM.createRoot(document.getElementById('root')).render(<VisualPicker defaultValue="std" options={[
+  {value:'poc',eyebrow:'2주',label:'PoC',description:'단일 시나리오 검증',meta:'무료 상담'},
+  {value:'std',eyebrow:'6주',label:'Standard',description:'파일럿 구축 + 교육',meta:'견적 문의'},
+  {value:'ent',eyebrow:'12주+',label:'Enterprise',description:'전사 확산 + 운영 이관',meta:'견적 문의'},
+]} />);
+</script></body></html>

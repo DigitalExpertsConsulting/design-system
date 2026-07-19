@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- @dsCard group="Components" name="Accordion" subtitle="Expandable sections" viewport="700x260" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../colors_and_type.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);}</style></head><body><div id="root"></div>
+<script type="text/babel">
+const { Accordion } = window.DEXConsultingDesignSystem_019de4;
+ReactDOM.createRoot(document.getElementById('root')).render(<div style={{maxWidth:560}}>
+  <Accordion defaultOpen="q1" items={[
+    {id:'q1',title:'DIAGPT는 어떤 데이터로 학습하나요?',content:'고객사 내부 문서·위키·FAQ를 기반으로 학습하며, 데이터는 고객 테넌트 외부로 나가지 않습니다.'},
+    {id:'q2',title:'구축 기간은 얼마나 걸리나요?',content:'표준 구축 기준 4~6주가 소요됩니다.'},
+    {id:'q3',title:'라이선스는 어떻게 산정되나요?',content:'사용자 수 기준 월 구독제입니다.'},
+  ]} />
+</div>);
+</script></body></html>
