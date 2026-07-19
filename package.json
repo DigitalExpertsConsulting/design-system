@@ -1,11 +1,14 @@
 {
   "name": "@digitalexpertsconsulting/design-system",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "DEX Consulting design standard — tokens, components, templates",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/DigitalExpertsConsulting/design-system.git"
+  },
+  "bin": {
+    "dex-ds": "scripts/cli.js"
   },
   "main": "index.cjs",
   "module": "index.mjs",
@@ -37,6 +40,8 @@
     "assets/",
     "fonts/",
     "scripts/build-entries.js",
+    "scripts/cli.js",
+    "copilot/",
     "README.md",
     "NOTICE.md",
     "CHANGELOG.md",

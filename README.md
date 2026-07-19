@@ -210,7 +210,7 @@ How screens handle create / read / update / delete (see the "CRUD patterns" guid
 
 새 프로젝트는 이 저장소를 **직접 수정하지 않고** 아래 방식으로 소비합니다:
 
-1. **복사 시작 (기본)** — `colors_and_type.css` + `fonts/` + 필요한 `assets/`를 프로젝트로 복사하고, 페이지는 `templates/<slug>/`를 복사해서 시작. 컴포넌트는 `components/<name>/<Name>.jsx`를 필요한 것만 가져감 (`.d.ts` 동반).
+1. **복사 시작 (기본)** — CLI로 자동화됨: `npx dex-ds add button card table` 하면 컴포넌트 소스(+타입)가 `src/components/dex/`로 복사되고 전역 React 가정이 표준 `import React`로 변환됩니다 (shadcn 방식 "복사해서 소유"). 토큰·폰트는 `npx dex-ds tokens`. 수동으로 하려면 `colors_and_type.css` + `fonts/` + 필요한 `components/<name>/` 복사, 페이지는 `templates/<slug>/`에서 시작.
 2. **Git 서브모듈 / subtree** — 장기 프로젝트는 저장소를 서브모듈로 걸고 태그 버전에 고정 (`git submodule add … && git checkout v1.0.0`). 업그레이드는 태그 이동 + CHANGELOG 확인.
 3. **npm 패키지 (GitHub Packages)** — `@digitalexpertsconsulting/design-system`. 설치:
    ```bash
@@ -236,9 +236,11 @@ How screens handle create / read / update / delete (see the "CRUD patterns" guid
 바이브코딩(Copilot 에이전트)이 이 시스템을 따르게 하려면 새 프로젝트에서 이 세 가지만 하면 됩니다:
 
 1. `.npmrc` 생성 — `@digitalexpertsconsulting:registry=https://npm.pkg.github.com` (+ 조직 `read:packages` 토큰)
-2. 이 저장소의 [`copilot/dex-design-system.instructions.md`](copilot/dex-design-system.instructions.md)를
-   프로젝트의 `.github/instructions/`에 복사 — Copilot이 자동으로 읽고 토큰·컴포넌트·카피 규칙을 따릅니다
-3. `npm install @digitalexpertsconsulting/design-system`
+2. `npm install @digitalexpertsconsulting/design-system`
+3. `npx dex-ds init` — 토큰 CSS·폰트가 `src/styles/`로, Copilot instructions가 `.github/instructions/`로
+   자동 셋업됩니다. 이후 Copilot이 규칙을 자동으로 읽고 토큰·컴포넌트·카피 규칙을 따릅니다.
+
+CLI 명령 전체: `npx dex-ds <list|add|tokens|icons|init> [--dir=경로] [--force]`
 
 ### 폐쇄망/CSP 환경의 아이콘
 

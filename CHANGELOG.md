@@ -3,6 +3,16 @@
 All notable changes to the DEX Consulting Design System.
 버전 규칙: **major** = 컴포넌트 API·토큰 삭제 등 파괴적 변경 · **minor** = 컴포넌트/템플릿/토큰 추가 · **patch** = 버그·문서 수정.
 
+## [1.2.0] — 2026-07-19
+
+`dex-ds` CLI (shadcn 방식 "복사해서 소유" 지원, 의존성 없음).
+
+- `npx dex-ds add <이름 ...>` — 컴포넌트 소스+타입을 `src/components/dex/`로 복사, 전역 React 가정을 표준 `import React`로 자동 변환
+- `npx dex-ds init` — 토큰 CSS·폰트 + Copilot instructions 원커맨드 셋업
+- `npx dex-ds tokens` / `icons` / `list` — 토큰·폰트 복사, Fluent 아이콘 로컬 셋 복사(폐쇄망), 컴포넌트 목록
+- 기존 파일은 기본 보호(`--force`로 덮어쓰기), 대상 경로는 `--dir`로 변경
+- npm `bin: dex-ds` 등록, `copilot/` 패키지 동봉
+
 ## [1.1.0] — 2026-07-19
 
 바이브코딩(AI 빌더) 호환성 개선.
