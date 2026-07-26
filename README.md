@@ -214,10 +214,11 @@ How screens handle create / read / update / delete (see the "CRUD patterns" guid
 2. **Git 서브모듈 / subtree** — 장기 프로젝트는 저장소를 서브모듈로 걸고 태그 버전에 고정 (`git submodule add … && git checkout v1.0.0`). 업그레이드는 태그 이동 + CHANGELOG 확인.
 3. **npm 패키지 (GitHub Packages)** — `@digitalexpertsconsulting/design-system`. 설치:
    ```bash
-   # .npmrc 에 한 줄 (조직 공통)
+   # 프로젝트 .npmrc 에 한 줄 (조직 공통, 커밋해도 되는 내용)
    @digitalexpertsconsulting:registry=https://npm.pkg.github.com
    npm install @digitalexpertsconsulting/design-system
    ```
+   인증은 **[아래 "설치 인증" 절](#설치-인증-pat-발급-불필요)** 참고 — 대부분의 환경에서 PAT 발급이 필요 없습니다.
    사용 (peer dependency로 `react` >=17 필요):
    ```js
    import '@digitalexpertsconsulting/design-system/tokens.css';
@@ -225,7 +226,44 @@ How screens handle create / read / update / delete (see the "CRUD patterns" guid
    ```
    빌드 도구 없는 정적 페이지는 `<script>`용 브라우저 번들 사용: `@digitalexpertsconsulting/design-system/bundle` (전역 `React` 로드 후 삽입, `window.DEXConsultingDesignSystem_019de4`에 노출). 개별 컴포넌트 소스가 필요하면 raw `.jsx` 딥임포트(`…/components/button/Button.jsx`)가 아니라 **`npx dex-ds add button`으로 복사해서 쓰세요(권장)** — Next.js·webpack 등 대부분의 기본 설정은 node_modules 안의 JSX를 트랜스파일하지 않아 딥임포트는 빌드가 깨집니다. 배포는 릴리스 시 `npm publish` (package.json에 GitHub Packages registry 설정됨). 번들 재생성 시 `npm run build`로 엔트리(index.mjs/cjs/d.ts)도 함께 재생성할 것.
 
-   ⚠ **클라우드 AI 빌더(v0·Lovable·Bolt 등)에서는 npm 설치가 실패합니다** — GitHub Packages는 인증 토큰이 필요한데 샌드박스엔 없음. 그 환경에서는 **방식 1(복사)** 사용: `colors_and_type.css` + 필요한 `components/<name>/` 폴더를 프로젝트에 붙여넣고, AI에게는 `llms.txt` 내용을 프롬프트로 전달하세요. 사내 Cursor/Claude Code는 `.npmrc` + `read:packages` 토큰이면 정상 설치됩니다.
+   ⚠ **클라우드 AI 빌더(v0·Lovable·Bolt 등)에서는 npm 설치가 실패합니다** — GitHub Packages는 인증이 필요한데 샌드박스엔 자격증명이 없음. 그 환경에서는 **방식 1(복사)** 사용: `colors_and_type.css` + 필요한 `components/<name>/` 폴더를 프로젝트에 붙여넣고, AI에게는 `llms.txt` 내용을 프롬프트로 전달하세요. 사내 Cursor/Claude Code는 아래 인증만 하면 정상 설치됩니다.
+
+### 설치 인증 (PAT 발급 불필요)
+
+우선순위대로 시도하세요. **대부분 1번으로 끝나며, PAT는 최후 수단입니다.**
+
+1. **개발자 로컬 — GitHub CLI 토큰 (권장)**
+   ```bash
+   gh auth refresh -s read:packages          # 최초 1회, 스코프만 추가
+   npm config set //npm.pkg.github.com/:_authToken "$(gh auth token)"
+   ```
+   이미 쓰는 `gh` 로그인을 그대로 활용합니다. 토큰을 직접 만들거나 만료를 관리할 필요가 없고,
+   자격증명이 파일에 평문으로 남지 않습니다. 조직에 SSO가 걸려도 gh 로그인에 따라갑니다.
+
+2. **CI (GitHub Actions) — 발급 자체가 불필요**
+   ```yaml
+   - uses: actions/setup-node@v4
+     with: { node-version: 20, registry-url: https://npm.pkg.github.com }
+   - run: npm ci
+     env:
+       NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # 자동 발급 토큰, 등록할 시크릿 없음
+   ```
+   같은 조직이 아닌 저장소라면 패키지 설정(Package settings → Manage Actions access)에서
+   해당 저장소에 read 권한을 한 번 부여하면 됩니다.
+
+3. **gh CLI를 못 쓰는 환경 — git URL 설치 (npm 토큰 0개)**
+   ```bash
+   npm install github:DigitalExpertsConsulting/design-system#v1.3.0
+   ```
+   평소 `git clone` 하는 자격증명(SSH 키 등)을 그대로 사용합니다. 태그로 버전 고정도 가능합니다.
+
+4. **위가 모두 불가할 때만 — classic PAT**
+   GitHub → Settings → Developer settings → Personal access tokens (classic) → `read:packages`만 체크.
+   발급한 토큰은 **프로젝트가 아니라 홈 디렉토리(`~/.npmrc`)** 에 두고, 프로젝트 `.npmrc`에는
+   registry 한 줄만 남기세요. 토큰이 저장소에 커밋되면 유출입니다.
+
+   > GitHub App 설치 토큰은 npm 레지스트리(`npm.pkg.github.com`)에서 지원되지 않습니다.
+   > 자동화는 1·2번으로 해결하고, App 토큰을 쓰려 하지 마세요.
 
 **AI 에이전트 지원 파일** (패키지 포함): `llms.txt`(컴포넌트 63종 props + 핵심 규칙 요약), `SKILL.md`, `_ds_manifest.json`, `tailwind.preset.cjs`(Tailwind 프로젝트에서 시스템 팔레트 강제 — `presets: [require('…/tailwind.preset.cjs')]`). 모든 컴포넌트는 `'use client'` 선언되어 Next.js App Router에서 바로 임포트 가능, 타입은 React 17/18/19 호환(`React.JSX.Element`).
 
@@ -235,7 +273,9 @@ How screens handle create / read / update / delete (see the "CRUD patterns" guid
 
 바이브코딩(Copilot 에이전트)이 이 시스템을 따르게 하려면 새 프로젝트에서 이 세 가지만 하면 됩니다:
 
-1. `.npmrc` 생성 — `@digitalexpertsconsulting:registry=https://npm.pkg.github.com` (+ 조직 `read:packages` 토큰)
+1. 인증 1회 — `gh auth refresh -s read:packages` 후
+   `npm config set //npm.pkg.github.com/:_authToken "$(gh auth token)"` (자세히는 [설치 인증](#설치-인증-pat-발급-불필요))
+   그리고 프로젝트 `.npmrc`에 `@digitalexpertsconsulting:registry=https://npm.pkg.github.com` 한 줄
 2. `npm install @digitalexpertsconsulting/design-system`
 3. `npx dex-ds init` — 토큰 CSS·폰트가 `src/styles/`로, Copilot instructions가 `.github/instructions/`로
    자동 셋업됩니다. 이후 Copilot이 규칙을 자동으로 읽고 토큰·컴포넌트·카피 규칙을 따릅니다.
