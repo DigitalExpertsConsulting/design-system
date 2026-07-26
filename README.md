@@ -240,7 +240,7 @@ How screens handle create / read / update / delete (see the "CRUD patterns" guid
    이미 쓰는 `gh` 로그인을 그대로 활용합니다. 토큰을 직접 만들거나 만료를 관리할 필요가 없고,
    자격증명이 파일에 평문으로 남지 않습니다. 조직에 SSO가 걸려도 gh 로그인에 따라갑니다.
 
-2. **CI (GitHub Actions) — 발급 자체가 불필요**
+2. **CI (GitHub Actions) — 소비 저장소가 `DigitalExpertsConsulting` 조직에 있을 때만 시크릿 불필요**
    ```yaml
    - uses: actions/setup-node@v4
      with: { node-version: 20, registry-url: https://npm.pkg.github.com }
@@ -248,8 +248,17 @@ How screens handle create / read / update / delete (see the "CRUD patterns" guid
      env:
        NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}   # 자동 발급 토큰, 등록할 시크릿 없음
    ```
-   같은 조직이 아닌 저장소라면 패키지 설정(Package settings → Manage Actions access)에서
-   해당 저장소에 read 권한을 한 번 부여하면 됩니다.
+   사전 준비 1회: 패키지 페이지 → Package settings → **Manage Actions access** 에서 해당 저장소를 추가.
+
+   ⚠ **소비 저장소가 개인 계정이나 다른 조직에 있으면 이 방법은 불가능합니다.** `GITHUB_TOKEN`은
+   자기 저장소 범위의 권한만 가지며, Manage Actions access 목록에는 **같은 조직의 저장소만** 등록할 수
+   있습니다. 이 경우 선택지는 셋뿐입니다:
+   - (A) 소비 저장소를 `DigitalExpertsConsulting` 조직으로 이전 → 위 구성 그대로 시크릿 0개 (권장)
+   - (B) **classic PAT**(`read:packages`)를 소비 저장소 시크릿에 등록 → `NODE_AUTH_TOKEN: ${{ secrets.DEX_PACKAGES_TOKEN }}`
+   - (C) 레지스트리를 아예 쓰지 않기 — `npx dex-ds add …`로 컴포넌트를 복사해 커밋하면 CI에 인증 단계가 필요 없음
+
+   ❗ **fine-grained PAT는 동작하지 않습니다.** GitHub Packages npm 레지스트리는 공식적으로
+   personal access token **(classic)** 만 지원합니다. (B)를 택한다면 반드시 classic으로 발급하세요.
 
 3. **gh CLI를 못 쓰는 환경 — git URL 설치 (npm 토큰 0개)**
    ```bash
@@ -257,7 +266,7 @@ How screens handle create / read / update / delete (see the "CRUD patterns" guid
    ```
    평소 `git clone` 하는 자격증명(SSH 키 등)을 그대로 사용합니다. 태그로 버전 고정도 가능합니다.
 
-4. **위가 모두 불가할 때만 — classic PAT**
+4. **위가 모두 불가할 때만 — classic PAT** (fine-grained PAT는 npm 레지스트리 미지원)
    GitHub → Settings → Developer settings → Personal access tokens (classic) → `read:packages`만 체크.
    발급한 토큰은 **프로젝트가 아니라 홈 디렉토리(`~/.npmrc`)** 에 두고, 프로젝트 `.npmrc`에는
    registry 한 줄만 남기세요. 토큰이 저장소에 커밋되면 유출입니다.
