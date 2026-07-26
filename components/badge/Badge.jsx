@@ -14,6 +14,12 @@ const BADGE_TONES = {
   sky:     ['var(--sky-100)', 'var(--sky-700)'],
   lime:    ['var(--lime-100)', 'var(--lime-700)'],
   gold:    ['var(--gold-100)', 'var(--gold-700)'],
+  // Governance decision tones (토큰 별칭과 1:1 — colors_and_type.css §Governance aliases)
+  conditional:   ['var(--status-conditional-bg)', 'var(--status-conditional-fg)'],
+  exempted:      ['var(--status-exempted-bg)', 'var(--status-exempted-fg)'],
+  emergency:     ['var(--status-emergency-bg)', 'var(--status-emergency-fg)'],
+  verifyPending: ['var(--status-verify-pending-bg)', 'var(--status-verify-pending-fg)'],
+  expired:       ['var(--status-expired-bg)', 'var(--status-expired-fg)'],
 };
 export function Badge({ tone = 'brand', solid, dot, children, style }) {
   const [bg, fg] = BADGE_TONES[tone] || BADGE_TONES.brand;

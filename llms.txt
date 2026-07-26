@@ -10,7 +10,14 @@ AI 에이전트용 사용 규칙 요약. 상세는 README.md, 브랜드 규칙�
 - Status: color + text badge, never color alone. Dark mode: data-theme="dark" on <html>, semantic tokens swap automatically.
 - Charts: time trend = line, comparison = bar, composition = donut (≤6 seg). Data labels ON by default. No dual axis, no 3D.
 - Editable tables: dirty cell = #FFFBEB bg + orange corner marker, batch commit via bottom save bar, save = 1 revision (audit log).
-- Audit: every read/create/update/delete/export of business data must be loggable (append-only).
+- Governance aliases (use for risk/SLA/decision/diff UI, never raw status colors): --risk-{high|medium|low}-{bg|fg} · --sla-{overdue|duesoon|ontrack}-{bg|fg} · --status-{conditional|exempted|emergency|verify-pending|expired}-{bg|fg} · --diff-{before|after}-{bg|fg}, --diff-line-bg. Badge tones: conditional/exempted/emergency/verifyPending/expired.
+- Empty states: 5 kinds (first-use / no search results / no filter results / no permission / load failure) — each needs a reason + next action, never bare "데이터 없음".
+- Loading: <300ms nothing · 300ms-2s skeleton (same shape as content) · 2-10s spinner with what's loading · >10s progress + cancel. Optimistic updates only for easily reversible changes. Never full-screen spinner for partial updates.
+- Feedback layer: toast = confirm-only result (4s, with Undo) · inline = field-level · banner = persistent screen-wide state (1 per screen) · modal = decision required. Prefer Undo over confirm dialogs except for irreversible/billed/notifying actions.
+- Bulk: header checkbox selects current page only; "select all N" is a separate explicit link. Selection bar overlays the toolbar (no layout jump). Destructive bulk buttons name the count. Partial failure = keep failed rows + retry failed only.
+- Forms: validate on blur (not while typing), clear error as soon as it's fixed, revalidate all on submit and focus first error. Single column. Never disable the submit button preemptively. Warn on unsaved exit; never clear input on failed save.
+- Keyboard: Enter = primary action, Esc = close (restore focus), ↑↓ = row/record nav, ⌘K = global search. Never remove focus rings; trap focus in modals/drawers.
+- Every list has a detail: identifier cell (and row click) opens it. Drawer = default (≤15 fields, keeps list context, ↑↓ moves between records) · full page = many tabs/URL-shareable · Modal = single task only (≤6 fields), never read-only detail. CRUD: create = top-right primary, read = identifier click, edit = inside detail, delete = detail ⋯ menu + confirm. Max 2 quick actions per row; 3+ means move to detail. Detail must include an activity timeline.
 
 ## Components (63) — all are client components ('use client')
 ### Accordion

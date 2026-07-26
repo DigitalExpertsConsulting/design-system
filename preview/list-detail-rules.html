@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- @dsCard group="Guidelines" name="목록 → 상세 규칙" subtitle="상세 진입 · 표시 방식 선택 · CRUD 배치" viewport="700x430" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css"><style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);color:var(--color-fg-primary);}td,th{padding:7px 10px;text-align:left;font-size:11px;border-bottom:1px solid #F1F4F8;vertical-align:top;line-height:1.5;}th{font-size:10px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.04em;background:#F8FAFC;}</style></head><body>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:12px;">
+  <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;background:#F8FAFC;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">원칙 — 모든 목록에는 상세가 있다</div><div style="color:#4B5563;line-height:1.7;">레코드를 나열하는 목록은 <b>예외 없이</b> 상세 진입 경로를 가집니다. 행의 <b>식별자 셀(첫 텍스트 열)</b>이 상세를 여는 기본 트리거이고, 행 전체 클릭도 같은 동작(체크박스·인라인 편집 셀·행 액션 버튼 영역은 제외). 목록에서 상세로 못 가는 화면은 미완성으로 봅니다.</div></div>
+  <table style="border-collapse:collapse;width:100%;border:1px solid #E4E8EF;border-radius:12px;overflow:hidden;">
+    <tr><th style="width:110px;">표시 방식</th><th style="width:170px;">언제</th><th>규칙</th></tr>
+    <tr><td><b>Drawer</b><br><span style="color:#6B7280;">(기본값)</span></td><td>목록 맥락을 유지하며 확인·수정할 때. 필드 ≤15개</td><td>우측 슬라이드. 목록이 뒤에 남아 <b>↑↓로 이전/다음 레코드 이동</b> 지원. 저장 후 목록 행이 즉시 갱신.</td></tr>
+    <tr><td><b>전체 화면</b></td><td>탭·타임라인·연관 목록 등 정보가 많을 때. URL 공유·북마크가 필요할 때</td><td>PageHeader에 breadcrumb + 제목 + 액션. 뒤로가기로 목록의 <b>스크롤·필터 상태 복원</b> 필수.</td></tr>
+    <tr><td><b>Modal</b></td><td>단일 작업(생성·확인·소규모 편집). 필드 ≤6개</td><td>읽기 전용 상세를 모달로 띄우지 말 것 — 모달은 <b>작업</b>용. 배경 스크롤 잠금.</td></tr>
+    <tr><td><b>인라인 확장</b></td><td>미리보기 수준의 부가 정보</td><td>행 아래 펼침. 상세의 대체가 아니라 보조 — 전체 상세로 가는 링크를 함께 둘 것.</td></tr>
+  </table>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">CRUD 배치</div><div style="color:#4B5563;line-height:1.65;"><b>생성</b> = 목록 우상단 primary 버튼(+ 표 하단 고스트 행) · <b>읽기</b> = 식별자 클릭 · <b>수정</b> = 상세 안에서(또는 인라인 편집) · <b>삭제</b> = 상세의 ⋯ 메뉴 + 확인 대화상자. 행마다 삭제 버튼을 노출하지 않습니다.</div></div>
+    <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">행 액션 vs 상세</div><div style="color:#4B5563;line-height:1.65;">행에 두는 버튼은 <b>상태를 바꾸는 빠른 조치 최대 2개</b>까지(예: 조치 요청·해결). 나머지는 ⋯ 메뉴로. 조치 버튼이 늘어날수록 식별자 클릭이 가려지므로, <b>행 액션이 3개를 넘으면 상세로 옮길 신호</b>입니다.</div></div>
+  </div>
+  <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">상세 화면 필수 요소</div><div style="color:#4B5563;line-height:1.7;">① 식별자·상태 배지 ② 핵심 속성(정의 목록) ③ <b>활동 타임라인</b>(누가 언제 무엇을 변경 — 감사 로그 2단계) ④ 액션(주 액션 1개 + ⋯) ⑤ 권한 없는 항목은 숨기지 말고 <b>비활성 + 사유</b>. 읽기 전용 사용자에게도 상세는 열려야 합니다(조회 역시 로그 대상).</div></div>
+</div>
+</body></html>

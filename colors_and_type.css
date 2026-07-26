@@ -221,6 +221,21 @@
   --cell-error-border:    var(--danger-700);   /* 저장 실패: 값은 유지, 재시도 대상 */
   --cell-error-bg:        #FEF3F2;
   --cell-saved-flash:     var(--success-100);  /* 저장 직후 1회 플래시(600ms) 후 제거 */
+  /* Governance aliases — 위험도·SLA·결정 상태·diff (거버넌스/컴플라이언스 화면 공용) */
+  --risk-high-bg:   var(--danger-100);   --risk-high-fg:   var(--danger-700);
+  --risk-medium-bg: var(--warning-100);  --risk-medium-fg: var(--warning-700);
+  --risk-low-bg:    var(--neutral-100);  --risk-low-fg:    var(--neutral-600);
+  --sla-overdue-bg:  var(--danger-100);  --sla-overdue-fg:  var(--danger-700);
+  --sla-duesoon-bg:  var(--warning-100); --sla-duesoon-fg:  var(--warning-700);
+  --sla-ontrack-bg:  var(--success-100); --sla-ontrack-fg:  var(--success-700);
+  --status-conditional-bg: var(--teal-100);   --status-conditional-fg: var(--teal-700);   /* 조건부 승인 */
+  --status-exempted-bg:    var(--purple-100); --status-exempted-fg:    var(--purple-700); /* 예외 승인(면제) */
+  --status-emergency-bg:   var(--orange-100); --status-emergency-fg:   var(--orange-700); /* 긴급·선실행-후리뷰 */
+  --status-verify-pending-bg: var(--indigo-100); --status-verify-pending-fg: var(--indigo-700); /* 제3자 확인 대기 */
+  --status-expired-bg:     var(--neutral-100); --status-expired-fg:     var(--neutral-600); /* 만료·재검증 도래 */
+  --diff-before-bg: var(--danger-100);  --diff-before-fg: var(--danger-700);   /* 삭제·이전 값 */
+  --diff-after-bg:  var(--success-100); --diff-after-fg:  var(--success-700);  /* 추가·새 값 */
+  --diff-line-bg:   var(--neutral-50);                                         /* 변경 없는 줄 */
 
   /* ======================================================================
      LAYOUT — breakpoints, containers, grid

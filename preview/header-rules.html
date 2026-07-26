@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- @dsCard group="Guidelines" name="글로벌 헤더 규칙" subtitle="AppShell 헤더 구성 · 순서 · 앱 푸터 없음 원칙" viewport="700x400" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css"><style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);color:var(--color-fg-primary);}</style></head><body>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:12px;">
+  <div style="border:1px solid #E4E8EF;border-radius:12px;overflow:hidden;">
+    <div style="display:flex;align-items:center;gap:14px;height:52px;padding:0 16px;border-bottom:1px solid #E4E8EF;background:#fff;">
+      <span style="display:inline-flex;flex-direction:column;gap:3px;width:30px;height:30px;border:1px solid #D1D6DE;border-radius:8px;align-items:center;justify-content:center;"><span style="width:12px;height:2px;background:#6B7280;border-radius:2px;"></span><span style="width:12px;height:2px;background:#6B7280;border-radius:2px;"></span><span style="width:12px;height:2px;background:#6B7280;border-radius:2px;"></span></span>
+      <span style="font-size:13px;font-weight:700;color:#111827;">DEX <span style="color:#1F6FEB;">Portal</span></span>
+      <span style="flex:1;max-width:300px;display:flex;align-items:center;gap:8px;background:#F1F4F8;border-radius:9px;padding:6px 12px;color:#9CA3AF;">⌕ 검색 <span style="margin-left:auto;font-size:10px;border:1px solid #D1D6DE;border-radius:4px;padding:0 4px;background:#fff;">⌘K</span></span>
+      <span style="margin-left:auto;display:flex;align-items:center;gap:8px;">
+        <span style="width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:#6B7280;">?</span>
+        <span style="width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:#6B7280;position:relative;">🔔<span style="position:absolute;top:4px;right:4px;width:7px;height:7px;border-radius:999px;background:#D92D20;border:1.5px solid #fff;"></span></span>
+        <span style="width:30px;height:30px;border-radius:999px;background:#DCEAFE;color:#145AD0;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">김민</span>
+      </span>
+    </div>
+    <div style="display:flex;padding:8px 16px;gap:16px;font-size:10px;color:#6B7280;background:#F8FAFC;">
+      <span><b style="color:#111827;">① 좌측</b> 햄버거(모바일만) → 로고/워크스페이스명</span>
+      <span><b style="color:#111827;">② 중앙-좌</b> 전역 검색 (⌘K, max 300px)</span>
+      <span><b style="color:#111827;">③ 우측</b> 도움말 → 알림벨 → 아바타 (아바타가 항상 맨 끝)</span>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">구성 규칙</div><div style="color:#4B5563;line-height:1.65;">높이 <b>60px</b>(AppShell 고정), sticky. 우측 아이콘은 <b>최대 4개</b> — 넘치면 ⋯ 메뉴로. 페이지 제목·breadcrumb·액션은 글로벌 헤더가 아니라 <b>PageHeader</b>의 몫. 전역 검색이 없는 서비스는 ② 생략(빈 공간 유지).</div></div>
+    <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">앱 푸터 없음 원칙</div><div style="color:#4B5563;line-height:1.65;">제품 화면에는 푸터를 두지 않는다 — 상태·법적 고지는 저장 바/토스트/설정 화면이 담당. 푸터(연락처·주소·저작권)는 <b>마케팅 표면 전용</b>(Landing 템플릿의 Header/Footer 컴포넌트).</div></div>
+  </div>
+</div>
+</body></html>

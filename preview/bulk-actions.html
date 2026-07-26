@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- @dsCard group="Guidelines" name="선택 · 일괄 작업" subtitle="체크박스 · 선택 바 · 전체 선택 · 부분 실패" viewport="700x420" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css"><style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);color:var(--color-fg-primary);}td,th{padding:7px 10px;text-align:left;font-size:11px;border-bottom:1px solid #F1F4F8;vertical-align:top;line-height:1.5;}th{font-size:10px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.04em;background:#F8FAFC;}code{font-family:var(--font-mono);font-size:10px;color:#145AD0;background:#F0F6FF;padding:1px 5px;border-radius:4px;}</style></head><body>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:12px;">
+  <div style="border:1px solid #E4E8EF;border-radius:12px;overflow:hidden;">
+    <div style="display:flex;align-items:center;gap:14px;padding:11px 16px;background:#F0F6FF;border-bottom:1px solid #E4E8EF;">
+      <span style="width:17px;height:17px;border-radius:5px;background:#1F6FEB;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:10px;">–</span>
+      <span style="font-size:13px;font-weight:700;color:#111827;">12건 선택됨</span>
+      <span style="font-size:12px;color:#145AD0;font-weight:600;cursor:pointer;">이 필터의 641건 모두 선택</span>
+      <span style="margin-left:auto;display:flex;gap:8px;">
+        <span style="background:#fff;border:1px solid #D1D6DE;color:#374151;padding:6px 12px;border-radius:9px;font-size:12px;font-weight:600;">담당자 변경</span>
+        <span style="background:#fff;border:1px solid #D1D6DE;color:#374151;padding:6px 12px;border-radius:9px;font-size:12px;font-weight:600;">내보내기</span>
+        <span style="background:#fff;border:1px solid #FEC9C5;color:#D92D20;padding:6px 12px;border-radius:9px;font-size:12px;font-weight:600;">삭제</span>
+        <span style="color:#6B7280;font-size:12px;font-weight:600;padding:6px 4px;">선택 해제</span>
+      </span>
+    </div>
+    <div style="padding:8px 16px;font-size:10px;color:#6B7280;">선택이 있을 때만 나타나는 <b style="color:#111827;">선택 바</b> — 툴바를 밀어내지 말고 같은 자리를 덮습니다(레이아웃 점프 방지).</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">페이지 선택 vs 전체 선택</div><div style="color:#4B5563;line-height:1.65;">헤더 체크박스는 <b>현재 페이지만</b> 선택합니다. 전체 선택은 "이 필터의 N건 모두 선택"을 링크로 따로 제공 — 사용자가 <b>의도적으로</b> 범위를 넓히게 합니다. 부분 선택은 –(indeterminate) 표시.</div></div>
+    <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">선택 유지</div><div style="color:#4B5563;line-height:1.65;">shift+클릭 = 범위 선택. 페이지 이동·정렬 변경 시 선택은 <b>유지</b>하고 개수로 알립니다. 필터를 바꿔 대상이 사라지면 선택을 해제하고 그 사실을 알립니다.</div></div>
+    <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">작업 실행</div><div style="color:#4B5563;line-height:1.65;">20건 초과 또는 파괴적 작업은 <b>대상 수를 버튼 문구에</b>("12건 삭제"). 오래 걸리면 진행률 + 취소, 완료 후 결과 토스트.</div></div>
+    <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">부분 실패</div><div style="color:#4B5563;line-height:1.65;">"12건 중 9건 성공, 3건 실패" — 실패분만 목록에 남기고 <b>사유 표시 + 실패분만 재시도</b>. 전체 롤백 여부는 화면에 명시.</div></div>
+  </div>
+</div>
+</body></html>

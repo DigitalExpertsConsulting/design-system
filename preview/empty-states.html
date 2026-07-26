@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- @dsCard group="Guidelines" name="빈 상태 규칙" subtitle="첫 사용 · 무결과 · 필터 · 권한 · 오류 5종" viewport="700x430" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css"><style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);color:var(--color-fg-primary);}td,th{padding:7px 10px;text-align:left;font-size:11px;border-bottom:1px solid #F1F4F8;vertical-align:top;line-height:1.5;}th{font-size:10px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.04em;background:#F8FAFC;}code{font-family:var(--font-mono);font-size:10px;color:#145AD0;background:#F0F6FF;padding:1px 5px;border-radius:4px;}</style></head><body>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:12px;">
+  <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;background:#F8FAFC;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">원칙 — 빈 화면은 상태가 아니라 안내다</div><div style="color:#4B5563;line-height:1.7;">"데이터가 없습니다" 한 줄로 끝내지 않습니다. 모든 빈 상태는 <b>왜 비었는지 + 다음에 할 일</b>을 담습니다. 유형이 다르면 문구·액션도 달라야 합니다 — 아래 5종을 구분해서 씁니다.</div></div>
+  <table style="border-collapse:collapse;width:100%;border:1px solid #E4E8EF;border-radius:12px;overflow:hidden;">
+    <tr><th style="width:96px;">유형</th><th style="width:180px;">제목 예</th><th>액션 · 규칙</th></tr>
+    <tr><td><b>첫 사용</b><br><span style="color:#6B7280;">(데이터 0건)</span></td><td>"첫 계약을 등록해 보세요"</td><td>주 액션(＋ 생성) 1개 + 보조로 샘플 데이터·가이드 링크. 유일하게 <b>일러스트/아이콘 허용</b>.</td></tr>
+    <tr><td><b>검색 무결과</b></td><td>"'Copilot' 검색 결과가 없습니다"</td><td>검색어를 <b>따옴표로 되짚어 주고</b> 맞춤법·범위 확대 제안. "전체에서 다시 검색" 버튼.</td></tr>
+    <tr><td><b>필터 무결과</b></td><td>"조건에 맞는 항목이 없습니다"</td><td>적용된 <b>필터 개수를 명시</b>하고 "필터 모두 해제"를 1클릭으로. 검색 무결과와 문구를 구분할 것.</td></tr>
+    <tr><td><b>권한 없음</b></td><td>"이 목록을 볼 권한이 없습니다"</td><td>빈 목록으로 위장하지 말 것. 필요한 권한 이름 + <b>관리자에게 요청</b> 액션.</td></tr>
+    <tr><td><b>불러오기 실패</b></td><td>"목록을 불러오지 못했습니다"</td><td>danger 톤 + <b>다시 시도</b> 버튼 + 오류 코드(지원팀 문의용). 빈 상태 문구를 재활용하지 말 것.</td></tr>
+  </table>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">구성 요소</div><div style="color:#4B5563;line-height:1.65;">아이콘(선택) → <b>제목 1줄</b>(무슨 상태인지) → 설명 1~2줄(왜·다음 행동) → 주 액션 1개. 요소 순서는 고정, 문구는 항상 한국어 완결 문장.</div></div>
+    <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">금지</div><div style="color:#4B5563;line-height:1.65;">중앙 정렬 텍스트 3줄 초과 · 여러 개의 primary 버튼 · "No data"·"N/A" 같은 영문 축약 · 로딩 중에 빈 상태를 먼저 보여주는 것(스켈레톤이 먼저).</div></div>
+  </div>
+</div>
+</body></html>

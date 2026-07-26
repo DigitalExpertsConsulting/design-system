@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- @dsCard group="Guidelines" name="로딩 · 지연 규칙" subtitle="스켈레톤 · 스피너 · 진행률 · 낙관적 갱신" viewport="700x420" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css"><style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);color:var(--color-fg-primary);}td,th{padding:7px 10px;text-align:left;font-size:11px;border-bottom:1px solid #F1F4F8;vertical-align:top;line-height:1.5;}th{font-size:10px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.04em;background:#F8FAFC;}code{font-family:var(--font-mono);font-size:10px;color:#145AD0;background:#F0F6FF;padding:1px 5px;border-radius:4px;}</style></head><body>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:12px;">
+  <table style="border-collapse:collapse;width:100%;border:1px solid #E4E8EF;border-radius:12px;overflow:hidden;">
+    <tr><th style="width:120px;">지연 시간</th><th style="width:150px;">표시</th><th>규칙</th></tr>
+    <tr><td><b>~ 300ms</b></td><td>아무것도 안 함</td><td>스피너를 띄우면 오히려 깜빡임으로 느려 보입니다. 지연 후 표시(delay 300ms).</td></tr>
+    <tr><td><b>300ms ~ 2s</b></td><td><b>스켈레톤</b></td><td>레이아웃이 예측되는 곳(목록·카드·상세)의 기본값. 실제 콘텐츠와 <b>같은 구조·높이</b>여야 점프가 없습니다.</td></tr>
+    <tr><td><b>2s ~ 10s</b></td><td>스피너 + 문구</td><td>구조를 모르는 영역(차트 계산·검색). "불러오는 중…"이 아니라 <b>무엇을</b> 불러오는지 명시.</td></tr>
+    <tr><td><b>10s 이상</b></td><td><b>진행률 + 취소</b></td><td>가져오기·내보내기·일괄 처리. 퍼센트·남은 건수·취소 버튼 필수. 완료는 토스트로 알림.</td></tr>
+  </table>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">낙관적 갱신 (optimistic)</div><div style="color:#4B5563;line-height:1.65;">체크·토글·순서 변경처럼 <b>되돌리기 쉬운</b> 변경은 서버 응답을 기다리지 않고 즉시 반영하고, 실패 시 되돌린 뒤 토스트로 알립니다. 금액·권한·삭제 같은 <b>되돌리기 어려운</b> 변경에는 쓰지 않습니다.</div></div>
+    <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">부분 로딩</div><div style="color:#4B5563;line-height:1.65;">화면 전체를 스피너로 덮지 말 것 — <b>바뀌는 영역만</b> 스켈레톤. 이미 보이던 데이터는 남기고 위에 흐림/진행 바를 얹습니다(테이블 재정렬·필터 적용).</div></div>
+    <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">버튼 로딩</div><div style="color:#4B5563;line-height:1.65;">제출 버튼은 <b>비활성 + 스피너 + 라벨 유지</b>("저장" → 스피너 "저장 중"). 폭이 변하지 않게 고정. 중복 제출은 UI가 막습니다.</div></div>
+    <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">금지</div><div style="color:#4B5563;line-height:1.65;">무한 스피너(타임아웃 후 오류 상태로 전환) · 로딩 중 콘텐츠 점프 · 스켈레톤과 실제 레이아웃 불일치 · 300ms 미만 깜빡이는 스피너.</div></div>
+  </div>
+</div>
+</body></html>

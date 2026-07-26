@@ -3,6 +3,15 @@
 All notable changes to the DEX Consulting Design System.
 버전 규칙: **major** = 컴포넌트 API·토큰 삭제 등 파괴적 변경 · **minor** = 컴포넌트/템플릿/토큰 추가 · **patch** = 버그·문서 수정.
 
+## [1.3.0] — 2026-07-26
+
+거버넌스·컴플라이언스 화면 지원 + 가이드라인 카드 확충.
+
+- Governance alias 토큰 21종 (`colors_and_type.css`) — 위험도(risk high/medium/low), SLA(overdue/duesoon/ontrack), 결정 상태(conditional·exempted·emergency·verify-pending·expired), diff(before/after/line). 전부 기존 원시 팔레트 별칭이라 파괴적 변경 없음
+- Badge tone 5종 확장: `conditional` `exempted` `emergency` `verifyPending` `expired` (타입·번들 동기화)
+- Guidelines 카드 8장 신규 (`preview/`) — 글로벌 헤더 · 목록→상세 · 빈 상태 · 로딩·지연 · 피드백 계층 · 선택·일괄 작업 · 폼 검증·레이아웃 · 키보드·단축키
+- Product marks: DAOM (DEX AI OCR Manager) 로고 4종 (`assets/dex_DAOM*.svg`) + 카드 갱신
+
 ## [1.2.0] — 2026-07-19
 
 `dex-ds` CLI (shadcn 방식 "복사해서 소유" 지원, 의존성 없음).

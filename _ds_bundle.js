@@ -384,7 +384,12 @@ const BADGE_TONES = {
   indigo: ['var(--indigo-100)', 'var(--indigo-700)'],
   sky: ['var(--sky-100)', 'var(--sky-700)'],
   lime: ['var(--lime-100)', 'var(--lime-700)'],
-  gold: ['var(--gold-100)', 'var(--gold-700)']
+  gold: ['var(--gold-100)', 'var(--gold-700)'],
+  conditional: ['var(--status-conditional-bg)', 'var(--status-conditional-fg)'],
+  exempted: ['var(--status-exempted-bg)', 'var(--status-exempted-fg)'],
+  emergency: ['var(--status-emergency-bg)', 'var(--status-emergency-fg)'],
+  verifyPending: ['var(--status-verify-pending-bg)', 'var(--status-verify-pending-fg)'],
+  expired: ['var(--status-expired-bg)', 'var(--status-expired-fg)']
 };
 function Badge({
   tone = 'brand',

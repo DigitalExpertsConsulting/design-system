@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- @dsCard group="Guidelines" name="피드백 계층 선택" subtitle="토스트 · 인라인 · 배너 · 대화상자" viewport="700x430" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../colors_and_type.css"><style>body{margin:0;padding:24px;background:#fff;font-family:var(--font-sans);color:var(--color-fg-primary);}td,th{padding:7px 10px;text-align:left;font-size:11px;border-bottom:1px solid #F1F4F8;vertical-align:top;line-height:1.5;}th{font-size:10px;font-weight:700;color:#6B7280;text-transform:uppercase;letter-spacing:0.04em;background:#F8FAFC;}code{font-family:var(--font-mono);font-size:10px;color:#145AD0;background:#F0F6FF;padding:1px 5px;border-radius:4px;}</style></head><body>
+<div style="display:flex;flex-direction:column;gap:14px;font-size:12px;">
+  <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;background:#F8FAFC;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">선택 기준 — 방해 강도는 결과의 무게에 비례</div><div style="color:#4B5563;line-height:1.7;">같은 메시지라도 어디에 띄우냐가 사용성을 가릅니다. <b>사용자를 멈춰 세울 필요가 있을 때만</b> 강한 계층을 씁니다.</div></div>
+  <table style="border-collapse:collapse;width:100%;border:1px solid #E4E8EF;border-radius:12px;overflow:hidden;">
+    <tr><th style="width:112px;">계층</th><th style="width:170px;">언제</th><th>규칙</th></tr>
+    <tr><td><b>토스트</b><br><span style="color:#6B7280;">Toast</span></td><td>성공·완료처럼 <b>확인만</b> 하면 되는 결과</td><td>4초 자동 소멸, 우하단. 되돌릴 수 있으면 <b>"실행취소"</b>를 함께("3건 삭제됨 · 실행취소"). 오류를 토스트로만 알리지 말 것(사라짐).</td></tr>
+    <tr><td><b>인라인</b><br><span style="color:#6B7280;">FormField error</span></td><td>특정 필드·셀의 문제</td><td>문제가 발생한 <b>그 자리</b>에. 상단 요약만 두지 않습니다.</td></tr>
+    <tr><td><b>배너</b><br><span style="color:#6B7280;">Alert</span></td><td>화면 전체에 걸린 지속 상태(권한 만료, 읽기 전용 모드, 시스템 점검)</td><td>PageHeader 아래 고정, 상태가 해소될 때까지 유지. 화면당 <b>1개</b>.</td></tr>
+    <tr><td><b>대화상자</b><br><span style="color:#6B7280;">Modal</span></td><td>진행하려면 <b>결정</b>이 필요할 때(파괴적 확인, 충돌 해결)</td><td>되돌릴 수 있는 작업에는 쓰지 않습니다 — <b>확인 대화상자보다 실행취소가 우선</b>.</td></tr>
+  </table>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+    <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">실행취소 우선 원칙</div><div style="color:#4B5563;line-height:1.65;">삭제·이동·일괄 변경은 "정말 하시겠습니까?"로 막기보다 <b>즉시 실행 + 실행취소 토스트</b>가 낫습니다. 예외: 복구 불가·과금 발생·타인에게 알림이 나가는 작업은 확인 대화상자.</div></div>
+    <div style="border:1px solid #E4E8EF;border-radius:12px;padding:13px 15px;"><div style="font-size:13px;font-weight:700;margin-bottom:5px;">금지</div><div style="color:#4B5563;line-height:1.65;">토스트 여러 개 쌓기(최대 3개, 이후 큐) · 성공 토스트와 화면 갱신 중복 · 배너로 광고성 안내 · 사용자가 유발하지 않은 모달.</div></div>
+  </div>
+</div>
+</body></html>
