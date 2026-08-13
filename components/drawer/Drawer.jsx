@@ -1,6 +1,6 @@
 'use client';
 /* global React */
-export function Drawer({ open = true, title, onClose, footer, width = 400, side = 'right', children, style }) {
+export function Drawer({ open = true, title, onClose, footer, width = 400, side = 'right', bodyStyle, children, style }) {
   const panelRef = React.useRef(null);
   const onCloseRef = React.useRef(onClose);
   React.useEffect(() => { onCloseRef.current = onClose; });
@@ -26,7 +26,7 @@ export function Drawer({ open = true, title, onClose, footer, width = 400, side 
           <div style={{ fontSize: 17, fontWeight: 700, color: 'var(--color-fg-primary)', flex: 1 }}>{title}</div>
           {onClose && <button onClick={onClose} aria-label="닫기" style={{ border: 0, background: 'var(--neutral-100)', color: 'var(--color-fg-secondary)', cursor: 'pointer', width: 30, height: 30, borderRadius: 999, fontSize: 15, lineHeight: 1, fontFamily: 'inherit' }}>✕</button>}
         </div>
-        <div style={{ padding: 24, flex: 1, overflowY: 'auto' }}>{children}</div>
+        <div style={{ padding: 24, flex: 1, minHeight: 0, overflowY: 'auto', ...bodyStyle }}>{children}</div>
         {footer && <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 10, padding: '16px 24px', borderTop: '1px solid var(--color-border-default)', background: 'var(--neutral-50)', flexShrink: 0 }}>{footer}</div>}
       </div>
     </div>

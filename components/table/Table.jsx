@@ -1,6 +1,6 @@
 'use client';
 /* global React */
-export function Table({ columns = [], rows = [], compact, sortKey, sortDir, onSort, defaultSortKey, defaultSortDir = 'asc', style }) {
+export function Table({ columns = [], rows = [], compact, sortKey, sortDir, onSort, defaultSortKey, defaultSortDir = 'asc', minWidth, wrapperStyle, style }) {
   const pad = compact ? '10px 16px' : '14px 20px';
   const [iKey, setIKey] = React.useState(defaultSortKey);
   const [iDir, setIDir] = React.useState(defaultSortDir);
@@ -22,7 +22,10 @@ export function Table({ columns = [], rows = [], compact, sortKey, sortDir, onSo
     });
   }
   return (
-    <table style={{ width: '100%', borderCollapse: 'collapse', fontFamily: 'var(--font-sans)', fontSize: 14, ...style }}>
+    // 가로 스크롤은 표 자체 컨테이너 안에서 — 컬럼이 많아도 바깥 레이아웃을 밀지 않는다.
+    // 실제로 스크롤시키려면 minWidth를 지정(예: minWidth={880}). 미지정 시 기존과 동일하게 100% 폭.
+    <div style={{ width: '100%', overflowX: 'auto', ...wrapperStyle }}>
+    <table style={{ width: '100%', minWidth, borderCollapse: 'collapse', fontFamily: 'var(--font-sans)', fontSize: 14, ...style }}>
       <thead>
         <tr>
           {cols.map((col) => {
@@ -62,5 +65,6 @@ export function Table({ columns = [], rows = [], compact, sortKey, sortDir, onSo
         ))}
       </tbody>
     </table>
+    </div>
   );
 }

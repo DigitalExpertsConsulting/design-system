@@ -1713,6 +1713,7 @@ function Drawer({
   footer,
   width = 400,
   side = 'right',
+  bodyStyle,
   children,
   style
 }) {
@@ -1797,7 +1798,9 @@ function Drawer({
     style: {
       padding: 24,
       flex: 1,
-      overflowY: 'auto'
+      minHeight: 0,
+      overflowY: 'auto',
+      ...bodyStyle
     }
   }, children), footer && /*#__PURE__*/React.createElement("div", {
     style: {
@@ -3330,6 +3333,7 @@ function Modal({
   onClose,
   footer,
   width = 480,
+  bodyStyle,
   children,
   style
 }) {
@@ -3377,6 +3381,7 @@ function Modal({
       boxShadow: 'var(--shadow-lg)',
       width,
       maxWidth: '100%',
+      maxHeight: '100%',
       display: 'flex',
       flexDirection: 'column',
       overflow: 'hidden',
@@ -3414,7 +3419,11 @@ function Modal({
     }
   }, "\u2715")), /*#__PURE__*/React.createElement("div", {
     style: {
-      padding: 24
+      padding: 24,
+      flex: 1,
+      minHeight: 0,
+      overflowY: 'auto',
+      ...bodyStyle
     }
   }, children), footer && /*#__PURE__*/React.createElement("div", {
     style: {
@@ -5076,6 +5085,8 @@ function Table({
   onSort,
   defaultSortKey,
   defaultSortDir = 'asc',
+  minWidth,
+  wrapperStyle,
   style
 }) {
   const pad = compact ? '10px 16px' : '14px 20px';
@@ -5107,9 +5118,16 @@ function Table({
       return dir === 'desc' ? -cmp : cmp;
     });
   }
-  return /*#__PURE__*/React.createElement("table", {
+  return /*#__PURE__*/React.createElement("div", {
     style: {
       width: '100%',
+      overflowX: 'auto',
+      ...wrapperStyle
+    }
+  }, /*#__PURE__*/React.createElement("table", {
+    style: {
+      width: '100%',
+      minWidth,
       borderCollapse: 'collapse',
       fontFamily: 'var(--font-sans)',
       fontSize: 14,
@@ -5170,7 +5188,7 @@ function Table({
       borderBottom: i === sorted.length - 1 ? 'none' : '1px solid var(--color-border-default)',
       fontVariantNumeric: 'tabular-nums'
     }
-  }, row[col.key]))))));
+  }, row[col.key])))))));
 }
 Object.assign(__ds_scope, { Table });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/table/Table.jsx", error: String((e && e.message) || e) }); }

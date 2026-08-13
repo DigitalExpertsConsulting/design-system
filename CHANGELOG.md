@@ -3,6 +3,19 @@
 All notable changes to the DEX Consulting Design System.
 버전 규칙: **major** = 컴포넌트 API·토큰 삭제 등 파괴적 변경 · **minor** = 컴포넌트/템플릿/토큰 추가 · **patch** = 버그·문서 수정.
 
+## [1.3.2] — 2026-08-13
+
+63종 전수 점검에서 발견된 나머지 스크롤 결함 수정. **기존 사용법은 그대로 동작합니다.**
+
+- **Modal 긴 내용 잘림 수정 (기능 버그)** — 패널에 `maxHeight`가 없고 본문에 스크롤이 없어, 내용이 뷰포트보다
+  길면 위아래가 화면 밖으로 나가 **푸터 버튼까지 누를 수 없었습니다.** 패널 `maxHeight: 100%` + 본문
+  `flex:1 / minHeight:0 / overflowY:auto`로 수정 (헤더·푸터 고정, 본문만 스크롤)
+- **Table 가로 스크롤 컨테이너 추가** — `<table>`을 `overflow-x: auto` 래퍼로 감싸 컬럼이 많아도 바깥 레이아웃을
+  밀지 않음. 신규 prop `minWidth`(지정 시 컬럼이 눌리는 대신 스크롤), `wrapperStyle`
+- **Modal·Drawer에 `bodyStyle` prop** 추가 (Card와 API 일관성), Drawer 본문에 `minHeight: 0` 보강
+
+전수 점검 결과 controlled/uncontrolled 병합(10종), 아이콘 버튼 aria-label, 전역 리스너 정리는 이상 없음.
+
 ## [1.3.1] — 2026-07-26
 
 소비 프로젝트에서 보고된 레이아웃·포커스 결함 수정. **기존 사용법은 그대로 동작합니다(하위호환).**
