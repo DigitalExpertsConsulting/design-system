@@ -3,6 +3,19 @@
 All notable changes to the DEX Consulting Design System.
 버전 규칙: **major** = 컴포넌트 API·토큰 삭제 등 파괴적 변경 · **minor** = 컴포넌트/템플릿/토큰 추가 · **patch** = 버그·문서 수정.
 
+## [1.3.1] — 2026-07-26
+
+소비 프로젝트에서 보고된 레이아웃·포커스 결함 수정. **기존 사용법은 그대로 동작합니다(하위호환).**
+
+- **Modal·Drawer 포커스 강탈 수정 (기능 버그)** — `onClose`가 이펙트 의존성에 있어, 인라인 화살표
+  함수(`onClose={() => setOpen(false)}`)를 쓰면 리렌더마다 패널로 포커스가 되돌아가 **내부 입력창에
+  타이핑이 불가능**했습니다. 포커스는 열릴 때 한 번만 주고, Escape 핸들러는 ref로 최신 콜백을 참조하도록 분리
+- **Card**: 본문 래퍼에 `minHeight: 0` + `bodyStyle` prop 추가 — 카드 안에 스크롤 영역을 만들 수 있음
+  (`bodyStyle={{ overflow: 'auto' }}`)
+- **AppShell**: `<main>`에 `minHeight: 0`·`minWidth: 0` 추가로 내부 overflow 동작. 신규 prop
+  `fillViewport`(뷰포트 고정 + 내부 스크롤인 앱형 레이아웃, `100dvh`), `headerHeight`(기본 60 유지),
+  `mainStyle`(main 스타일 덮어쓰기)
+
 ## [1.3.0] — 2026-07-26
 
 거버넌스·컴플라이언스 화면 지원 + 가이드라인 카드 확충.

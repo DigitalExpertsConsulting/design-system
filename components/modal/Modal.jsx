@@ -2,13 +2,19 @@
 /* global React */
 export function Modal({ open = true, title, onClose, footer, width = 480, children, style }) {
   const panelRef = React.useRef(null);
+  const onCloseRef = React.useRef(onClose);
+  React.useEffect(() => { onCloseRef.current = onClose; });
+  // 포커스는 열릴 때 한 번만 — onClose가 인라인 함수여도 타이핑 중 포커스를 빼앗지 않는다
   React.useEffect(() => {
     if (!open) return;
     if (panelRef.current) panelRef.current.focus();
-    const key = (e) => { if (e.key === 'Escape' && onClose) onClose(); };
+  }, [open]);
+  React.useEffect(() => {
+    if (!open) return;
+    const key = (e) => { if (e.key === 'Escape' && onCloseRef.current) onCloseRef.current(); };
     document.addEventListener('keydown', key);
     return () => document.removeEventListener('keydown', key);
-  }, [open, onClose]);
+  }, [open]);
   if (!open) return null;
   return (
     <div onClick={onClose} style={{

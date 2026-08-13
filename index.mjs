@@ -142,8 +142,11 @@ function AppShell({
   sidebar,
   header,
   sidebarWidth = 248,
+  headerHeight = 60,
   background = 'var(--neutral-50)',
   collapseBelow = 640,
+  fillViewport = false,
+  mainStyle,
   children,
   style
 }) {
@@ -161,9 +164,14 @@ function AppShell({
   return /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
-      minHeight: '100vh',
       fontFamily: 'var(--font-sans)',
       background,
+      ...(fillViewport ? {
+        height: '100dvh',
+        overflow: 'hidden'
+      } : {
+        minHeight: '100vh'
+      }),
       ...style
     }
   }, showFixed && /*#__PURE__*/React.createElement("aside", {
@@ -174,10 +182,14 @@ function AppShell({
       borderRight: '1px solid var(--color-border-default)',
       display: 'flex',
       flexDirection: 'column',
-      position: 'sticky',
-      top: 0,
-      height: '100vh',
-      overflowY: 'auto'
+      overflowY: 'auto',
+      ...(fillViewport ? {
+        height: '100%'
+      } : {
+        position: 'sticky',
+        top: 0,
+        height: '100vh'
+      })
     }
   }, sidebar), sidebar && narrow && open && /*#__PURE__*/React.createElement("div", {
     onClick: () => setOpen(false),
@@ -207,7 +219,7 @@ function AppShell({
     }
   }, header && /*#__PURE__*/React.createElement("header", {
     style: {
-      height: 60,
+      height: headerHeight,
       flexShrink: 0,
       background: 'var(--color-bg-elevated)',
       borderBottom: '1px solid var(--color-border-default)',
@@ -260,7 +272,13 @@ function AppShell({
   })), header), /*#__PURE__*/React.createElement("main", {
     style: {
       flex: 1,
-      padding: 'clamp(12px, 3vw, 24px)'
+      minWidth: 0,
+      minHeight: 0,
+      padding: 'clamp(12px, 3vw, 24px)',
+      ...(fillViewport ? {
+        overflow: 'auto'
+      } : null),
+      ...mainStyle
     }
   }, children)));
 }
@@ -947,6 +965,7 @@ function Card({
   actions,
   footer,
   padding = 24,
+  bodyStyle,
   children,
   style
 }) {
@@ -998,7 +1017,9 @@ function Card({
   }, actions)), /*#__PURE__*/React.createElement("div", {
     style: {
       padding,
-      flex: 1
+      flex: 1,
+      minHeight: 0,
+      ...bodyStyle
     }
   }, children), footer && /*#__PURE__*/React.createElement("div", {
     style: {
@@ -1697,15 +1718,22 @@ function Drawer({
   style
 }) {
   const panelRef = React.useRef(null);
+  const onCloseRef = React.useRef(onClose);
+  React.useEffect(() => {
+    onCloseRef.current = onClose;
+  });
   React.useEffect(() => {
     if (!open) return;
     if (panelRef.current) panelRef.current.focus();
+  }, [open]);
+  React.useEffect(() => {
+    if (!open) return;
     const key = e => {
-      if (e.key === 'Escape' && onClose) onClose();
+      if (e.key === 'Escape' && onCloseRef.current) onCloseRef.current();
     };
     document.addEventListener('keydown', key);
     return () => document.removeEventListener('keydown', key);
-  }, [open, onClose]);
+  }, [open]);
   if (!open) return null;
   return /*#__PURE__*/React.createElement("div", {
     onClick: onClose,
@@ -3307,15 +3335,22 @@ function Modal({
   style
 }) {
   const panelRef = React.useRef(null);
+  const onCloseRef = React.useRef(onClose);
+  React.useEffect(() => {
+    onCloseRef.current = onClose;
+  });
   React.useEffect(() => {
     if (!open) return;
     if (panelRef.current) panelRef.current.focus();
+  }, [open]);
+  React.useEffect(() => {
+    if (!open) return;
     const key = e => {
-      if (e.key === 'Escape' && onClose) onClose();
+      if (e.key === 'Escape' && onCloseRef.current) onCloseRef.current();
     };
     document.addEventListener('keydown', key);
     return () => document.removeEventListener('keydown', key);
-  }, [open, onClose]);
+  }, [open]);
   if (!open) return null;
   return /*#__PURE__*/React.createElement("div", {
     onClick: onClose,
