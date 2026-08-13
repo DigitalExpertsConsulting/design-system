@@ -1,0 +1,29 @@
+name: 규약 검사
+
+# 디자인 도구 zip을 병합한 뒤 과거에 고친 결함이 되돌아오면 여기서 잡힌다.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: react 설치 (peer dependency, 검사 전용)
+        run: npm install --no-save react react-dom
+      - name: 엔트리가 번들과 동기화되어 있는지 확인
+        run: |
+          node scripts/build-entries.js
+          if ! git diff --quiet -- index.mjs index.cjs index.d.ts; then
+            echo "::error::index.mjs/cjs/d.ts가 _ds_bundle.js와 다릅니다 — 'npm run build' 후 커밋하세요"
+            git diff --stat -- index.mjs index.cjs index.d.ts
+            exit 1
+          fi
+      - name: 규약 검사
+        run: node scripts/check-contracts.mjs

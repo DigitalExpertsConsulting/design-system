@@ -1,6 +1,6 @@
 {
   "name": "@digitalexpertsconsulting/design-system",
-  "version": "1.3.2",
+  "version": "1.3.3",
   "description": "DEX Consulting design standard — tokens, components, templates",
   "license": "MIT",
   "repository": {
@@ -40,6 +40,7 @@
     "assets/",
     "fonts/",
     "scripts/build-entries.js",
+    "scripts/check-contracts.mjs",
     "scripts/cli.js",
     "copilot/",
     "README.md",
@@ -51,7 +52,8 @@
     "tailwind.preset.cjs"
   ],
   "scripts": {
-    "build": "node scripts/build-entries.js"
+    "build": "node scripts/build-entries.js",
+    "check": "node scripts/check-contracts.mjs"
   },
   "peerDependencies": {
     "react": ">=17"
@@ -62,5 +64,9 @@
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
-  "keywords": ["design-system", "design-tokens", "dex-consulting"]
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "dex-consulting"
+  ]
 }

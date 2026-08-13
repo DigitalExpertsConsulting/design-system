@@ -3,6 +3,19 @@
 All notable changes to the DEX Consulting Design System.
 버전 규칙: **major** = 컴포넌트 API·토큰 삭제 등 파괴적 변경 · **minor** = 컴포넌트/템플릿/토큰 추가 · **patch** = 버그·문서 수정.
 
+## [1.3.3] — 2026-08-13
+
+회귀 방지 장치 + 엔트리에 섞여 들어간 비(非)컴포넌트 코드 제거.
+
+- **npm 엔트리에서 `tailwind.preset.cjs` 제외 (버그)** — 디자인 도구가 저장소 루트 파일까지 번들에 인라인해,
+  CJS(`module.exports`)가 ESM 엔트리 안에서 평가되며 로드 시 `module is not defined` 오류가 기록되고 있었습니다.
+  preset은 `exports["./tailwind.preset.cjs"]`로 이미 원본 그대로 배포되므로 엔트리에서 제거.
+  `scripts/build-entries.js`가 이제 `components/`·`slides/` 외 소스를 자동 제외합니다
+- **`scripts/check-contracts.mjs` 신규 + CI(`.github/workflows/ci.yml`)** — 외부 라이브러리 없이
+  ① 포커스 강탈 패턴 ② raw hex ③ Modal·Drawer·Card·AppShell 내부 스크롤 규약 ④ Table 가로 스크롤
+  ⑤ 번들 로드 오류를 검사. 엔트리가 번들과 동기화됐는지도 확인. `npm run check`
+  → **디자인 도구 zip 병합으로 과거 수정이 되돌아가면 CI에서 즉시 실패합니다**
+
 ## [1.3.2] — 2026-08-13
 
 63종 전수 점검에서 발견된 나머지 스크롤 결함 수정. **기존 사용법은 그대로 동작합니다.**

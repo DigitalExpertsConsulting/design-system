@@ -29,6 +29,19 @@ const nsLine = /const __ds_ns = \(window\.[A-Za-z0-9_$]+ = window\.[A-Za-z0-9_$]
 if (!nsLine.test(body)) throw new Error('__ds_ns 선언부가 예상과 다름');
 body = body.replace(nsLine, 'const __ds_ns = {};');
 
+// 컴포넌트가 아닌 소스는 엔트리에서 제외한다.
+// 디자인 도구가 저장소 루트의 파일(tailwind.preset.cjs 등)까지 번들에 인라인하는데,
+// CJS(`module.exports`)는 ESM 엔트리에서 평가되면 ReferenceError가 난다. 해당 파일은
+// package.json exports로 이미 원본 그대로 배포되므로 엔트리에 들어갈 이유가 없다.
+const KEEP = ['components/', 'slides/'];
+const blockRe = /\n\/\/ [^\n]+\ntry \{ \(\(\) => \{[\s\S]*?\n\}\)\(\); \} catch \(e\) \{ __ds_ns\.__errors\.push\(\{ path: "([^"]+)", error: String\(\(e && e\.message\) \|\| e\) \}\); \}/g;
+const dropped = [];
+body = body.replace(blockRe, (block, srcPath) => {
+  if (KEEP.some((p) => srcPath.startsWith(p))) return block;
+  dropped.push(srcPath);
+  return `\n// (엔트리 제외 — 컴포넌트 아님: ${srcPath})`;
+});
+
 const names = components.map((c) => c.name);
 
 // slides/deck-stage.js가 모듈 평가 시점에 HTMLElement/customElements를 참조 —
@@ -75,3 +88,4 @@ fs.writeFileSync(path.join(root, 'index.mjs'), esm);
 fs.writeFileSync(path.join(root, 'index.cjs'), cjs);
 fs.writeFileSync(path.join(root, 'index.d.ts'), dts);
 console.log(`생성 완료: index.mjs / index.cjs / index.d.ts (컴포넌트 ${names.length}개)`);
+if (dropped.length) console.log(`  엔트리 제외(컴포넌트 아님): ${dropped.join(', ')}`);
