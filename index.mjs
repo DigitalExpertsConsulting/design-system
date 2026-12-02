@@ -454,10 +454,10 @@ try { (() => {
 
 /* global React */
 const BAR_TONES = {
-  brand: ['var(--chart-1)', 'var(--brand-200)'],
-  purple: ['var(--chart-2)', 'var(--purple-100)'],
-  teal: ['var(--chart-3)', 'var(--teal-100)'],
-  orange: ['var(--chart-4)', 'var(--orange-100)']
+  brand: ['var(--chart-1)', 'var(--chart-seq-2)'],
+  purple: ['var(--chart-5)', 'var(--purple-100)'],
+  teal: ['var(--chart-4)', 'var(--teal-100)'],
+  orange: ['var(--chart-accent)', 'var(--orange-100)']
 };
 function BarChart({
   data = [],
@@ -4971,7 +4971,7 @@ function StatCard({
       "aria-hidden": "true"
     }, /*#__PURE__*/React.createElement("polyline", {
       points: '0,32 ' + pts + ' 200,32',
-      fill: "var(--brand-50)",
+      fill: "var(--chart-seq-1)",
       stroke: "none"
     }), /*#__PURE__*/React.createElement("polyline", {
       points: pts,
@@ -6820,6 +6820,466 @@ try { (() => {
 
 // (엔트리 제외 — 컴포넌트 아님: tailwind.preset.cjs)
 
+// components/linechart/LineChart.jsx
+try { (() => {
+'use client';
+
+/* global React */
+const LINE_SEQ = ['var(--chart-1)', 'var(--chart-3)', 'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)', 'var(--chart-7)'];
+const lineFmt = v => (Math.round(v * 10) / 10).toLocaleString('ko-KR');
+function LineChart({
+  labels = [],
+  series = [],
+  height = 220,
+  showValues,
+  highlightLast = true,
+  target,
+  targetLabel = '목표',
+  area = false,
+  unit = '',
+  yTicks = 3,
+  formatValue = lineFmt,
+  ariaLabel,
+  style
+}) {
+  const ref = React.useRef(null);
+  const [width, setWidth] = React.useState(600);
+  const [hover, setHover] = React.useState(-1);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const measure = () => {
+      const w = el.clientWidth;
+      if (w > 0) setWidth(w);
+    };
+    measure();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const n = labels.length;
+  const main = series.filter(s => !s.muted);
+  const all = series.flatMap(s => s.data).filter(v => typeof v === 'number');
+  const rawMax = Math.max(...all, target || 0, 1);
+  const rawMin = Math.min(...all, target === undefined ? Infinity : target, 0);
+  const step = Math.pow(10, Math.floor(Math.log10((rawMax - rawMin) / Math.max(yTicks, 1) || 1)));
+  const nice = [1, 2, 2.5, 5, 10].map(m => m * step).find(m => Math.ceil(rawMax / m) - Math.floor(rawMin / m) <= yTicks + 1) || step * 10;
+  const yMax = Math.ceil(rawMax / nice) * nice,
+    yMin = Math.floor(rawMin / nice) * nice;
+  const pad = {
+    l: 40,
+    r: 20,
+    t: 20,
+    b: 26
+  };
+  const iw = Math.max(width - pad.l - pad.r, 10),
+    ih = Math.max(height - pad.t - pad.b, 10);
+  const x = i => pad.l + (n <= 1 ? iw / 2 : i / (n - 1) * iw);
+  const y = v => pad.t + (1 - (v - yMin) / Math.max(yMax - yMin, 1e-9)) * ih;
+  const ticks = [];
+  for (let v = yMin; v <= yMax + nice / 1000; v += nice) ticks.push(v);
+  const labelEvery = Math.max(1, Math.ceil(n / Math.max(Math.floor(iw / 56), 1)));
+  const mode = showValues === undefined ? main.length <= 1 && n <= 20 ? 'all' : 'last' : showValues === true ? 'all' : showValues === false ? 'none' : showValues;
+  const colorOf = (s, i) => s.color || (s.muted ? 'var(--chart-neutral)' : LINE_SEQ[main.indexOf(s) % LINE_SEQ.length]);
+  const summary = ariaLabel || series.map(s => s.name + ' ' + formatValue(s.data[s.data.length - 1]) + unit).join(', ') + (n ? ' (' + labels[0] + '부터 ' + labels[n - 1] + '까지)' : '');
+  const onMove = e => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = e.clientX - rect.left;
+    setHover(Math.max(0, Math.min(n - 1, Math.round((px - pad.l) / iw * (n - 1)))));
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    ref: ref,
+    style: {
+      fontFamily: 'var(--font-sans)',
+      position: 'relative',
+      ...style
+    }
+  }, series.length > 1 && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: 16,
+      marginBottom: 8,
+      fontSize: 12,
+      color: 'var(--color-fg-secondary)'
+    }
+  }, series.map((s, i) => /*#__PURE__*/React.createElement("span", {
+    key: i,
+    style: {
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: 6
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    "aria-hidden": "true",
+    style: {
+      width: 14,
+      height: 0,
+      borderTop: '2px ' + (s.muted || s.dashed ? 'dashed ' : 'solid ') + colorOf(s, i)
+    }
+  }), s.name))), /*#__PURE__*/React.createElement("svg", {
+    width: width,
+    height: height,
+    role: "img",
+    "aria-label": summary,
+    onMouseMove: onMove,
+    onMouseLeave: () => setHover(-1),
+    style: {
+      display: 'block',
+      overflow: 'visible'
+    }
+  }, ticks.map((v, i) => /*#__PURE__*/React.createElement("g", {
+    key: i
+  }, /*#__PURE__*/React.createElement("line", {
+    x1: pad.l,
+    x2: width - pad.r,
+    y1: y(v),
+    y2: y(v),
+    stroke: "var(--color-border-default)",
+    strokeWidth: "1"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: pad.l - 8,
+    y: y(v) + 4,
+    textAnchor: "end",
+    fontSize: "11",
+    fill: "var(--color-fg-tertiary)",
+    style: {
+      fontVariantNumeric: 'tabular-nums'
+    }
+  }, formatValue(v)))), labels.map((l, i) => (i % labelEvery === 0 || i === n - 1) && (n - 1 - i >= labelEvery / 2 || i === n - 1) && /*#__PURE__*/React.createElement("text", {
+    key: i,
+    x: x(i),
+    y: height - 6,
+    textAnchor: "middle",
+    fontSize: "11",
+    fill: "var(--color-fg-tertiary)"
+  }, l)), target !== undefined && /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("line", {
+    x1: pad.l,
+    x2: width - pad.r,
+    y1: y(target),
+    y2: y(target),
+    stroke: "var(--color-fg-primary)",
+    strokeWidth: "1",
+    strokeDasharray: "4 3"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: width - pad.r,
+    y: y(target) - 5,
+    textAnchor: "end",
+    fontSize: "11",
+    fontWeight: "600",
+    fill: "var(--color-fg-primary)"
+  }, targetLabel, " ", formatValue(target), unit)), hover >= 0 && /*#__PURE__*/React.createElement("line", {
+    x1: x(hover),
+    x2: x(hover),
+    y1: pad.t,
+    y2: pad.t + ih,
+    stroke: "var(--color-border-strong)",
+    strokeWidth: "1"
+  }), series.map((s, si) => {
+    const c = colorOf(s, si);
+    const pts = s.data.map((v, i) => x(i) + ',' + y(v)).join(' ');
+    const isMain = !s.muted && main.indexOf(s) === 0;
+    const last = s.data.length - 1;
+    return /*#__PURE__*/React.createElement("g", {
+      key: si
+    }, area && isMain && main.length === 1 && /*#__PURE__*/React.createElement("polygon", {
+      points: x(0) + ',' + y(yMin) + ' ' + pts + ' ' + x(last) + ',' + y(yMin),
+      fill: c,
+      opacity: "0.1"
+    }), /*#__PURE__*/React.createElement("polyline", {
+      points: pts,
+      fill: "none",
+      stroke: c,
+      strokeWidth: "2",
+      strokeLinejoin: "round",
+      strokeLinecap: "round",
+      strokeDasharray: s.muted || s.dashed ? '5 4' : undefined
+    }), !s.muted && s.data.map((v, i) => {
+      const hi = highlightLast && isMain && i === last;
+      const show = mode === 'all' ? isMain || main.length === 1 : mode === 'last' ? i === last : false;
+      return /*#__PURE__*/React.createElement("g", {
+        key: i
+      }, (n <= 24 || hi || i === hover) && /*#__PURE__*/React.createElement("circle", {
+        cx: x(i),
+        cy: y(v),
+        r: hi ? 5 : 3,
+        fill: hi ? 'var(--chart-accent)' : c,
+        stroke: "var(--color-bg-elevated)",
+        strokeWidth: "2"
+      }), show && /*#__PURE__*/React.createElement("text", {
+        x: x(i),
+        y: y(v) - 9,
+        textAnchor: i === last ? 'end' : i === 0 ? 'start' : 'middle',
+        fontSize: "11",
+        fontWeight: hi ? 700 : 600,
+        fill: "var(--color-fg-primary)",
+        style: {
+          fontVariantNumeric: 'tabular-nums'
+        }
+      }, formatValue(v), hi ? unit : ''));
+    }));
+  })), hover >= 0 && /*#__PURE__*/React.createElement("div", {
+    role: "presentation",
+    style: {
+      position: 'absolute',
+      top: 0,
+      left: Math.min(Math.max(x(hover) + 10, 0), Math.max(width - 150, 0)),
+      background: 'var(--color-bg-elevated)',
+      border: '1px solid var(--color-border-default)',
+      borderRadius: 10,
+      boxShadow: 'var(--shadow-md)',
+      padding: '8px 10px',
+      fontSize: 12,
+      pointerEvents: 'none',
+      minWidth: 110,
+      zIndex: 2
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontWeight: 700,
+      color: 'var(--color-fg-primary)',
+      marginBottom: 4
+    }
+  }, labels[hover]), series.map((s, i) => /*#__PURE__*/React.createElement("div", {
+    key: i,
+    style: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      gap: 12,
+      color: 'var(--color-fg-secondary)'
+    }
+  }, /*#__PURE__*/React.createElement("span", null, s.name), /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontVariantNumeric: 'tabular-nums',
+      color: 'var(--color-fg-primary)',
+      fontWeight: 600
+    }
+  }, formatValue(s.data[hover]), unit)))), /*#__PURE__*/React.createElement("table", {
+    style: {
+      position: 'absolute',
+      width: 1,
+      height: 1,
+      overflow: 'hidden',
+      clip: 'rect(0 0 0 0)',
+      whiteSpace: 'nowrap'
+    }
+  }, /*#__PURE__*/React.createElement("caption", null, summary), /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", {
+    scope: "col"
+  }, "구분"), series.map((s, i) => /*#__PURE__*/React.createElement("th", {
+    key: i,
+    scope: "col"
+  }, s.name)))), /*#__PURE__*/React.createElement("tbody", null, labels.map((l, i) => /*#__PURE__*/React.createElement("tr", {
+    key: i
+  }, /*#__PURE__*/React.createElement("th", {
+    scope: "row"
+  }, l), series.map((s, j) => /*#__PURE__*/React.createElement("td", {
+    key: j
+  }, formatValue(s.data[i]), unit)))))));
+}
+Object.assign(__ds_scope, { LineChart });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/linechart/LineChart.jsx", error: String((e && e.message) || e) }); }
+
+// components/widget/Widget.jsx
+try { (() => {
+'use client';
+
+/* global React */
+const WIDGET_COPY = {
+  empty: ['표시할 데이터가 없습니다', '조회 기간이나 필터를 바꿔 보세요.'],
+  error: ['데이터를 불러오지 못했습니다', '잠시 후 다시 시도해 주세요.'],
+  forbidden: ['조회 권한이 없습니다', '권한이 필요하면 관리자에게 요청해 주세요.']
+};
+function Widget({
+  title,
+  subtitle,
+  state = 'ready',
+  size = 'medium',
+  density = 'default',
+  actions,
+  footer,
+  updatedAt,
+  minHeight,
+  emptyTitle,
+  emptyDescription,
+  emptyAction,
+  errorMessage,
+  onRetry,
+  forbiddenMessage,
+  children,
+  style
+}) {
+  const pad = density === 'compact' ? 'var(--space-4)' : 'var(--space-5)';
+  const titleId = React.useId ? React.useId() : undefined;
+  const message = (kind, t, d, extra) => /*#__PURE__*/React.createElement("div", {
+    role: kind === 'error' ? 'alert' : 'status',
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 'var(--space-1)',
+      textAlign: 'center',
+      height: '100%',
+      minHeight: 96,
+      padding: 'var(--space-4) 0'
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 14,
+      fontWeight: 700,
+      color: kind === 'error' ? 'var(--danger-700)' : 'var(--color-fg-primary)'
+    }
+  }, t), /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      lineHeight: 1.6,
+      color: 'var(--color-fg-tertiary)',
+      wordBreak: 'keep-all'
+    }
+  }, d), extra && /*#__PURE__*/React.createElement("div", {
+    style: {
+      marginTop: 'var(--space-2)'
+    }
+  }, extra));
+  const bar = (w, h) => /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: 'block',
+      width: w,
+      height: h,
+      borderRadius: 6,
+      background: 'var(--neutral-200)',
+      animation: 'ds-pulse 1.4s ease-in-out infinite'
+    }
+  });
+  let body = children;
+  if (state === 'loading') body = /*#__PURE__*/React.createElement("div", {
+    "aria-hidden": "true",
+    style: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 'var(--space-2)'
+    }
+  }, size === 'kpi' ? /*#__PURE__*/React.createElement(React.Fragment, null, bar('56%', 32), bar('38%', 12)) : /*#__PURE__*/React.createElement(React.Fragment, null, bar('100%', Math.max((minHeight || 200) - 80, 64)), bar('72%', 12), bar('44%', 12)));else if (state === 'empty') body = message('empty', emptyTitle || WIDGET_COPY.empty[0], emptyDescription || WIDGET_COPY.empty[1], emptyAction);else if (state === 'error') body = message('error', WIDGET_COPY.error[0], errorMessage || WIDGET_COPY.error[1], onRetry && /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: onRetry,
+    style: {
+      font: 'inherit',
+      fontSize: 13,
+      fontWeight: 600,
+      height: 34,
+      padding: '0 var(--space-3)',
+      borderRadius: 'var(--radius-sm)',
+      border: '1px solid var(--color-border-strong)',
+      background: 'var(--color-bg-elevated)',
+      color: 'var(--color-fg-primary)',
+      cursor: 'pointer'
+    }
+  }, "다시 시도"));else if (state === 'forbidden') body = message('forbidden', WIDGET_COPY.forbidden[0], forbiddenMessage || WIDGET_COPY.forbidden[1]);
+  return /*#__PURE__*/React.createElement("section", {
+    className: "dex-widget",
+    "data-size": size,
+    "data-state": state,
+    "aria-labelledby": titleId,
+    "aria-busy": state === 'loading' ? 'true' : undefined,
+    style: {
+      background: 'var(--color-bg-elevated)',
+      border: '1px solid var(--card-border)',
+      borderRadius: 'var(--card-radius)',
+      boxShadow: 'var(--card-shadow)',
+      fontFamily: 'var(--font-sans)',
+      display: 'flex',
+      flexDirection: 'column',
+      minWidth: 0,
+      minHeight,
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement("header", {
+    style: {
+      display: 'flex',
+      alignItems: 'flex-start',
+      gap: 'var(--space-3)',
+      padding: pad,
+      paddingBottom: 0
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: 1,
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement("h3", {
+    id: titleId,
+    style: {
+      margin: 0,
+      fontSize: 14,
+      fontWeight: 700,
+      lineHeight: 1.4,
+      color: 'var(--color-fg-primary)',
+      wordBreak: 'keep-all'
+    }
+  }, title), subtitle && /*#__PURE__*/React.createElement("div", {
+    style: {
+      fontSize: 12,
+      lineHeight: 1.5,
+      color: 'var(--color-fg-tertiary)'
+    }
+  }, subtitle)), actions && state !== 'forbidden' && /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: 'flex',
+      gap: 'var(--space-2)',
+      flexShrink: 0
+    }
+  }, actions)), /*#__PURE__*/React.createElement("div", {
+    style: {
+      padding: pad,
+      paddingTop: 'var(--space-4)',
+      flex: 1,
+      minWidth: 0
+    }
+  }, body), (footer || updatedAt) && state === 'ready' && /*#__PURE__*/React.createElement("footer", {
+    style: {
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 'var(--space-3)',
+      padding: 'var(--space-3) ' + pad,
+      borderTop: '1px solid var(--color-border-default)',
+      fontSize: 12,
+      color: 'var(--color-fg-tertiary)'
+    }
+  }, /*#__PURE__*/React.createElement("span", null, footer), updatedAt && /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontVariantNumeric: 'tabular-nums'
+    }
+  }, "기준 ", updatedAt)));
+}
+Object.assign(__ds_scope, { Widget });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/widget/Widget.jsx", error: String((e && e.message) || e) }); }
+
+// components/dashboardgrid/DashboardGrid.jsx
+try { (() => {
+'use client';
+
+/* global React */
+function DashboardGrid({
+  density = 'default',
+  children,
+  style
+}) {
+  return /*#__PURE__*/React.createElement("div", {
+    className: "dex-dash",
+    style: {
+      containerType: 'inline-size',
+      ...style
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "dex-dash-grid",
+    "data-density": density
+  }, children));
+}
+Object.assign(__ds_scope, { DashboardGrid });
+})(); } catch (e) { __ds_ns.__errors.push({ path: "components/dashboardgrid/DashboardGrid.jsx", error: String((e && e.message) || e) }); }
+
 __ds_ns.Accordion = __ds_scope.Accordion;
 
 __ds_ns.Alert = __ds_scope.Alert;
@@ -6946,7 +7406,13 @@ __ds_ns.VisualPicker = __ds_scope.VisualPicker;
 
 __ds_ns.WelcomeMat = __ds_scope.WelcomeMat;
 
+__ds_ns.LineChart = __ds_scope.LineChart;
 
-export const { Accordion, Alert, AppShell, Avatar, AvatarGroup, Badge, BarChart, Breadcrumb, Button, ButtonGroup, Calendar, Card, Checkbox, Chip, Combobox, Container, DatePicker, Donut, Drawer, Dropdown, DuelingPicklist, EmptyState, FileUpload, FileViewer, FormField, Gantt, Grid, Icon, IconButton, ImageViewer, Input, Loader, Menu, Modal, NotificationPanel, NumberField, OrgChart, PageHeader, Pagination, Path, Progress, ProgressRing, Radio, RelationMap, Search, Select, Skeleton, Slider, SplitButton, Stack, StatCard, Steps, Table, Tabs, Textarea, Timeline, Toast, Toggle, Tooltip, Tree, VerticalNav, VisualPicker, WelcomeMat } = __ds_ns;
+__ds_ns.Widget = __ds_scope.Widget;
+
+__ds_ns.DashboardGrid = __ds_scope.DashboardGrid;
+
+
+export const { Accordion, Alert, AppShell, Avatar, AvatarGroup, Badge, BarChart, Breadcrumb, Button, ButtonGroup, Calendar, Card, Checkbox, Chip, Combobox, Container, DashboardGrid, DatePicker, Donut, Drawer, Dropdown, DuelingPicklist, EmptyState, FileUpload, FileViewer, FormField, Gantt, Grid, Icon, IconButton, ImageViewer, Input, LineChart, Loader, Menu, Modal, NotificationPanel, NumberField, OrgChart, PageHeader, Pagination, Path, Progress, ProgressRing, Radio, RelationMap, Search, Select, Skeleton, Slider, SplitButton, Stack, StatCard, Steps, Table, Tabs, Textarea, Timeline, Toast, Toggle, Tooltip, Tree, VerticalNav, VisualPicker, WelcomeMat, Widget } = __ds_ns;
 export const __errors = __ds_ns.__errors;
 export default __ds_ns;

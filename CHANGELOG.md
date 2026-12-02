@@ -3,6 +3,17 @@
 All notable changes to the DEX Consulting Design System.
 버전 규칙: **major** = 컴포넌트 API·토큰 삭제 등 파괴적 변경 · **minor** = 컴포넌트/템플릿/토큰 추가 · **patch** = 버그·문서 수정.
 
+## [1.4.0] — 2026-12-02
+
+대시보드 고도화: 차트 색 체계 분리, 위젯 컴포넌트.
+
+- **차트 색 토큰 분리 (시각 변경)** — `--chart-1`~`--chart-8`이 브랜드·액센트 램프 참조에서 차트 전용 값으로 바뀌었습니다. 기존 차트의 색이 달라집니다.
+  `--chart-neutral`(비교 기간), `--chart-accent`(차트당 강조 1회), `--chart-seq-1`~`7`(순차), `--chart-div-1`~`7`(양방향) 추가.
+- **컴포넌트 3종 추가** — `LineChart`(추이, 마지막 값 강조, 목표선, 비교 기간 점선), `Widget`(대시보드 위젯 컨테이너, 상태 5종), `DashboardGrid`(12컬럼, 컨테이너 폭 기준 재배치).
+- **BarChart · StatCard** — 브랜드 틴트 대신 차트 토큰 사용 (브랜드 램프를 바꾸는 테마에서 차트가 브랜드 색으로 물드는 문제 수정). BarChart `tone`의 purple/teal/orange 색 값이 바뀝니다.
+- **templates/dashboard 재작성** — 하드코딩 색 제거, 토큰·12컬럼·여백 규칙 기준. 글자 크기 12/14/16/24.
+- **문서** — `preview/dashboard-layout.html`(여백·격자 가이드).
+
 ## [1.3.3] — 2026-08-13
 
 회귀 방지 장치 + 엔트리에 섞여 들어간 비(非)컴포넌트 코드 제거.

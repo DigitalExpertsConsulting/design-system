@@ -445,6 +445,27 @@ Every component (existing and future) is defined by, at minimum: **사용 목적
 
 ---
 
+## Chart colors and themes
+
+Added 2026-12-02 (v1.4.0).
+
+- Chart colors are chart-only tokens, separate from the brand ramp, and the same in every theme: `--chart-1` to `--chart-7` for series, `--chart-8` for "Other" only.
+- `--chart-neutral` is for comparison periods and previous-year values. `--chart-accent` marks the one point or bar a chart is about, once per chart.
+- `--chart-seq-1` to `--chart-seq-7` is the sequential scale (light to dark). `--chart-div-1` to `--chart-div-7` is the diverging scale around a neutral midpoint.
+- Light chart colors below 3:1 against the surface are allowed on condition that data labels are shown.
+
+## Dashboard layout and widgets
+
+Added 2026-12-02. The visual guide is `preview/dashboard-layout.html`.
+
+- Build dashboards from `DashboardGrid` and `Widget`. A widget takes a `size` (`kpi` 3 of 12 columns, `small` 4, `medium` 6, `large` 8, `full` 12); never set a width on it.
+- Spacing uses tokens only: page margin `--grid-margin-desktop` (40px) and `--grid-margin-mobile` (16px), between sections `--space-6` (32px), between widgets `--grid-gutter` (24px), inside a widget `--space-5` (24px), title to body `--space-4` (16px), related items `--space-2` (8px), icon to text `--space-1` (4px).
+- Padding inside a widget is never smaller than the gap between widgets.
+- Dashboard text uses four sizes: 12, 14, 16 and 24px. Numbers are right-aligned with tabular figures; the unit and the period go in the widget subtitle.
+- Every widget handles five states through `Widget` `state`: `ready`, `loading`, `empty`, `error`, `forbidden`.
+- Trends use `LineChart`; comparison across items uses `BarChart`. Data labels are on by default, which is what makes light chart colors acceptable.
+- `templates/dashboard/` is the reference page for these rules.
+
 ## Quick start (for designers using this system)
 
 1. Import `colors_and_type.css` at the top of any HTML file.

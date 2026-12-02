@@ -7,80 +7,131 @@
 </head>
 <body>
 <x-dc>
-<!-- @template name="Dashboard" description="앱 대시보드 — 사이드바 · KPI · 차트 자리 · 리스트" -->
+<!-- @template name="Dashboard" description="앱 대시보드: 사이드바, KPI 4종, 추이 차트, 구성 비중, 목록. 12컬럼 격자와 토큰 기준" -->
 <helmet><script src="./ds-base.js"></script></helmet>
-<div style="display:flex;min-height:100vh;background:#F8FAFC;font-family:'Pretendard Variable',Pretendard,-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;">
-  <aside style="width:232px;flex-shrink:0;background:#fff;border-right:1px solid #E4E8EF;display:flex;flex-direction:column;">
-    <div style="padding:20px 20px 16px;border-bottom:1px solid #E4E8EF;"><img src="../../assets/dexconsulting_logo_b.svg" alt="DEX" style="height:20px;"></div>
-    <nav style="padding:12px;display:flex;flex-direction:column;gap:2px;">
-      <a href="#" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;background:#F0F6FF;color:#145AD0;font-size:13px;font-weight:600;text-decoration:none;">대시보드</a>
-      <a href="#" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:#374151;font-size:13px;font-weight:500;text-decoration:none;">프로젝트</a>
-      <a href="#" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:#374151;font-size:13px;font-weight:500;text-decoration:none;">고객 관리</a>
-      <a href="#" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:#374151;font-size:13px;font-weight:500;text-decoration:none;">리포트</a>
-      <a href="#" style="display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:#374151;font-size:13px;font-weight:500;text-decoration:none;">설정</a>
+<!-- 여백 규칙: 페이지 여백 --grid-margin-desktop, 영역 간격 --space-6, 위젯 간격 --grid-gutter, 위젯 안쪽 --space-5, 제목과 본문 --space-4.
+     글자 크기는 12, 14, 16, 24만 사용. 위젯 폭은 data-size(kpi 3칸, small 4칸, medium 6칸, large 8칸, full 12칸)로만 지정. -->
+<div style="display:flex;min-height:100vh;background:var(--color-bg-canvas);font-family:var(--font-sans);color:var(--color-fg-primary);">
+  <aside style="width:232px;flex-shrink:0;background:var(--color-bg-elevated);border-right:1px solid var(--color-border-default);display:flex;flex-direction:column;">
+    <div style="padding:var(--space-5) var(--space-5) var(--space-4);border-bottom:1px solid var(--color-border-default);"><img src="../../assets/dexconsulting_logo_b.svg" alt="DEX" style="height:20px;"></div>
+    <nav aria-label="주 메뉴" style="padding:var(--space-3);display:flex;flex-direction:column;gap:var(--space-1);">
+      <a href="#" aria-current="page" style="display:flex;align-items:center;padding:var(--space-2) var(--space-3);border-radius:var(--radius-xs);font-size:14px;font-weight:600;text-decoration:none;background:var(--color-bg-selected);color:var(--color-fg-selected);">대시보드</a>
+      <a href="#" style="display:flex;align-items:center;padding:var(--space-2) var(--space-3);border-radius:var(--radius-xs);font-size:14px;font-weight:500;text-decoration:none;color:var(--color-fg-secondary);">프로젝트</a>
+      <a href="#" style="display:flex;align-items:center;padding:var(--space-2) var(--space-3);border-radius:var(--radius-xs);font-size:14px;font-weight:500;text-decoration:none;color:var(--color-fg-secondary);">고객 관리</a>
+      <a href="#" style="display:flex;align-items:center;padding:var(--space-2) var(--space-3);border-radius:var(--radius-xs);font-size:14px;font-weight:500;text-decoration:none;color:var(--color-fg-secondary);">리포트</a>
+      <a href="#" style="display:flex;align-items:center;padding:var(--space-2) var(--space-3);border-radius:var(--radius-xs);font-size:14px;font-weight:500;text-decoration:none;color:var(--color-fg-secondary);">설정</a>
     </nav>
   </aside>
   <div style="flex:1;min-width:0;display:flex;flex-direction:column;">
-    <header style="height:60px;background:#fff;border-bottom:1px solid #E4E8EF;display:flex;align-items:center;gap:14px;padding:0 24px;">
-      <span style="font-size:15px;font-weight:700;color:#111827;flex:1;">대시보드</span>
-      <button style="background:#fff;color:#374151;border:1px solid #D1D6DE;padding:7px 14px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">내보내기</button>
-      <button style="background:#1F6FEB;color:#fff;border:0;padding:8px 16px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">+ 새 항목</button>
+    <header style="min-height:64px;background:var(--color-bg-elevated);border-bottom:1px solid var(--color-border-default);display:flex;align-items:center;gap:var(--space-3);padding:0 var(--grid-margin-desktop);">
+      <h1 style="margin:0;font-size:16px;font-weight:700;">대시보드</h1>
+      <span style="padding:2px var(--space-2);border-radius:var(--radius-pill);border:1px solid var(--color-border-strong);font-size:12px;font-weight:600;color:var(--color-fg-secondary);">예시 데이터</span>
+      <span style="flex:1;"></span>
+      <span style="font-size:12px;color:var(--color-fg-tertiary);font-variant-numeric:tabular-nums;">기준 2026-06-30 09:00</span>
+      <button type="button" style="height:36px;padding:0 var(--space-3);border-radius:var(--radius-sm);border:1px solid var(--color-border-strong);background:var(--color-bg-elevated);color:var(--color-fg-primary);font:inherit;font-size:14px;font-weight:600;cursor:pointer;">2026년 상반기</button>
+      <button type="button" style="height:36px;padding:0 var(--space-4);border-radius:var(--radius-sm);border:0;background:var(--btn-primary-bg);color:var(--btn-primary-fg);font:inherit;font-size:14px;font-weight:600;cursor:pointer;">내보내기</button>
     </header>
-    <main style="padding:24px;display:flex;flex-direction:column;gap:20px;">
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;">
-        <div style="background:#fff;border:1px solid #E4E8EF;border-radius:14px;padding:20px;box-shadow:0 2px 8px rgba(16,63,145,0.06);">
-          <div style="font-size:12px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.06em;">진행 중</div>
-          <div style="font-size:32px;font-weight:700;color:#111827;margin-top:8px;font-variant-numeric:tabular-nums;">24</div>
-          <div style="font-size:12px;font-weight:600;color:#0E9355;margin-top:4px;">▲ +3 이번 분기</div>
-        </div>
-        <div style="background:#fff;border:1px solid #E4E8EF;border-radius:14px;padding:20px;box-shadow:0 2px 8px rgba(16,63,145,0.06);">
-          <div style="font-size:12px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.06em;">완료</div>
-          <div style="font-size:32px;font-weight:700;color:#111827;margin-top:8px;font-variant-numeric:tabular-nums;">142</div>
-          <div style="font-size:12px;font-weight:600;color:#0E9355;margin-top:4px;">▲ +12 이번 분기</div>
-        </div>
-        <div style="background:#fff;border:1px solid #E4E8EF;border-radius:14px;padding:20px;box-shadow:0 2px 8px rgba(16,63,145,0.06);">
-          <div style="font-size:12px;font-weight:600;color:#6B7280;text-transform:uppercase;letter-spacing:0.06em;">지연 위험</div>
-          <div style="font-size:32px;font-weight:700;color:#D92D20;margin-top:8px;font-variant-numeric:tabular-nums;">2</div>
-          <div style="font-size:12px;font-weight:600;color:#6B7280;margin-top:4px;">확인 필요</div>
-        </div>
+    <main style="padding:var(--space-6) var(--grid-margin-desktop);display:flex;flex-direction:column;gap:var(--space-6);container-type:inline-size;">
+      <div class="dex-dash-grid">
+        <section data-size="kpi" style="background:var(--color-bg-elevated);border:1px solid var(--card-border);border-radius:var(--card-radius);box-shadow:var(--card-shadow);display:flex;flex-direction:column;min-width:0;padding:var(--space-5);">
+          <div style="font-size:12px;font-weight:600;color:var(--color-fg-secondary);">진행 프로젝트</div>
+          <div style="margin-top:var(--space-2);font-size:24px;font-weight:700;line-height:1.3;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;">24<span style="margin-left:var(--space-1);font-size:14px;font-weight:600;color:var(--color-fg-secondary);">건</span></div>
+          <div style="margin-top:var(--space-1);font-size:12px;font-weight:600;color:var(--success-700);font-variant-numeric:tabular-nums;">전 분기 대비 +3건</div>
+        </section>
+        <section data-size="kpi" style="background:var(--color-bg-elevated);border:1px solid var(--card-border);border-radius:var(--card-radius);box-shadow:var(--card-shadow);display:flex;flex-direction:column;min-width:0;padding:var(--space-5);">
+          <div style="font-size:12px;font-weight:600;color:var(--color-fg-secondary);">상반기 매출</div>
+          <div style="margin-top:var(--space-2);font-size:24px;font-weight:700;line-height:1.3;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;">111<span style="margin-left:var(--space-1);font-size:14px;font-weight:600;color:var(--color-fg-secondary);">억 원</span></div>
+          <div style="margin-top:var(--space-1);font-size:12px;font-weight:600;color:var(--success-700);font-variant-numeric:tabular-nums;">전년 동기 대비 +24.7%</div>
+        </section>
+        <section data-size="kpi" style="background:var(--color-bg-elevated);border:1px solid var(--card-border);border-radius:var(--card-radius);box-shadow:var(--card-shadow);display:flex;flex-direction:column;min-width:0;padding:var(--space-5);">
+          <div style="font-size:12px;font-weight:600;color:var(--color-fg-secondary);">지연 프로젝트</div>
+          <div style="margin-top:var(--space-2);font-size:24px;font-weight:700;line-height:1.3;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;">2<span style="margin-left:var(--space-1);font-size:14px;font-weight:600;color:var(--color-fg-secondary);">건</span></div>
+          <div style="margin-top:var(--space-1);font-size:12px;font-weight:600;color:var(--warning-700);font-variant-numeric:tabular-nums;">전 분기 대비 +1건</div>
+        </section>
+        <section data-size="kpi" style="background:var(--color-bg-elevated);border:1px solid var(--card-border);border-radius:var(--card-radius);box-shadow:var(--card-shadow);display:flex;flex-direction:column;min-width:0;padding:var(--space-5);">
+          <div style="font-size:12px;font-weight:600;color:var(--color-fg-secondary);">고객 만족도</div>
+          <div style="margin-top:var(--space-2);font-size:24px;font-weight:700;line-height:1.3;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;">4.6<span style="margin-left:var(--space-1);font-size:14px;font-weight:600;color:var(--color-fg-secondary);">점</span></div>
+          <div style="margin-top:var(--space-1);font-size:12px;font-weight:600;color:var(--success-700);font-variant-numeric:tabular-nums;">5점 만점, 전 분기 대비 +0.2점</div>
+        </section>
       </div>
       <sc-if value="{{ showChart }}" hint-placeholder-val="{{ true }}">
-        <div style="background:#fff;border:1px solid #E4E8EF;border-radius:14px;padding:24px;box-shadow:0 2px 8px rgba(16,63,145,0.06);">
-          <div style="display:flex;align-items:baseline;gap:10px;"><span style="font-size:15px;font-weight:700;color:#111827;">월별 매출 추이</span><span style="font-size:12px;color:#6B7280;">단위: 억</span></div>
-          <div style="position:relative;height:150px;margin-top:24px;">
-            <svg viewBox="0 0 600 150" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;">
-              <polygon points="50,90 150,70 250,75 350,50 450,40 550,20 550,150 50,150" fill="#DCEAFE" opacity="0.55"></polygon>
-              <polyline points="50,90 150,70 250,75 350,50 450,40 550,20" fill="none" stroke="#1F6FEB" stroke-width="2.5"></polyline>
-            </svg>
-            <span style="position:absolute;left:8.33%;bottom:40%;transform:translate(-50%,50%);width:9px;height:9px;border-radius:999px;background:#fff;border:2.5px solid #1F6FEB;box-sizing:border-box;"></span><span style="position:absolute;left:8.33%;bottom:calc(40% + 12px);transform:translateX(-50%);font-size:10px;font-weight:600;color:#145AD0;font-variant-numeric:tabular-nums;">12</span>
-            <span style="position:absolute;left:25%;bottom:53.3%;transform:translate(-50%,50%);width:9px;height:9px;border-radius:999px;background:#fff;border:2.5px solid #1F6FEB;box-sizing:border-box;"></span><span style="position:absolute;left:25%;bottom:calc(53.3% + 12px);transform:translateX(-50%);font-size:10px;font-weight:600;color:#145AD0;font-variant-numeric:tabular-nums;">16</span>
-            <span style="position:absolute;left:41.67%;bottom:50%;transform:translate(-50%,50%);width:9px;height:9px;border-radius:999px;background:#fff;border:2.5px solid #1F6FEB;box-sizing:border-box;"></span><span style="position:absolute;left:41.67%;bottom:calc(50% + 12px);transform:translateX(-50%);font-size:10px;font-weight:600;color:#145AD0;font-variant-numeric:tabular-nums;">15</span>
-            <span style="position:absolute;left:58.33%;bottom:66.7%;transform:translate(-50%,50%);width:9px;height:9px;border-radius:999px;background:#fff;border:2.5px solid #1F6FEB;box-sizing:border-box;"></span><span style="position:absolute;left:58.33%;bottom:calc(66.7% + 12px);transform:translateX(-50%);font-size:10px;font-weight:600;color:#145AD0;font-variant-numeric:tabular-nums;">20</span>
-            <span style="position:absolute;left:75%;bottom:73.3%;transform:translate(-50%,50%);width:9px;height:9px;border-radius:999px;background:#fff;border:2.5px solid #1F6FEB;box-sizing:border-box;"></span><span style="position:absolute;left:75%;bottom:calc(73.3% + 12px);transform:translateX(-50%);font-size:10px;font-weight:600;color:#145AD0;font-variant-numeric:tabular-nums;">22</span>
-            <span style="position:absolute;left:91.67%;bottom:86.7%;transform:translate(-50%,50%);width:11px;height:11px;border-radius:999px;background:#1F6FEB;border:2.5px solid #1F6FEB;box-sizing:border-box;"></span><span style="position:absolute;left:91.67%;bottom:calc(86.7% + 13px);transform:translateX(-50%);font-size:11px;font-weight:700;color:#111827;font-variant-numeric:tabular-nums;">26</span>
+      <div class="dex-dash-grid">
+        <section data-size="large" style="background:var(--color-bg-elevated);border:1px solid var(--card-border);border-radius:var(--card-radius);box-shadow:var(--card-shadow);display:flex;flex-direction:column;min-width:0;">
+          <header style="padding:var(--space-5) var(--space-5) 0;"><h3 style="margin:0;font-size:14px;font-weight:700;line-height:1.4;color:var(--color-fg-primary);">월별 매출 추이</h3><div style="font-size:12px;line-height:1.5;color:var(--color-fg-tertiary);">단위 억 원, 2026년 상반기, 점선은 월 목표 24억 원</div></header>
+          <div style="padding:var(--space-4) var(--space-5) var(--space-5);">
+          <div role="img" aria-label="월별 매출 추이. 1월 12억 원에서 6월 26억 원으로 증가, 6월에 월 목표 24억 원 달성" style="position:relative;height:200px;">
+            <span style="position:absolute;left:0;right:0;bottom:0.0%;border-top:1px solid var(--color-border-default);"></span>
+            <span style="position:absolute;left:0;right:0;bottom:33.3%;border-top:1px solid var(--color-border-default);"></span>
+            <span style="position:absolute;left:0;right:0;bottom:66.7%;border-top:1px solid var(--color-border-default);"></span>
+            <span style="position:absolute;left:0;right:0;bottom:100.0%;border-top:1px solid var(--color-border-default);"></span>
+            <span style="position:absolute;left:0;right:0;bottom:80%;border-top:1px dashed var(--color-fg-primary);"></span>
+            <svg viewBox="0 0 600 160" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible;"><polyline points="50.0,96.0 150.0,74.7 250.0,80.0 350.0,53.3 450.0,42.7 550.0,21.3" fill="none" stroke="var(--chart-1)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polyline></svg>
+            <span style="position:absolute;left:8.33%;bottom:40.0%;transform:translate(-50%,50%);width:8px;height:8px;border-radius:var(--radius-pill);background:var(--chart-1);border:2px solid var(--color-bg-elevated);box-sizing:border-box;"></span><span style="position:absolute;left:8.33%;bottom:calc(40.0% + 10px);transform:translateX(-50%);font-size:12px;font-weight:600;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;">12</span>
+            <span style="position:absolute;left:25.00%;bottom:53.3%;transform:translate(-50%,50%);width:8px;height:8px;border-radius:var(--radius-pill);background:var(--chart-1);border:2px solid var(--color-bg-elevated);box-sizing:border-box;"></span><span style="position:absolute;left:25.00%;bottom:calc(53.3% + 10px);transform:translateX(-50%);font-size:12px;font-weight:600;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;">16</span>
+            <span style="position:absolute;left:41.67%;bottom:50.0%;transform:translate(-50%,50%);width:8px;height:8px;border-radius:var(--radius-pill);background:var(--chart-1);border:2px solid var(--color-bg-elevated);box-sizing:border-box;"></span><span style="position:absolute;left:41.67%;bottom:calc(50.0% + 10px);transform:translateX(-50%);font-size:12px;font-weight:600;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;">15</span>
+            <span style="position:absolute;left:58.33%;bottom:66.7%;transform:translate(-50%,50%);width:8px;height:8px;border-radius:var(--radius-pill);background:var(--chart-1);border:2px solid var(--color-bg-elevated);box-sizing:border-box;"></span><span style="position:absolute;left:58.33%;bottom:calc(66.7% + 10px);transform:translateX(-50%);font-size:12px;font-weight:600;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;">20</span>
+            <span style="position:absolute;left:75.00%;bottom:73.3%;transform:translate(-50%,50%);width:8px;height:8px;border-radius:var(--radius-pill);background:var(--chart-1);border:2px solid var(--color-bg-elevated);box-sizing:border-box;"></span><span style="position:absolute;left:75.00%;bottom:calc(73.3% + 10px);transform:translateX(-50%);font-size:12px;font-weight:600;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;">22</span>
+            <span style="position:absolute;left:91.67%;bottom:86.7%;transform:translate(-50%,50%);width:12px;height:12px;border-radius:var(--radius-pill);background:var(--chart-accent);border:2px solid var(--color-bg-elevated);box-sizing:border-box;"></span><span style="position:absolute;left:91.67%;bottom:calc(86.7% + 10px);transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;">26억</span>
           </div>
-          <div style="display:flex;gap:8px;margin-top:8px;font-size:11px;color:#9CA3AF;text-align:center;">
+          <div style="display:flex;margin-top:var(--space-2);font-size:12px;color:var(--color-fg-tertiary);text-align:center;">
             <span style="flex:1;">1월</span><span style="flex:1;">2월</span><span style="flex:1;">3월</span><span style="flex:1;">4월</span><span style="flex:1;">5월</span><span style="flex:1;">6월</span>
           </div>
-        </div>
+          </div>
+        </section>
+        <section data-size="small" style="background:var(--color-bg-elevated);border:1px solid var(--card-border);border-radius:var(--card-radius);box-shadow:var(--card-shadow);display:flex;flex-direction:column;min-width:0;">
+          <header style="padding:var(--space-5) var(--space-5) 0;"><h3 style="margin:0;font-size:14px;font-weight:700;line-height:1.4;color:var(--color-fg-primary);">영역별 매출 비중</h3><div style="font-size:12px;line-height:1.5;color:var(--color-fg-tertiary);">단위 %, 2026년 상반기</div></header>
+          <div style="padding:var(--space-4) var(--space-5) var(--space-5);display:flex;flex-direction:column;gap:var(--space-3);">
+            <div style="display:grid;grid-template-columns:56px 1fr 40px;align-items:center;gap:var(--space-2);font-size:12px;">
+              <span style="color:var(--color-fg-secondary);">컨설팅</span>
+              <span style="height:16px;border-radius:var(--radius-xs);background:var(--color-bg-muted);"><span style="display:block;height:100%;width:100%;border-radius:var(--radius-xs);background:var(--chart-1);"></span></span>
+              <span style="text-align:right;font-weight:600;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;">42%</span>
+            </div>
+            <div style="display:grid;grid-template-columns:56px 1fr 40px;align-items:center;gap:var(--space-2);font-size:12px;">
+              <span style="color:var(--color-fg-secondary);">구축</span>
+              <span style="height:16px;border-radius:var(--radius-xs);background:var(--color-bg-muted);"><span style="display:block;height:100%;width:74%;border-radius:var(--radius-xs);background:var(--chart-neutral);"></span></span>
+              <span style="text-align:right;font-weight:600;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;">31%</span>
+            </div>
+            <div style="display:grid;grid-template-columns:56px 1fr 40px;align-items:center;gap:var(--space-2);font-size:12px;">
+              <span style="color:var(--color-fg-secondary);">운영</span>
+              <span style="height:16px;border-radius:var(--radius-xs);background:var(--color-bg-muted);"><span style="display:block;height:100%;width:43%;border-radius:var(--radius-xs);background:var(--chart-neutral);"></span></span>
+              <span style="text-align:right;font-weight:600;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;">18%</span>
+            </div>
+            <div style="display:grid;grid-template-columns:56px 1fr 40px;align-items:center;gap:var(--space-2);font-size:12px;">
+              <span style="color:var(--color-fg-secondary);">교육</span>
+              <span style="height:16px;border-radius:var(--radius-xs);background:var(--color-bg-muted);"><span style="display:block;height:100%;width:21%;border-radius:var(--radius-xs);background:var(--chart-neutral);"></span></span>
+              <span style="text-align:right;font-weight:600;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;">9%</span>
+            </div>
+          </div>
+        </section>
+      </div>
       </sc-if>
-      <div style="background:#fff;border:1px solid #E4E8EF;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(16,63,145,0.06);">
-        <div style="padding:16px 20px;border-bottom:1px solid #E4E8EF;font-size:15px;font-weight:700;color:#111827;">최근 항목</div>
-        <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #F1F4F8;">
-          <span style="flex:1;font-size:14px;font-weight:600;color:#111827;">Power Platform 거버넌스</span>
-          <span style="background:#D9F6E7;color:#0E9355;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;">정상</span>
-          <span style="font-size:13px;color:#6B7280;font-variant-numeric:tabular-nums;">82%</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid #F1F4F8;">
-          <span style="flex:1;font-size:14px;font-weight:600;color:#111827;">DIAGPT 구축</span>
-          <span style="background:#FEF0C7;color:#B95E04;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;">지연</span>
-          <span style="font-size:13px;color:#6B7280;font-variant-numeric:tabular-nums;">45%</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;">
-          <span style="flex:1;font-size:14px;font-weight:600;color:#111827;">Copilot Studio PoC</span>
-          <span style="background:#DCEAFE;color:#145AD0;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;">착수</span>
-          <span style="font-size:13px;color:#6B7280;font-variant-numeric:tabular-nums;">12%</span>
-        </div>
+      <div class="dex-dash-grid">
+        <section data-size="full" style="background:var(--color-bg-elevated);border:1px solid var(--card-border);border-radius:var(--card-radius);box-shadow:var(--card-shadow);display:flex;flex-direction:column;min-width:0;overflow:hidden;">
+          <header style="padding:var(--space-5) var(--space-5) 0;"><h3 style="margin:0;font-size:14px;font-weight:700;line-height:1.4;color:var(--color-fg-primary);">최근 프로젝트</h3><div style="font-size:12px;line-height:1.5;color:var(--color-fg-tertiary);">진행률과 종료 예정일</div></header>
+          <table style="width:100%;margin-top:var(--space-4);border-collapse:collapse;">
+            <thead><tr><th scope="col" style="padding:var(--space-2) var(--space-5);text-align:left;font-size:12px;font-weight:600;color:var(--color-fg-tertiary);border-bottom:1px solid var(--color-border-default);">프로젝트</th><th scope="col" style="padding:var(--space-2) var(--space-5);text-align:left;font-size:12px;font-weight:600;color:var(--color-fg-tertiary);border-bottom:1px solid var(--color-border-default);">상태</th><th scope="col" style="padding:var(--space-2) var(--space-5);text-align:right;font-size:12px;font-weight:600;color:var(--color-fg-tertiary);border-bottom:1px solid var(--color-border-default);">진행률</th><th scope="col" style="padding:var(--space-2) var(--space-5);text-align:right;font-size:12px;font-weight:600;color:var(--color-fg-tertiary);border-bottom:1px solid var(--color-border-default);">종료 예정일</th></tr></thead>
+            <tbody>
+              <tr>
+                <td style="padding:var(--space-3) var(--space-5);font-size:14px;font-weight:600;color:var(--color-fg-primary);border-bottom:1px solid var(--color-border-default);">Power Platform 거버넌스</td>
+                <td style="padding:var(--space-3) var(--space-5);border-bottom:1px solid var(--color-border-default);"><span style="display:inline-block;padding:2px var(--space-2);border-radius:var(--radius-pill);font-size:12px;font-weight:600;background:var(--success-100);color:var(--success-700);">정상</span></td>
+                <td style="padding:var(--space-3) var(--space-5);text-align:right;font-size:14px;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--color-border-default);">82%</td>
+                <td style="padding:var(--space-3) var(--space-5);text-align:right;font-size:14px;color:var(--color-fg-secondary);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--color-border-default);">2026-06-30</td>
+              </tr>
+              <tr>
+                <td style="padding:var(--space-3) var(--space-5);font-size:14px;font-weight:600;color:var(--color-fg-primary);border-bottom:1px solid var(--color-border-default);">DIA GPT 구축</td>
+                <td style="padding:var(--space-3) var(--space-5);border-bottom:1px solid var(--color-border-default);"><span style="display:inline-block;padding:2px var(--space-2);border-radius:var(--radius-pill);font-size:12px;font-weight:600;background:var(--warning-100);color:var(--warning-700);">지연</span></td>
+                <td style="padding:var(--space-3) var(--space-5);text-align:right;font-size:14px;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--color-border-default);">45%</td>
+                <td style="padding:var(--space-3) var(--space-5);text-align:right;font-size:14px;color:var(--color-fg-secondary);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--color-border-default);">2026-07-15</td>
+              </tr>
+              <tr>
+                <td style="padding:var(--space-3) var(--space-5);font-size:14px;font-weight:600;color:var(--color-fg-primary);">Copilot Studio PoC</td>
+                <td style="padding:var(--space-3) var(--space-5);"><span style="display:inline-block;padding:2px var(--space-2);border-radius:var(--radius-pill);font-size:12px;font-weight:600;background:var(--info-100);color:var(--info-600);">착수</span></td>
+                <td style="padding:var(--space-3) var(--space-5);text-align:right;font-size:14px;color:var(--color-fg-primary);font-variant-numeric:tabular-nums;">12%</td>
+                <td style="padding:var(--space-3) var(--space-5);text-align:right;font-size:14px;color:var(--color-fg-secondary);font-variant-numeric:tabular-nums;">2026-08-29</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
       </div>
     </main>
   </div>

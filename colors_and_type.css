@@ -255,15 +255,32 @@
      ACCESSIBILITY
      ====================================================================== */
   --focus-ring-color: var(--brand-500);
-  /* Chart color sequence — use in order for series */
-  --chart-1: var(--brand-600);
-  --chart-2: var(--purple-600);
-  --chart-3: var(--teal-600);
-  --chart-4: var(--orange-600);
-  --chart-5: var(--pink-600);
-  --chart-6: var(--success-600);
-  --chart-7: var(--sky-600);
-  --chart-8: var(--indigo-600);
+  /* Chart colors. Series 1 to 7 are chart-only hues, separate from the brand ramp, and the same in every theme.
+     chart-8 is for "Other" only. chart-neutral is for comparison periods. chart-accent marks one point per chart. */
+  --chart-1: #5786D1;
+  --chart-2: #9BC1FD;
+  --chart-3: #16509C;
+  --chart-4: #4A91A8;
+  --chart-5: #8177D5;
+  --chart-6: #4D986A;
+  --chart-7: #BF5F9E;
+  --chart-8: var(--neutral-400);
+  --chart-neutral: #C5CAD3;
+  --chart-accent: var(--orange-600);
+  --chart-seq-1: #DBE9FF;
+  --chart-seq-2: #BCD6FE;
+  --chart-seq-3: #94B9F4;
+  --chart-seq-4: #6E9CE5;
+  --chart-seq-5: #5180CA;
+  --chart-seq-6: #3562A9;
+  --chart-seq-7: #19407D;
+  --chart-div-1: #9C4700;
+  --chart-div-2: #D77E49;
+  --chart-div-3: #F4C1A5;
+  --chart-div-4: #F1F4F8;
+  --chart-div-5: #B3CFFC;
+  --chart-div-6: #6698E8;
+  --chart-div-7: #2860B7;
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
   --hit-target-min: 44px;
@@ -454,4 +471,30 @@ a:hover { color: var(--brand-700); }
   --color-bg-elevated: #16203A;
   --color-border-default: #26324A;
   --color-border-strong: #35435F;
+  --chart-1: #6898E5;
+  --chart-2: #B7D3FF;
+  --chart-3: #356EBD;
+  --chart-4: #69B0C8;
+  --chart-5: #9990F0;
+  --chart-6: #6DB888;
+  --chart-7: #E17EBE;
+  --chart-neutral: var(--neutral-600);
+}
+
+/* ==========================================================================
+   DASHBOARD GRID — 12 columns. Re-flow follows the width of the grid
+   (container), not the window. Used by DashboardGrid and templates/dashboard.
+   ========================================================================== */
+.dex-dash { container-type: inline-size; }
+.dex-dash-grid { display: grid; grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); gap: var(--grid-gutter); align-items: stretch; }
+.dex-dash-grid[data-density="compact"] { gap: var(--space-4); }
+.dex-dash-grid > * { grid-column: span 12; min-width: 0; }
+@container (min-width: 700px) {
+  .dex-dash-grid > [data-size="kpi"], .dex-dash-grid > [data-size="small"] { grid-column: span 6; }
+}
+@container (min-width: 1100px) {
+  .dex-dash-grid > [data-size="kpi"] { grid-column: span 3; }
+  .dex-dash-grid > [data-size="small"] { grid-column: span 4; }
+  .dex-dash-grid > [data-size="medium"] { grid-column: span 6; }
+  .dex-dash-grid > [data-size="large"] { grid-column: span 8; }
 }
