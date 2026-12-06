@@ -16,6 +16,7 @@ All notable changes to the DEX Consulting Design System.
 - **BarChart · StatCard** — 브랜드 틴트 대신 차트 토큰 사용 (브랜드 램프를 바꾸는 테마에서 차트가 브랜드 색으로 물드는 문제 수정). BarChart `tone`의 purple/teal/orange 색 값이 바뀝니다.
 - **Gantt** — 이름 있는 `tone`(purple·teal·orange·pink·success)은 차트 순번 대신 해당 색 램프를 직접 참조합니다. 이 톤들의 색은 이전과 같습니다.
 - **가이드 갱신** — `preview/colors-chart.html`을 새 차트 토큰 기준으로 재작성, `SKILL.md`에 차트 색 규칙 추가, README에 고객사 테마 작성 규칙 추가.
+- **도구** — `scripts/build-bundle.js`(소스에서 번들 재생성, CI에서 일치 검사), `scripts/import-from-design.js`(디자인 워크스페이스 변경 가져오기, 저장소에서 고친 결함은 덮어쓰지 않음). 사용법은 CONTRIBUTING.md.
 - **templates/dashboard 재작성** — 하드코딩 색 제거, 토큰·12컬럼·여백 규칙 기준. 글자 크기 12/14/16/24.
 - **문서** — `preview/dashboard-layout.html`(여백·격자 가이드).
 
