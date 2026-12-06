@@ -15,8 +15,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: react 설치 (peer dependency, 검사 전용)
-        run: npm install --no-save react react-dom
+      - name: react, Babel 설치 (검사 전용, Babel 버전은 번들 출력 재현을 위해 고정)
+        run: npm install --no-save react react-dom @babel/core@7.26.0 @babel/preset-react@7.26.3
+      - name: 번들이 컴포넌트 소스와 동기화되어 있는지 확인
+        run: node scripts/build-bundle.js --check
       - name: 엔트리가 번들과 동기화되어 있는지 확인
         run: |
           node scripts/build-entries.js

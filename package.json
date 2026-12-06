@@ -52,8 +52,13 @@
     "tailwind.preset.cjs"
   ],
   "scripts": {
-    "build": "node scripts/build-entries.js",
-    "check": "node scripts/check-contracts.mjs"
+    "build": "node scripts/build-bundle.js && node scripts/build-entries.js",
+    "check": "node scripts/build-bundle.js --check && node scripts/check-contracts.mjs",
+    "import:design": "node scripts/import-from-design.js"
+  },
+  "devDependencies": {
+    "@babel/core": "7.26.0",
+    "@babel/preset-react": "7.26.3"
   },
   "peerDependencies": {
     "react": ">=17"

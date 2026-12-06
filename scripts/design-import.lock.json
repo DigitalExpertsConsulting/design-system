@@ -1,0 +1,602 @@
+{
+ "components/accordion/Accordion.d.ts": {
+  "design": "93ff81d0c694eb4e",
+  "repo": "93ff81d0c694eb4e"
+ },
+ "components/accordion/Accordion.jsx": {
+  "design": "37ef223c5daea986",
+  "repo": "37ef223c5daea986"
+ },
+ "components/alert/Alert.d.ts": {
+  "design": "b3ab6ce187e8fc03",
+  "repo": "b3ab6ce187e8fc03"
+ },
+ "components/alert/Alert.jsx": {
+  "design": "0cdb2bad922137f8",
+  "repo": "0cdb2bad922137f8"
+ },
+ "components/appshell/AppShell.d.ts": {
+  "design": "54540b25f75cb31f",
+  "repo": "528b83ff18467045"
+ },
+ "components/appshell/AppShell.jsx": {
+  "design": "8a261831a563ef85",
+  "repo": "b78591aa8510b4d0"
+ },
+ "components/avatar/Avatar.d.ts": {
+  "design": "e190a212f839535b",
+  "repo": "e190a212f839535b"
+ },
+ "components/avatar/Avatar.jsx": {
+  "design": "654433f41fb38160",
+  "repo": "654433f41fb38160"
+ },
+ "components/avatargroup/AvatarGroup.d.ts": {
+  "design": "ae97e296c9367c4a",
+  "repo": "ae97e296c9367c4a"
+ },
+ "components/avatargroup/AvatarGroup.jsx": {
+  "design": "3f2ff840ffe96109",
+  "repo": "3f2ff840ffe96109"
+ },
+ "components/badge/Badge.d.ts": {
+  "design": "df2ca1a39885c1f3",
+  "repo": "df2ca1a39885c1f3"
+ },
+ "components/badge/Badge.jsx": {
+  "design": "313a6d5a39633d66",
+  "repo": "313a6d5a39633d66"
+ },
+ "components/barchart/BarChart.d.ts": {
+  "design": "640488fed1ea669d",
+  "repo": "640488fed1ea669d"
+ },
+ "components/barchart/BarChart.jsx": {
+  "design": "92e67c4cdd51ee1e",
+  "repo": "92e67c4cdd51ee1e"
+ },
+ "components/breadcrumb/Breadcrumb.d.ts": {
+  "design": "89d6d1e95955bf1c",
+  "repo": "89d6d1e95955bf1c"
+ },
+ "components/breadcrumb/Breadcrumb.jsx": {
+  "design": "b5396fd82886f16b",
+  "repo": "b5396fd82886f16b"
+ },
+ "components/button/Button.d.ts": {
+  "design": "d931225dffe172c7",
+  "repo": "d931225dffe172c7"
+ },
+ "components/button/Button.jsx": {
+  "design": "909f58ab922769eb",
+  "repo": "909f58ab922769eb"
+ },
+ "components/buttongroup/ButtonGroup.d.ts": {
+  "design": "bd54c5f79e20308d",
+  "repo": "bd54c5f79e20308d"
+ },
+ "components/buttongroup/ButtonGroup.jsx": {
+  "design": "e85572f5769ad961",
+  "repo": "e85572f5769ad961"
+ },
+ "components/calendar/Calendar.d.ts": {
+  "design": "400738d54da6fe50",
+  "repo": "400738d54da6fe50"
+ },
+ "components/calendar/Calendar.jsx": {
+  "design": "c8af0eac292f1661",
+  "repo": "c8af0eac292f1661"
+ },
+ "components/card/Card.d.ts": {
+  "design": "6170249bf73fdea9",
+  "repo": "78f7ae5a86d4ea83"
+ },
+ "components/card/Card.jsx": {
+  "design": "595ee6701a0f3b0a",
+  "repo": "1d3d68ff13cf36c6"
+ },
+ "components/checkbox/Checkbox.d.ts": {
+  "design": "ef02cdacc3218463",
+  "repo": "ef02cdacc3218463"
+ },
+ "components/checkbox/Checkbox.jsx": {
+  "design": "714d0aa03796c766",
+  "repo": "714d0aa03796c766"
+ },
+ "components/chip/Chip.d.ts": {
+  "design": "d3a4e47b9877f057",
+  "repo": "d3a4e47b9877f057"
+ },
+ "components/chip/Chip.jsx": {
+  "design": "7ace82b88d91df3c",
+  "repo": "7ace82b88d91df3c"
+ },
+ "components/combobox/Combobox.d.ts": {
+  "design": "23b532d2b4809cb3",
+  "repo": "23b532d2b4809cb3"
+ },
+ "components/combobox/Combobox.jsx": {
+  "design": "7eb9178de61a9b8a",
+  "repo": "7eb9178de61a9b8a"
+ },
+ "components/container/Container.d.ts": {
+  "design": "95ebe494d6b017de",
+  "repo": "95ebe494d6b017de"
+ },
+ "components/container/Container.jsx": {
+  "design": "0c55e93e3b5ae285",
+  "repo": "0c55e93e3b5ae285"
+ },
+ "components/dashboardgrid/DashboardGrid.d.ts": {
+  "design": "eea0ba5f5008b443",
+  "repo": "eea0ba5f5008b443"
+ },
+ "components/dashboardgrid/DashboardGrid.jsx": {
+  "design": "738140a3b10ed78b",
+  "repo": "738140a3b10ed78b"
+ },
+ "components/datepicker/DatePicker.d.ts": {
+  "design": "c3dac74e2fc0f844",
+  "repo": "c3dac74e2fc0f844"
+ },
+ "components/datepicker/DatePicker.jsx": {
+  "design": "6f220be323adffdb",
+  "repo": "6f220be323adffdb"
+ },
+ "components/donut/Donut.d.ts": {
+  "design": "f10fa57021190da0",
+  "repo": "f10fa57021190da0"
+ },
+ "components/donut/Donut.jsx": {
+  "design": "cbb46e8900736c96",
+  "repo": "cbb46e8900736c96"
+ },
+ "components/drawer/Drawer.d.ts": {
+  "design": "0a0a15efe2303ae8",
+  "repo": "3d2a2bacf036efe1"
+ },
+ "components/drawer/Drawer.jsx": {
+  "design": "4b78b95bc2556b16",
+  "repo": "d7be617021c64c05"
+ },
+ "components/dropdown/Dropdown.d.ts": {
+  "design": "5466ba86960eec79",
+  "repo": "5466ba86960eec79"
+ },
+ "components/dropdown/Dropdown.jsx": {
+  "design": "7e4fa96dd8a89a8a",
+  "repo": "7e4fa96dd8a89a8a"
+ },
+ "components/duelingpicklist/DuelingPicklist.d.ts": {
+  "design": "1fbac8d04b6dd1c8",
+  "repo": "1fbac8d04b6dd1c8"
+ },
+ "components/duelingpicklist/DuelingPicklist.jsx": {
+  "design": "cbd8e456f539b3f8",
+  "repo": "cbd8e456f539b3f8"
+ },
+ "components/emptystate/EmptyState.d.ts": {
+  "design": "616c3959e17cde8a",
+  "repo": "616c3959e17cde8a"
+ },
+ "components/emptystate/EmptyState.jsx": {
+  "design": "bcba5ea423b4bf1d",
+  "repo": "bcba5ea423b4bf1d"
+ },
+ "components/fileupload/FileUpload.d.ts": {
+  "design": "a903df424e9410b4",
+  "repo": "a903df424e9410b4"
+ },
+ "components/fileupload/FileUpload.jsx": {
+  "design": "f30490347aa022de",
+  "repo": "f30490347aa022de"
+ },
+ "components/fileviewer/FileViewer.d.ts": {
+  "design": "73b574160cd4045d",
+  "repo": "73b574160cd4045d"
+ },
+ "components/fileviewer/FileViewer.jsx": {
+  "design": "9580272019ea3e9b",
+  "repo": "9580272019ea3e9b"
+ },
+ "components/formfield/FormField.d.ts": {
+  "design": "f2cb28b9e4092142",
+  "repo": "f2cb28b9e4092142"
+ },
+ "components/formfield/FormField.jsx": {
+  "design": "b1f2c8bb450c7be5",
+  "repo": "b1f2c8bb450c7be5"
+ },
+ "components/gantt/Gantt.d.ts": {
+  "design": "8d2438aaddec8261",
+  "repo": "8d2438aaddec8261"
+ },
+ "components/gantt/Gantt.jsx": {
+  "design": "de8312a0ed7652a0",
+  "repo": "0786e8cd338a9327"
+ },
+ "components/grid/Grid.d.ts": {
+  "design": "77b189d174e6aa11",
+  "repo": "77b189d174e6aa11"
+ },
+ "components/grid/Grid.jsx": {
+  "design": "3b155cb6439ce578",
+  "repo": "3b155cb6439ce578"
+ },
+ "components/icon/Icon.d.ts": {
+  "design": "6c32f06716bda948",
+  "repo": "6c32f06716bda948"
+ },
+ "components/icon/Icon.jsx": {
+  "design": "54179478e2c58807",
+  "repo": "9fbb9743376d0bc8"
+ },
+ "components/iconbutton/IconButton.d.ts": {
+  "design": "35a0c9941d8eb9c9",
+  "repo": "35a0c9941d8eb9c9"
+ },
+ "components/iconbutton/IconButton.jsx": {
+  "design": "514208b634e9a2cf",
+  "repo": "b108daae6d4fcf0d"
+ },
+ "components/imageviewer/ImageViewer.d.ts": {
+  "design": "46fd3bd3b501529b",
+  "repo": "46fd3bd3b501529b"
+ },
+ "components/imageviewer/ImageViewer.jsx": {
+  "design": "cb9e0ce6a19670aa",
+  "repo": "f57cf9858392c914"
+ },
+ "components/input/Input.d.ts": {
+  "design": "4e5c48823a226c90",
+  "repo": "4e5c48823a226c90"
+ },
+ "components/input/Input.jsx": {
+  "design": "1d29ee26c1f26be7",
+  "repo": "1d29ee26c1f26be7"
+ },
+ "components/linechart/LineChart.d.ts": {
+  "design": "2015a0cf82a935d6",
+  "repo": "2015a0cf82a935d6"
+ },
+ "components/linechart/LineChart.jsx": {
+  "design": "b1ba2330a1746ad6",
+  "repo": "b1ba2330a1746ad6"
+ },
+ "components/loader/Loader.d.ts": {
+  "design": "7f23b6d0d81a7811",
+  "repo": "7f23b6d0d81a7811"
+ },
+ "components/loader/Loader.jsx": {
+  "design": "7c47380f56f471b6",
+  "repo": "7c47380f56f471b6"
+ },
+ "components/menu/Menu.d.ts": {
+  "design": "04d6fea8c68449c1",
+  "repo": "04d6fea8c68449c1"
+ },
+ "components/menu/Menu.jsx": {
+  "design": "f1596b7362d7e660",
+  "repo": "f1596b7362d7e660"
+ },
+ "components/modal/Modal.d.ts": {
+  "design": "08a4d6a7e5e888fe",
+  "repo": "1e1344937d81aef6"
+ },
+ "components/modal/Modal.jsx": {
+  "design": "3d76d35ea41a9c69",
+  "repo": "35a3abdc0b5a6632"
+ },
+ "components/notificationpanel/NotificationPanel.d.ts": {
+  "design": "e7d57264aa7d84d1",
+  "repo": "e7d57264aa7d84d1"
+ },
+ "components/notificationpanel/NotificationPanel.jsx": {
+  "design": "7e4f8e1914818b81",
+  "repo": "7e4f8e1914818b81"
+ },
+ "components/numberfield/NumberField.d.ts": {
+  "design": "7f9f18708c03fbeb",
+  "repo": "7f9f18708c03fbeb"
+ },
+ "components/numberfield/NumberField.jsx": {
+  "design": "f8503e4bbdaedc27",
+  "repo": "f8503e4bbdaedc27"
+ },
+ "components/orgchart/OrgChart.d.ts": {
+  "design": "06c587d7495e0ebc",
+  "repo": "06c587d7495e0ebc"
+ },
+ "components/orgchart/OrgChart.jsx": {
+  "design": "bc0d9780f8b9f55a",
+  "repo": "bc0d9780f8b9f55a"
+ },
+ "components/pageheader/PageHeader.d.ts": {
+  "design": "91d0aa92ebdd9601",
+  "repo": "91d0aa92ebdd9601"
+ },
+ "components/pageheader/PageHeader.jsx": {
+  "design": "d0395f23d3a20713",
+  "repo": "d0395f23d3a20713"
+ },
+ "components/pagination/Pagination.d.ts": {
+  "design": "e8bbb92122cc8973",
+  "repo": "e8bbb92122cc8973"
+ },
+ "components/pagination/Pagination.jsx": {
+  "design": "7e2bcd333bb8b4f0",
+  "repo": "7e2bcd333bb8b4f0"
+ },
+ "components/path/Path.d.ts": {
+  "design": "f2ba954872286164",
+  "repo": "f2ba954872286164"
+ },
+ "components/path/Path.jsx": {
+  "design": "429b773d8e5fb43d",
+  "repo": "429b773d8e5fb43d"
+ },
+ "components/progress/Progress.d.ts": {
+  "design": "a0c97350101bc26e",
+  "repo": "a0c97350101bc26e"
+ },
+ "components/progress/Progress.jsx": {
+  "design": "752531447e5cc9d7",
+  "repo": "752531447e5cc9d7"
+ },
+ "components/progressring/ProgressRing.d.ts": {
+  "design": "135a01e8675a5bf9",
+  "repo": "135a01e8675a5bf9"
+ },
+ "components/progressring/ProgressRing.jsx": {
+  "design": "9c3400bbdebaee22",
+  "repo": "9c3400bbdebaee22"
+ },
+ "components/radio/Radio.d.ts": {
+  "design": "d1bdb5c9be45aed4",
+  "repo": "d1bdb5c9be45aed4"
+ },
+ "components/radio/Radio.jsx": {
+  "design": "1ae191ca1c9d6ec5",
+  "repo": "1ae191ca1c9d6ec5"
+ },
+ "components/relationmap/RelationMap.d.ts": {
+  "design": "1013c86a19ff39b6",
+  "repo": "1013c86a19ff39b6"
+ },
+ "components/relationmap/RelationMap.jsx": {
+  "design": "d64fa90b4feeeb9c",
+  "repo": "d64fa90b4feeeb9c"
+ },
+ "components/search/Search.d.ts": {
+  "design": "2af4812f451cce0d",
+  "repo": "2af4812f451cce0d"
+ },
+ "components/search/Search.jsx": {
+  "design": "5ebd8f300bc9938e",
+  "repo": "5ebd8f300bc9938e"
+ },
+ "components/select/Select.d.ts": {
+  "design": "6d8e35644b5032d5",
+  "repo": "6d8e35644b5032d5"
+ },
+ "components/select/Select.jsx": {
+  "design": "c59924385a1ba493",
+  "repo": "c59924385a1ba493"
+ },
+ "components/skeleton/Skeleton.d.ts": {
+  "design": "6757eab8fac94791",
+  "repo": "6757eab8fac94791"
+ },
+ "components/skeleton/Skeleton.jsx": {
+  "design": "3d20d209a8f2d2f5",
+  "repo": "3d20d209a8f2d2f5"
+ },
+ "components/slider/Slider.d.ts": {
+  "design": "6735dc770a9651c8",
+  "repo": "6735dc770a9651c8"
+ },
+ "components/slider/Slider.jsx": {
+  "design": "6651092a18596af6",
+  "repo": "6651092a18596af6"
+ },
+ "components/splitbutton/SplitButton.d.ts": {
+  "design": "79912c9257aaf4f5",
+  "repo": "79912c9257aaf4f5"
+ },
+ "components/splitbutton/SplitButton.jsx": {
+  "design": "b97dac1df28d0fbc",
+  "repo": "b97dac1df28d0fbc"
+ },
+ "components/stack/Stack.d.ts": {
+  "design": "be88daec401cfa7e",
+  "repo": "be88daec401cfa7e"
+ },
+ "components/stack/Stack.jsx": {
+  "design": "b6e40209eb9bb2f2",
+  "repo": "b6e40209eb9bb2f2"
+ },
+ "components/statcard/StatCard.d.ts": {
+  "design": "1f20b4d5693d602c",
+  "repo": "1f20b4d5693d602c"
+ },
+ "components/statcard/StatCard.jsx": {
+  "design": "759e9257bbeeab3d",
+  "repo": "759e9257bbeeab3d"
+ },
+ "components/steps/Steps.d.ts": {
+  "design": "fa35a6479f76b7aa",
+  "repo": "fa35a6479f76b7aa"
+ },
+ "components/steps/Steps.jsx": {
+  "design": "26d0fb0d4e59405f",
+  "repo": "26d0fb0d4e59405f"
+ },
+ "components/table/Table.d.ts": {
+  "design": "1eaf341f88470ecb",
+  "repo": "a87f3c685961ed4b"
+ },
+ "components/table/Table.jsx": {
+  "design": "40066b0bca88890f",
+  "repo": "8e26605ae3420bb4"
+ },
+ "components/tabs/Tabs.d.ts": {
+  "design": "34b8b1609733128f",
+  "repo": "34b8b1609733128f"
+ },
+ "components/tabs/Tabs.jsx": {
+  "design": "3fccd4afffb1f425",
+  "repo": "3fccd4afffb1f425"
+ },
+ "components/textarea/Textarea.d.ts": {
+  "design": "7c1cf8bca2bd0045",
+  "repo": "7c1cf8bca2bd0045"
+ },
+ "components/textarea/Textarea.jsx": {
+  "design": "bec12d5b1910ca07",
+  "repo": "bec12d5b1910ca07"
+ },
+ "components/timeline/Timeline.d.ts": {
+  "design": "f297b13070846d22",
+  "repo": "f297b13070846d22"
+ },
+ "components/timeline/Timeline.jsx": {
+  "design": "b46ea0fab0f8cd6b",
+  "repo": "b46ea0fab0f8cd6b"
+ },
+ "components/toast/Toast.d.ts": {
+  "design": "123f7de78ebc9af4",
+  "repo": "123f7de78ebc9af4"
+ },
+ "components/toast/Toast.jsx": {
+  "design": "92e4bafe504124ab",
+  "repo": "92e4bafe504124ab"
+ },
+ "components/toggle/Toggle.d.ts": {
+  "design": "ffe07942c93c44bc",
+  "repo": "ffe07942c93c44bc"
+ },
+ "components/toggle/Toggle.jsx": {
+  "design": "c3bbdd649c3d3951",
+  "repo": "c3bbdd649c3d3951"
+ },
+ "components/tooltip/Tooltip.d.ts": {
+  "design": "673f1335f3d66831",
+  "repo": "673f1335f3d66831"
+ },
+ "components/tooltip/Tooltip.jsx": {
+  "design": "904df51c02c07452",
+  "repo": "904df51c02c07452"
+ },
+ "components/tree/Tree.d.ts": {
+  "design": "2750096db0bb9a74",
+  "repo": "2750096db0bb9a74"
+ },
+ "components/tree/Tree.jsx": {
+  "design": "8c524d02c1d6ed16",
+  "repo": "8c524d02c1d6ed16"
+ },
+ "components/verticalnav/VerticalNav.d.ts": {
+  "design": "e880a0f6f8922b20",
+  "repo": "e880a0f6f8922b20"
+ },
+ "components/verticalnav/VerticalNav.jsx": {
+  "design": "eb7c5e47ce7038c4",
+  "repo": "eb7c5e47ce7038c4"
+ },
+ "components/visualpicker/VisualPicker.d.ts": {
+  "design": "bc3adf3d61817b04",
+  "repo": "bc3adf3d61817b04"
+ },
+ "components/visualpicker/VisualPicker.jsx": {
+  "design": "d205b092937a9c99",
+  "repo": "d205b092937a9c99"
+ },
+ "components/welcomemat/WelcomeMat.d.ts": {
+  "design": "ce1716858609f091",
+  "repo": "ce1716858609f091"
+ },
+ "components/welcomemat/WelcomeMat.jsx": {
+  "design": "ea9f64360a17970b",
+  "repo": "ea9f64360a17970b"
+ },
+ "components/widget/Widget.d.ts": {
+  "design": "158da5999f0a625b",
+  "repo": "158da5999f0a625b"
+ },
+ "components/widget/Widget.jsx": {
+  "design": "e1fed4c6b3ea1586",
+  "repo": "e1fed4c6b3ea1586"
+ },
+ "templates/audit-log/AuditLog.dc.html": {
+  "design": "8e59dd8bd33e11a5",
+  "repo": "8e59dd8bd33e11a5"
+ },
+ "templates/bulk-data/BulkData.dc.html": {
+  "design": "3d5b1187581edbad",
+  "repo": "3d5b1187581edbad"
+ },
+ "templates/dashboard/Dashboard.dc.html": {
+  "design": "c8be3ba7ef783a3e",
+  "repo": "c8be3ba7ef783a3e"
+ },
+ "templates/data-grid/DataGrid.dc.html": {
+  "design": "6b852fa84bc4d3b3",
+  "repo": "6b852fa84bc4d3b3"
+ },
+ "templates/import-wizard/ImportWizard.dc.html": {
+  "design": "25c2cfed429add44",
+  "repo": "25c2cfed429add44"
+ },
+ "templates/kanban/Kanban.dc.html": {
+  "design": "a0eef355c8642c8c",
+  "repo": "a0eef355c8642c8c"
+ },
+ "templates/landing/Landing.dc.html": {
+  "design": "1f347eb81d4433f2",
+  "repo": "1f347eb81d4433f2"
+ },
+ "templates/landing/README.md": {
+  "design": "28c4e85e668ab924",
+  "repo": "28c4e85e668ab924"
+ },
+ "templates/landing/landing-page.jsx": {
+  "design": "29cf41aa42ae9d47",
+  "repo": "29cf41aa42ae9d47"
+ },
+ "templates/list-detail/ListDetail.dc.html": {
+  "design": "ac2546635db2a3af",
+  "repo": "ac2546635db2a3af"
+ },
+ "templates/login/Login.dc.html": {
+  "design": "dc268968aa6ba7f7",
+  "repo": "dc268968aa6ba7f7"
+ },
+ "templates/members/Members.dc.html": {
+  "design": "942eb6d8bcbd9e62",
+  "repo": "942eb6d8bcbd9e62"
+ },
+ "templates/mobile/Mobile.dc.html": {
+  "design": "e33196ed19bf6e7d",
+  "repo": "e33196ed19bf6e7d"
+ },
+ "templates/report/Report.dc.html": {
+  "design": "e0835138f4830bfa",
+  "repo": "e0835138f4830bfa"
+ },
+ "templates/search-filter/SearchFilter.dc.html": {
+  "design": "650d1c8a8de56c7c",
+  "repo": "650d1c8a8de56c7c"
+ },
+ "templates/settings/Settings.dc.html": {
+  "design": "896d64fb1df8bc6e",
+  "repo": "896d64fb1df8bc6e"
+ },
+ "templates/widget-editor/WidgetEditor.dc.html": {
+  "design": "47b6345f9993f49b",
+  "repo": "47b6345f9993f49b"
+ },
+ "templates/wizard/Wizard.dc.html": {
+  "design": "dc9450b86198d29d",
+  "repo": "dc9450b86198d29d"
+ }
+}
