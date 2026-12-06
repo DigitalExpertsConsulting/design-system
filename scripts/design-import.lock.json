@@ -16,11 +16,11 @@
   "repo": "0cdb2bad922137f8"
  },
  "components/appshell/AppShell.d.ts": {
-  "design": "54540b25f75cb31f",
+  "design": "528b83ff18467045",
   "repo": "528b83ff18467045"
  },
  "components/appshell/AppShell.jsx": {
-  "design": "8a261831a563ef85",
+  "design": "b78591aa8510b4d0",
   "repo": "b78591aa8510b4d0"
  },
  "components/avatar/Avatar.d.ts": {
@@ -88,11 +88,11 @@
   "repo": "c8af0eac292f1661"
  },
  "components/card/Card.d.ts": {
-  "design": "6170249bf73fdea9",
+  "design": "78f7ae5a86d4ea83",
   "repo": "78f7ae5a86d4ea83"
  },
  "components/card/Card.jsx": {
-  "design": "595ee6701a0f3b0a",
+  "design": "1d3d68ff13cf36c6",
   "repo": "1d3d68ff13cf36c6"
  },
  "components/checkbox/Checkbox.d.ts": {
@@ -152,11 +152,11 @@
   "repo": "cbb46e8900736c96"
  },
  "components/drawer/Drawer.d.ts": {
-  "design": "0a0a15efe2303ae8",
+  "design": "3d2a2bacf036efe1",
   "repo": "3d2a2bacf036efe1"
  },
  "components/drawer/Drawer.jsx": {
-  "design": "4b78b95bc2556b16",
+  "design": "d7be617021c64c05",
   "repo": "d7be617021c64c05"
  },
  "components/dropdown/Dropdown.d.ts": {
@@ -212,7 +212,7 @@
   "repo": "8d2438aaddec8261"
  },
  "components/gantt/Gantt.jsx": {
-  "design": "de8312a0ed7652a0",
+  "design": "0786e8cd338a9327",
   "repo": "0786e8cd338a9327"
  },
  "components/grid/Grid.d.ts": {
@@ -228,7 +228,7 @@
   "repo": "6c32f06716bda948"
  },
  "components/icon/Icon.jsx": {
-  "design": "54179478e2c58807",
+  "design": "9fbb9743376d0bc8",
   "repo": "9fbb9743376d0bc8"
  },
  "components/iconbutton/IconButton.d.ts": {
@@ -236,7 +236,7 @@
   "repo": "35a0c9941d8eb9c9"
  },
  "components/iconbutton/IconButton.jsx": {
-  "design": "514208b634e9a2cf",
+  "design": "b108daae6d4fcf0d",
   "repo": "b108daae6d4fcf0d"
  },
  "components/imageviewer/ImageViewer.d.ts": {
@@ -244,7 +244,7 @@
   "repo": "46fd3bd3b501529b"
  },
  "components/imageviewer/ImageViewer.jsx": {
-  "design": "cb9e0ce6a19670aa",
+  "design": "f57cf9858392c914",
   "repo": "f57cf9858392c914"
  },
  "components/input/Input.d.ts": {
@@ -280,11 +280,11 @@
   "repo": "f1596b7362d7e660"
  },
  "components/modal/Modal.d.ts": {
-  "design": "08a4d6a7e5e888fe",
+  "design": "1e1344937d81aef6",
   "repo": "1e1344937d81aef6"
  },
  "components/modal/Modal.jsx": {
-  "design": "3d76d35ea41a9c69",
+  "design": "35a3abdc0b5a6632",
   "repo": "35a3abdc0b5a6632"
  },
  "components/notificationpanel/NotificationPanel.d.ts": {
@@ -432,11 +432,11 @@
   "repo": "26d0fb0d4e59405f"
  },
  "components/table/Table.d.ts": {
-  "design": "1eaf341f88470ecb",
+  "design": "a87f3c685961ed4b",
   "repo": "a87f3c685961ed4b"
  },
  "components/table/Table.jsx": {
-  "design": "40066b0bca88890f",
+  "design": "8e26605ae3420bb4",
   "repo": "8e26605ae3420bb4"
  },
  "components/tabs/Tabs.d.ts": {
