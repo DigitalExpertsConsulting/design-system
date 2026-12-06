@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- @dsCard group="Layout" name="DashboardGrid" subtitle="12컬럼 대시보드 격자. 위젯 크기 5단계와 폭별 재배치" viewport="900x420" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../colors_and_type.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:24px;background:var(--color-bg-canvas);font-family:var(--font-sans);}</style></head><body><div id="root"></div>
+<script>
+const {
+  Widget,
+  DashboardGrid
+} = window.DEXConsultingDesignSystem_019de4;
+const box = t => /*#__PURE__*/React.createElement("div", {
+  style: {
+    height: 40,
+    borderRadius: 'var(--radius-xs)',
+    background: 'var(--chart-seq-1)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    fontSize: 12,
+    color: 'var(--color-fg-secondary)'
+  }
+}, t);
+ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(DashboardGrid, null, ['kpi', 'kpi', 'kpi', 'kpi'].map((s, i) => /*#__PURE__*/React.createElement(Widget, {
+  key: i,
+  size: s,
+  title: 'kpi ' + (i + 1)
+}, box('3칸'))), /*#__PURE__*/React.createElement(Widget, {
+  size: "large",
+  title: "large"
+}, box('8칸')), /*#__PURE__*/React.createElement(Widget, {
+  size: "small",
+  title: "small"
+}, box('4칸')), /*#__PURE__*/React.createElement(Widget, {
+  size: "medium",
+  title: "medium"
+}, box('6칸')), /*#__PURE__*/React.createElement(Widget, {
+  size: "medium",
+  title: "medium"
+}, box('6칸')), /*#__PURE__*/React.createElement(Widget, {
+  size: "full",
+  title: "full"
+}, box('12칸'))));
+</script></body></html>

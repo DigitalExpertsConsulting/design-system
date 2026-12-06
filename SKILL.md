@@ -14,7 +14,8 @@ If the user invokes this skill without any other guidance, ask them what they wa
 
 Key brand rules:
 - **Bright brand blue `#1F6FEB` is the primary color** on white canvases — used for primary buttons, active states, links. Deep ink navy `#0E2A57` survives as a legacy text/heritage color only.
-- **Colorful supporting accents** (purple `#7A5AF8`, teal `#06AED4`, pink `#EE46BC`, orange `#FB6514`) for tags, chart series, avatars — never for primary buttons.
+- **Colorful supporting accents** (purple `#7A5AF8`, teal `#06AED4`, pink `#EE46BC`, orange `#FB6514`) for tags and avatars — never for primary buttons.
+- **Charts use chart-only tokens**: `--chart-1` to `--chart-7` in order for series, `--chart-8` for "Other", `--chart-neutral` for comparison periods, `--chart-accent` once per chart for the highlighted point. Never take chart colors from the brand or accent ramps.
 - **Pretendard Variable** for all type — handles Hangul + Latin in one family.
 - **Korean copy with English proper nouns kept in original spelling** (e.g. "Power BI", not "파워 비아이").
 - **Polite-formal voice** (`~합니다 / ~입니다`). No emoji on product/marketing surfaces.

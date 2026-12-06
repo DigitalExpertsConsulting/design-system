@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- @dsCard group="Data Viz" name="LineChart" subtitle="시간 추이. 마지막 값 강조, 비교 기간 점선, 목표선" viewport="760x620" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../colors_and_type.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:24px;background:var(--color-bg-canvas);font-family:var(--font-sans);}</style></head><body><div id="root"></div>
+<script>
+const {
+  LineChart
+} = window.DEXConsultingDesignSystem_019de4;
+const months = ['1월', '2월', '3월', '4월', '5월', '6월'];
+const cap = {
+  fontSize: 12,
+  fontWeight: 600,
+  color: 'var(--color-fg-tertiary)',
+  margin: '0 0 8px'
+};
+ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement("div", {
+  style: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: 32
+  }
+}, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+  style: cap
+}, "단일 시리즈: 값 레이블 전체 표시, 마지막 값 강조, 목표선"), /*#__PURE__*/React.createElement(LineChart, {
+  labels: months,
+  series: [{
+    name: '매출',
+    data: [12, 16, 15, 20, 22, 26]
+  }],
+  unit: "억",
+  target: 24,
+  area: true,
+  height: 220
+})), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", {
+  style: cap
+}, "비교 기간: 전년 값은 중립색 점선"), /*#__PURE__*/React.createElement(LineChart, {
+  labels: months,
+  series: [{
+    name: '2026년',
+    data: [12, 16, 15, 20, 22, 26]
+  }, {
+    name: '2025년',
+    data: [10, 13, 14, 15, 18, 19],
+    muted: true
+  }],
+  unit: "억",
+  height: 220
+}))));
+</script></body></html>

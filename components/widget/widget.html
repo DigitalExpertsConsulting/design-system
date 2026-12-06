@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- @dsCard group="Data Viz" name="Widget" subtitle="대시보드 위젯 컨테이너. 상태 5종: 정상, 로딩, 빈 데이터, 오류, 권한 없음" viewport="900x560" --><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../colors_and_type.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>body{margin:0;padding:24px;background:var(--color-bg-canvas);font-family:var(--font-sans);}</style></head><body><div id="root"></div>
+<script>
+const {
+  Widget,
+  DashboardGrid,
+  LineChart
+} = window.DEXConsultingDesignSystem_019de4;
+ReactDOM.createRoot(document.getElementById('root')).render(/*#__PURE__*/React.createElement(DashboardGrid, null, /*#__PURE__*/React.createElement(Widget, {
+  size: "medium",
+  title: "월별 매출 추이",
+  subtitle: "단위 억 원, 2026년 상반기",
+  updatedAt: "2026-06-30 09:00",
+  footer: "전년 동기 대비 +37%"
+}, /*#__PURE__*/React.createElement(LineChart, {
+  labels: ['1월', '2월', '3월', '4월', '5월', '6월'],
+  series: [{
+    name: '매출',
+    data: [12, 16, 15, 20, 22, 26]
+  }],
+  unit: "억",
+  height: 160
+})), /*#__PURE__*/React.createElement(Widget, {
+  size: "medium",
+  title: "영역별 매출 비중",
+  subtitle: "단위 %",
+  state: "loading",
+  minHeight: 260
+}), /*#__PURE__*/React.createElement(Widget, {
+  size: "small",
+  title: "지연 프로젝트",
+  state: "empty",
+  emptyDescription: "지연된 프로젝트가 없습니다."
+}), /*#__PURE__*/React.createElement(Widget, {
+  size: "small",
+  title: "고객 만족도",
+  state: "error",
+  onRetry: () => {}
+}), /*#__PURE__*/React.createElement(Widget, {
+  size: "small",
+  title: "인건비 현황",
+  state: "forbidden"
+})));
+</script></body></html>

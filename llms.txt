@@ -84,6 +84,10 @@ props: label?: string · placeholder?: string · options?: Array<string | { valu
 import: @digitalexpertsconsulting/design-system/components/container/Container.jsx
 props: width?: 'marketing' | 'app' | number · padding?: string · style?: object · children?: any
 
+### DashboardGrid
+import: @digitalexpertsconsulting/design-system/components/dashboardgrid/DashboardGrid.jsx
+props: density?: 'default' | 'compact' · style?: object · children?: any
+
 ### DatePicker
 import: @digitalexpertsconsulting/design-system/components/datepicker/DatePicker.jsx
 props: value?: string · defaultValue?: string · onChange?: (date: string) => void · style?: object
@@ -143,6 +147,10 @@ props: open?: boolean · images?: Array<{ src?: string; label?: string
 ### Input
 import: @digitalexpertsconsulting/design-system/components/input/Input.jsx
 props: label?: string · placeholder?: string · value?: string · defaultValue?: string · onChange?: (value: string) => void · type?: string · error?: string · helper?: string · disabled?: boolean · style?: object
+
+### LineChart
+import: @digitalexpertsconsulting/design-system/components/linechart/LineChart.jsx
+props: labels: string[] · series: Array<{ name: string; data: number[]; color?: string; muted?: boolean; dashed?: boolean }> · height?: number · showValues?: boolean | 'all' | 'last' | 'none' · highlightLast?: boolean · target?: number · targetLabel?: string · area?: boolean · unit?: string · yTicks?: number · formatValue?: (value: number) => string · ariaLabel?: string · style?: object
 
 ### Loader
 import: @digitalexpertsconsulting/design-system/components/loader/Loader.jsx
@@ -267,6 +275,10 @@ props: groups?: Array<{ label?: string; items: Array<{ id: string; label: string
 ### VisualPicker
 import: @digitalexpertsconsulting/design-system/components/visualpicker/VisualPicker.jsx
 props: options?: Array<{ value: string; label: string; description?: string; eyebrow?: string; meta?: string; disabled?: boolean
+
+### Widget
+import: @digitalexpertsconsulting/design-system/components/widget/Widget.jsx
+props: title: string · subtitle?: string · state?: 'ready' | 'loading' | 'empty' | 'error' | 'forbidden' · size?: 'kpi' | 'small' | 'medium' | 'large' | 'full' · density?: 'default' | 'compact' · actions?: any · footer?: any · updatedAt?: string · minHeight?: number · emptyTitle?: string · emptyDescription?: string · emptyAction?: any · errorMessage?: string · onRetry?: () => void · forbiddenMessage?: string · style?: object · children?: any
 
 ### WelcomeMat
 import: @digitalexpertsconsulting/design-system/components/welcomemat/WelcomeMat.jsx

@@ -20,7 +20,7 @@ export function StatCard({ label, value, unit, delta, deltaPositive = true, spar
         const pts = sparkline.map((v, i) => (i / (sparkline.length - 1)) * 200 + ',' + (30 - ((v - mn) / Math.max(mx - mn, 1)) * 26 + 1)).join(' ');
         return (
           <svg viewBox="0 0 200 32" style={{ width: '100%', height: 32, marginTop: 'auto' }} preserveAspectRatio="none" aria-hidden="true">
-            <polyline points={'0,32 ' + pts + ' 200,32'} fill="var(--brand-50)" stroke="none"></polyline>
+            <polyline points={'0,32 ' + pts + ' 200,32'} fill="var(--chart-seq-1)" stroke="none"></polyline>
             <polyline points={pts} fill="none" stroke="var(--chart-1)" strokeWidth="1.5"></polyline>
           </svg>
         );

@@ -1,6 +1,6 @@
 'use client';
 /* global React */
-const BAR_TONES = { brand: ['var(--chart-1)', 'var(--brand-200)'], purple: ['var(--chart-2)', 'var(--purple-100)'], teal: ['var(--chart-3)', 'var(--teal-100)'], orange: ['var(--chart-4)', 'var(--orange-100)'] };
+const BAR_TONES = { brand: ['var(--chart-1)', 'var(--chart-seq-2)'], purple: ['var(--chart-5)', 'var(--purple-100)'], teal: ['var(--chart-4)', 'var(--teal-100)'], orange: ['var(--chart-accent)', 'var(--orange-100)'] };
 export function BarChart({ data = [], height = 140, tone = 'brand', highlightLast = true, showValues, target, style }) {
   const max = Math.max(...data.map((d) => d.value), target || 0, 1);
   const [main, dim] = BAR_TONES[tone] || BAR_TONES.brand;
