@@ -2565,11 +2565,11 @@ try { (() => {
 /* global React */
 const GANTT_TONES = {
   brand: 'var(--chart-1)',
-  purple: 'var(--chart-2)',
-  teal: 'var(--chart-3)',
-  orange: 'var(--chart-4)',
-  pink: 'var(--chart-5)',
-  success: 'var(--chart-6)',
+  purple: 'var(--purple-600)',
+  teal: 'var(--teal-600)',
+  orange: 'var(--orange-600)',
+  pink: 'var(--pink-600)',
+  success: 'var(--success-600)',
   danger: 'var(--danger-600)'
 };
 const D = s => {

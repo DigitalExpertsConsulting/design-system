@@ -453,6 +453,15 @@ Added 2026-12-02 (v1.4.0).
 - `--chart-neutral` is for comparison periods and previous-year values. `--chart-accent` marks the one point or bar a chart is about, once per chart.
 - `--chart-seq-1` to `--chart-seq-7` is the sequential scale (light to dark). `--chart-div-1` to `--chart-div-7` is the diverging scale around a neutral midpoint.
 - Light chart colors below 3:1 against the surface are allowed on condition that data labels are shown.
+- `Gantt` named tones (`purple`, `teal`, `orange`, `pink`, `success`) keep their named hues and no longer follow the chart sequence.
+
+### Customer brand themes
+
+A customer theme is a `[data-theme="<id>"]` block that the consuming project loads after `colors_and_type.css`. Customer themes are not stored in this repository.
+
+- Override the brand ramp `--brand-50` to `--brand-950` and, when needed, `--chart-accent`. Do not override `--chart-1` to `--chart-8`; chart series stay the same in every theme.
+- If the brand color is red or does not reach 4.5:1 with white text, set `--btn-primary-bg` and `--focus-ring-color` to a neutral dark and make `--danger-600` darker, so the brand is not read as an error.
+- Check text and background pairs at 4.5:1 before shipping a theme. Customer themes are light only.
 
 ## Dashboard layout and widgets
 
